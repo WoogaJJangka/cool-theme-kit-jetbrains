@@ -75,6 +75,57 @@ public class CoolVsCodeSettingsTest {
     }
 
     @Test
+    public void theWorkspaceSettingsAreOverThoseOfTheUser() {
+        CoolIconsSettings.State user = CoolVsCodeSettings.read("""
+                {
+                    "a-file-icon-vscode.iconStyle": "glossy",
+                    "a-file-icon-vscode.filesAssociations": { "*.foo": "rust", "*.bar": "json" },
+                    "a-file-icon-vscode.accentTargets": ["folders"],
+                }""");
+        String workspace = """
+                {
+                    // as the commands of Cool Theme Kit write them, in .vscode/settings.json
+                    "a-file-icon-vscode.roleMarks": false,
+                    "a-file-icon-vscode.filesAssociations": { "*.bar": "docker" },
+                    "a-file-icon-vscode.activeIconPacks": ["vue"],
+                }""";
+        assertTrue(CoolVsCodeSettings.hasSettings(workspace));
+        CoolIconsSettings.State project = CoolVsCodeSettings.read(workspace, user);
+        assertEquals("a setting the workspace does not have", "glossy", project.iconStyle);
+        assertFalse(project.roleMarks);
+        assertEquals("objects merged key by key, as VS Code", Map.of("*.foo", "rust", "*.bar", "docker"), project.filesAssociations);
+        assertEquals("lists replaced", List.of("vue"), project.activeIconPacks);
+        assertEquals(List.of("folders"), project.accentTargets);
+        assertEquals("the user settings stay as they are", Map.of("*.foo", "rust", "*.bar", "json"), user.filesAssociations);
+
+        assertFalse(CoolVsCodeSettings.hasSettings("{ \"editor.fontSize\": 14 }"));
+        assertEquals("no settings of Cool Theme Kit, no settings of the project", null,
+                CoolVsCodeFollower.scopeOf("{ \"editor.fontSize\": 14 }", user, "D:/p"));
+        assertEquals("not a settings.json either", null, CoolVsCodeFollower.scopeOf("{ \"a-file-icon-vscode.roleMarks\": ", user, "D:/p"));
+    }
+
+    @Test
+    public void theIconsOfAProjectUseItsSettings() {
+        CoolIconsSettings.State state = CoolVsCodeSettings.read("""
+                {
+                    "a-file-icon-vscode.iconStyle": "flat",
+                    "a-file-icon-vscode.roleMarks": false,
+                    "a-file-icon-vscode.filesAssociations": { "*.foo": "rust" },
+                    "a-file-icon-vscode.activeIconPacks": [],
+                }""");
+        CoolIconsSettings.Scope scope = CoolIconsSettings.Scope.of(state);
+        assertEquals("flat", CoolIconsSettings.inScope(scope, CoolIconsSettings::iconStyle));
+        assertFalse(CoolIconsSettings.inScope(scope, CoolIconsSettings::roleMarks));
+        assertEquals("files/rust", CoolIconsSettings.inScope(scope, () -> CoolIconResolver.fileIcon("x.foo", null,
+                CoolIconsSettings.roleMarks(), CoolIconsSettings.associations())));
+        assertEquals("no pack: the actions of a store have no icon of their own", null,
+                CoolIconsSettings.inScope(scope, () -> CoolIcons.fileExtensionIcon("action.ts")));
+        assertEquals("outside the project, the settings", CoolIconsSettings.GLASS, CoolIconsSettings.iconStyle());
+        assertEquals("the default packs", "files/ngrx-actions", CoolIcons.fileExtensionIcon("action.ts"));
+        assertEquals("no project, no settings of its own", null, CoolVsCodeFollower.workspace(null));
+    }
+
+    @Test
     public void withoutAFileNothingIsFollowed() {
         CoolIconsSettings.State state = new CoolIconsSettings.State();
         assertFalse(state.followVsCode);

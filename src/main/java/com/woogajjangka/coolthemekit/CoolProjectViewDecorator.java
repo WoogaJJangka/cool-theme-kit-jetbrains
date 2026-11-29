@@ -23,9 +23,9 @@ public final class CoolProjectViewDecorator implements ProjectViewNodeDecorator,
         if (!(node.getValue() instanceof PsiFileSystemItem)) return;
         VirtualFile file = node.getVirtualFile();
         if (file == null || !file.isValid()) return;
-        Icon icon = file.isDirectory()
+        Icon icon = CoolIconsSettings.forProject(node.getProject(), () -> file.isDirectory()
                 ? CoolIconResolver.forFolder(file, node.getProject())
-                : CoolIconResolver.forFile(file.getName(), file.getFileType());
+                : CoolIconResolver.forFile(file.getName(), file.getFileType()));
         if (icon != null) data.setIcon(icon);
     }
 }

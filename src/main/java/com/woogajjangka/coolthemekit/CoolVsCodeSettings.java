@@ -47,21 +47,25 @@ final class CoolVsCodeSettings {
      * @throws IllegalArgumentException when the text is no JSON object
      */
     static @NotNull CoolIconsSettings.State read(@NotNull String jsonc) {
-        JsonElement root;
-        try {
-            root = JsonParser.parseString(withoutComments(jsonc));
-        } catch (RuntimeException e) {
-            throw new IllegalArgumentException("not a settings.json: " + e.getMessage(), e);
-        }
-        if (!root.isJsonObject()) throw new IllegalArgumentException("not a settings.json: no object");
-        JsonObject json = root.getAsJsonObject();
-        CoolIconsSettings.State state = new CoolIconsSettings.State();
+        return read(jsonc, new CoolIconsSettings.State());
+    }
+
+    /**
+     * The settings of a {@code settings.json} over others, as VS Code puts the settings of a workspace
+     * ({@code .vscode/settings.json}) over those of the user: a setting the file has wins, an object (the associations)
+     * is merged key by key, and a setting it does not have keeps its value.
+     *
+     * @throws IllegalArgumentException when the text is no JSON object
+     */
+    static @NotNull CoolIconsSettings.State read(@NotNull String jsonc, @NotNull CoolIconsSettings.State base) {
+        JsonObject json = parse(jsonc);
+        CoolIconsSettings.State state = base.copy();
 
         state.iconStyle = string(json, "iconStyle", state.iconStyle);
         state.roleMarks = bool(json, "roleMarks", state.roleMarks);
-        state.filesAssociations = map(json, "filesAssociations");
-        state.foldersAssociations = map(json, "foldersAssociations");
-        state.languagesAssociations = map(json, "languagesAssociations");
+        state.filesAssociations = map(json, "filesAssociations", state.filesAssociations);
+        state.foldersAssociations = map(json, "foldersAssociations", state.foldersAssociations);
+        state.languagesAssociations = map(json, "languagesAssociations", state.languagesAssociations);
         state.folderColor = string(json, "folderColor", state.folderColor);
         state.folderTheme = string(json, "folderTheme", state.folderTheme);
         state.hideFileIcons = bool(json, "hideFileIcons", state.hideFileIcons);
@@ -70,12 +74,28 @@ final class CoolVsCodeSettings {
         state.opacity = number(json, "opacity", state.opacity);
         state.saturation = number(json, "saturation", state.saturation);
         state.accentColor = string(json, "accentColor", state.accentColor);
-        state.accentTargets = list(json, "accentTargets");
+        state.accentTargets = list(json, "accentTargets", state.accentTargets);
         // VS Code takes a value that is no list as the default; "none" (or any name of no pack) is no pack
-        if (json.get(PREFIX + "activeIconPacks") instanceof JsonArray) state.activeIconPacks = list(json, "activeIconPacks");
+        state.activeIconPacks = list(json, "activeIconPacks", state.activeIconPacks);
         JsonElement layers = json.get(PREFIX + "iconThemeLayers");
         if (layers != null) state.iconThemeLayers = hasMaterialIconTheme(layers);
         return state;
+    }
+
+    /** Whether a {@code settings.json} has a setting of Cool Theme Kit at all */
+    static boolean hasSettings(@NotNull String jsonc) {
+        return parse(jsonc).keySet().stream().anyMatch(key -> key.startsWith(PREFIX));
+    }
+
+    private static JsonObject parse(String jsonc) {
+        JsonElement root;
+        try {
+            root = JsonParser.parseString(withoutComments(jsonc));
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("not a settings.json: " + e.getMessage(), e);
+        }
+        if (!root.isJsonObject()) throw new IllegalArgumentException("not a settings.json: no object");
+        return root.getAsJsonObject();
     }
 
     /** {@code iconThemeLayers}: the plugin has the layer of Material Icon Theme, its default, or none */
@@ -110,8 +130,9 @@ final class CoolVsCodeSettings {
         return value != null && value.isNumber() ? value.getAsDouble() : fallback;
     }
 
-    private static Map<String, String> map(JsonObject json, String key) {
-        Map<String, String> result = new LinkedHashMap<>();
+    /** An object of the file merged over the one of the base, key by key */
+    private static Map<String, String> map(JsonObject json, String key, @Nullable Map<String, String> base) {
+        Map<String, String> result = base == null ? new LinkedHashMap<>() : new LinkedHashMap<>(base);
         JsonElement value = json.get(PREFIX + key);
         if (value == null || !value.isJsonObject()) return result;
         for (Map.Entry<String, JsonElement> entry : value.getAsJsonObject().entrySet()) {
@@ -120,10 +141,11 @@ final class CoolVsCodeSettings {
         return result;
     }
 
-    private static List<String> list(JsonObject json, String key) {
-        List<String> result = new ArrayList<>();
+    /** A list of the file instead of the one of the base: VS Code does not merge lists */
+    private static List<String> list(JsonObject json, String key, @Nullable List<String> base) {
         JsonElement value = json.get(PREFIX + key);
-        if (!(value instanceof JsonArray array)) return result;
+        if (!(value instanceof JsonArray array)) return base == null ? new ArrayList<>() : new ArrayList<>(base);
+        List<String> result = new ArrayList<>();
         for (JsonElement item : array) {
             if (item instanceof JsonPrimitive primitive && primitive.isString()) result.add(primitive.getAsString());
         }

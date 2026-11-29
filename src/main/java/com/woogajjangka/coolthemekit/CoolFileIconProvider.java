@@ -13,9 +13,8 @@ import javax.swing.Icon;
 public final class CoolFileIconProvider implements FileIconProvider, DumbAware {
     @Override
     public @Nullable Icon getIcon(@NotNull VirtualFile file, int flags, @Nullable Project project) {
-        if (file.isDirectory()) {
-            return CoolIconResolver.forFolder(file, project);
-        }
-        return CoolIconResolver.forFile(file.getName(), file.getFileType());
+        return CoolIconsSettings.forProject(project, () -> file.isDirectory()
+                ? CoolIconResolver.forFolder(file, project)
+                : CoolIconResolver.forFile(file.getName(), file.getFileType()));
     }
 }

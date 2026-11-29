@@ -57,8 +57,8 @@ final class CoolIcons {
     private static final List<String> DEFAULT_PACKS = new ArrayList<>();
     private static final Map<String, Map<String, String>> PACK_ICONS = new HashMap<>();
     private static final Map<String, Set<String>> PACK_DEPENDS = new HashMap<>();
-    /** The icons of the packs last asked for, and those packs */
-    private static volatile Map.Entry<Set<String>, Map<String, String>> packChanges;
+    /** The icons of the choices of packs asked for (those of the settings, and of the projects with their own) */
+    private static final Map<Set<String>, Map<String, String>> PACK_CHANGES = new java.util.concurrent.ConcurrentHashMap<>();
 
 
     /**
@@ -173,16 +173,17 @@ final class CoolIcons {
      * name gets the icon of the choice of the packs it depends on that are on.
      */
     static @NotNull Map<String, String> packChanges(@NotNull Collection<String> active) {
-        Set<String> on = new HashSet<>(active);
-        Map.Entry<Set<String>, Map<String, String>> last = packChanges;
-        if (last != null && last.getKey().equals(on)) return last.getValue();
+        Set<String> on = Set.copyOf(active);
+        Map<String, String> known = PACK_CHANGES.get(on);
+        if (known != null) return known;
         Map<String, String> changes = new HashMap<>();
         for (Map.Entry<String, Map<String, String>> name : PACK_ICONS.entrySet()) {
             Set<String> depends = PACK_DEPENDS.getOrDefault(name.getKey(), Set.of());
             String choice = String.join(",", PACKS.stream().filter(pack -> depends.contains(pack) && on.contains(pack)).toList());
             if (name.getValue().containsKey(choice)) changes.put(name.getKey(), name.getValue().get(choice));
         }
-        packChanges = Map.entry(on, changes);
+        if (PACK_CHANGES.size() > 16) PACK_CHANGES.clear();
+        PACK_CHANGES.put(on, changes);
         return changes;
     }
 

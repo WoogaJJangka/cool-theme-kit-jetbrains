@@ -94,6 +94,12 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   (`applyVsCode`, 강조색 테마 색이 바뀌면 다시 시작 알림). 켜 있는 동안 설정 화면의 아이콘·강조색 칸은 잠긴다. IDE 의 파일
   감시(`addRootToWatch` + `BulkFileListener`)는 프로젝트 밖 파일의 바깥 변경을 알려 주지 않아서(2026-11-29 샌드박스에서 60초 동안
   없음) 시각을 본다. 샌드박스 로그로 확인: 시작 때 적용, 바꾼 뒤 3초 안에 다시 적용, 깨진 JSON 은 알림만.
+  - 작업 영역 설정(2026-11-29): Cool Theme Kit 명령(아이콘 스타일·팩·연결·폴더 색 등)은 설정을 `ConfigurationTarget.Workspace`
+    (열린 폴더의 `.vscode/settings.json`)에 쓴다. 그래서 따라갈 때는 열린 프로젝트마다 `<basePath>/.vscode/settings.json` 도 같은
+    주기로 보고, VS Code 처럼 따라가는 설정 위에 읽는다(`CoolVsCodeSettings.read(text, base)`: 객체는 키별로 합치고 목록은 바꿈).
+    그 프로젝트의 아이콘은 `CoolIconsSettings.forProject` 가 `ThreadLocal` 범위(`Scope`)로 그 설정을 쓰게 한다(세 아이콘 제공자가
+    감쌈, 아이콘 조회는 동기라 범위 안에서 끝남). 강조색은 IDE 에 테마가 하나라 따라가는 파일 것만(Cool Theme Kit 도 사용자 설정에 씀).
+    여러 폴더 작업 영역(`.code-workspace`)은 아직 없음.
 - **아이콘 팩(2026-11-29)**: VS Code `activeIconPacks`(16개, 기본 9개는 `packDefault`). 팩마다 따로 바꾼 결과를 더하면 틀린다
   (`redux`·`ngrx` 둘 다 `action.ts` 에 아이콘을 줘서 하나만 끄면 그대로, 둘 다 끄면 없음). 그래서 내보내기(`exportPacks`)가 팩
   없음·팩 하나씩·만날 수 있는 두 팩(같은 이름을 바꾸거나, 한쪽이 `pycharm` 이고 다른 쪽이 Python 파일을 바꿈)으로 이름마다 기대는
@@ -102,7 +108,9 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   테마와 비교. 팩 아이콘(`all-<style>`, `none-<style>`)도 스타일마다 복사. `mapping.tsv` 의 같은 이름(대소문자만 다름)은 VS Code 처럼
   JSON 에서 나중 것(`META-INF` 보다 층의 `meta-inf`).
 - 남은 차이 후보: 층 설정의 세부(`iconThemeByName`, 모드 override, 다른 테마), 번들에 없는 역할 표시 아이콘(연결로 생긴
-  `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), 작업 영역 설정(`.vscode/settings.json`), 팩과 연결이 겹칠 때의 `roleOwn`(기본 팩 기준).
+  `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), 여러 폴더 작업 영역(`.code-workspace`), 팩과 연결이 겹칠 때의 `roleOwn`(기본 팩
+  기준). 이 PC 의 프로젝트 파일 이름 4,990개는 모두 이름·확장자로 맞아서(남은 것은 해시 이름·`.adml`·`.mts`, 양쪽 같은 아이콘) 언어로
+  고르는 아이콘의 차이는 사실상 없다(2026-11-29 확인).
 - **강조색(2026-11-27)**: VS Code `accentColor`·`accentTargets`(`controls`·`tabs`·`folders`)와 같은 설정·프리셋·색
   (`CoolAccent` = Cool Theme Kit `src/themes/accent.ts` 포팅). Islands Dark·Light 에만 적용(VS Code 가 Cool Islands 에만 칠하듯).
   - 테마 색: `CoolThemeCustomizer` 가 플랫폼의 `UIThemeCustomizer`(`open` 서비스, `overrides="true"`)로 테마를 읽을 때
