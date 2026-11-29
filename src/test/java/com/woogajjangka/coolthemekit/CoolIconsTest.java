@@ -77,8 +77,15 @@ public class CoolIconsTest {
             assertNotNull(in);
             for (String line : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\n")) {
                 if (line.isEmpty() || line.startsWith("#") || line.startsWith("roleName\t")) continue; // a role, not an icon
-                String ref = line.split("\t")[2];
-                assertNotNull(ref, CoolIcons.class.getResource("/coolicons/" + ref + ".svg"));
+                if (line.startsWith("packName\t") || line.startsWith("packDefault\t")) continue; // a pack
+                String[] parts = line.split("\t", -1);
+                // packIcon <kind> <name> <packs> <icon, or - for none>
+                String ref = line.startsWith("packIcon\t") ? parts[4] : parts[2];
+                if (ref.equals("-")) continue;
+                assertNotNull(line, CoolIcons.class.getResource("/coolicons/" + ref + ".svg"));
+                for (String style : CoolIconsSettings.STYLES) {
+                    assertNotNull(style + ": " + line, CoolIcons.class.getResource(CoolIcons.root(style) + ref + ".svg"));
+                }
             }
         }
     }

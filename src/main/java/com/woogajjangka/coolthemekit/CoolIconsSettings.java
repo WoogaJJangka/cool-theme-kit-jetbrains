@@ -54,6 +54,12 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
         public String folderTheme = FOLDERS_SPECIFIC;
         /** VS Code {@code hideFileIcons}: no file icon at all (the folder icons are kept) */
         public boolean hideFileIcons = false;
+        /** Whether the settings above follow a VS Code settings.json ({@link CoolVsCodeFollower}) */
+        public boolean followVsCode = false;
+        /** The VS Code settings.json to import or follow; "" for the one of the default profile */
+        public String vsCodeSettingsPath = "";
+        /** VS Code {@code activeIconPacks}: the packs whose icons are on (Angular, NestJS, Rails, …), the defaults of VS Code */
+        public List<String> activeIconPacks = new ArrayList<>(CoolIcons.defaultIconPacks());
     }
 
     static final String FOLDERS_SPECIFIC = "specific";
@@ -260,5 +266,61 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
             ProjectView.getInstance(project).refresh();
             FileEditorManagerEx.getInstanceEx(project).refreshIcons();
         }
+    }
+
+    /** The packs whose icons are on, known ones only, in the order of VS Code; the defaults of VS Code in the unit tests. */
+    static @NotNull List<String> activeIconPacks() {
+        if (ApplicationManager.getApplication() == null) return CoolIcons.defaultIconPacks();
+        return knownPacks(getInstance().state.activeIconPacks);
+    }
+
+    static @NotNull List<String> knownPacks(@Nullable List<String> packs) {
+        return packs == null ? CoolIcons.defaultIconPacks() : CoolIcons.iconPacks().stream().filter(packs::contains).toList();
+    }
+
+    /** Sets the packs whose icons are on; the icons change at once. */
+    void setIconPacks(@NotNull List<String> packs) {
+        List<String> chosen = knownPacks(packs);
+        if (chosen.equals(knownPacks(state.activeIconPacks))) return;
+        state.activeIconPacks = new ArrayList<>(chosen);
+        refreshIcons();
+    }
+
+    /** The VS Code settings.json of the settings: the chosen one, or the one of the default profile */
+    static @NotNull java.nio.file.Path vsCodeSettings(@NotNull State state) {
+        String path = state.vsCodeSettingsPath == null ? "" : state.vsCodeSettingsPath.trim();
+        return path.isEmpty() ? CoolVsCodeSettings.defaultPath() : java.nio.file.Path.of(path);
+    }
+
+    /** The VS Code settings.json the settings follow, or null; null without an application (the unit tests). */
+    static @Nullable java.nio.file.Path followedVsCodeSettings() {
+        if (ApplicationManager.getApplication() == null) return null;
+        State s = getInstance().state;
+        return s.followVsCode ? vsCodeSettings(s) : null;
+    }
+
+    /** Sets whether the settings follow a VS Code settings.json, and which ("" for the default profile). */
+    void setFollowVsCode(boolean follow, @NotNull String path) {
+        String chosen = path.trim();
+        if (chosen.equals(CoolVsCodeSettings.defaultPath().toString())) chosen = "";
+        if (follow == state.followVsCode && chosen.equals(state.vsCodeSettingsPath)) return;
+        state.followVsCode = follow;
+        state.vsCodeSettingsPath = chosen;
+        CoolVsCodeFollower.forget();
+    }
+
+    /**
+     * Takes the settings read from a VS Code settings.json ({@link CoolVsCodeSettings#read}); the icons change at once.
+     * @return whether the colors of the theme change too: a restart shows them
+     */
+    boolean applyVsCode(@NotNull State read) {
+        setIconPacks(read.activeIconPacks == null ? CoolIcons.defaultIconPacks() : read.activeIconPacks);
+        setRoleMarks(read.roleMarks);
+        setIconThemeLayers(read.iconThemeLayers);
+        setFolderTheme(read.folderTheme, read.hideFileIcons);
+        setIcons(read.iconStyle, orEmpty(read.filesAssociations), orEmpty(read.foldersAssociations), orEmpty(read.languagesAssociations));
+        setFilters(read.folderColor, read.monochrome, read.monochromeColor, read.opacity, read.saturation);
+        String accent = CoolAccent.normalize(read.accentColor);
+        return setAccent(CoolAccent.isDefault(accent) ? null : accent, read.accentTargets == null ? List.of() : read.accentTargets);
     }
 }

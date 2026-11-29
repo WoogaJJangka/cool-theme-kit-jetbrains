@@ -120,12 +120,36 @@ abstract class SyncCoolIcons : DefaultTask() {
         @Suppress("UNCHECKED_CAST")
         val light = theme["light"] as Map<String, Any?>?
 
-        // icon id -> dist/<dir>/<stem>.svg
-        fun pathOf(id: String): Pair<String, String> {
-            val iconPath = definitions[id]?.get("iconPath") ?: error("no iconDefinition for $id")
+        // A theme that is not the default one (other settings) has the hash of its settings in its file names: <stem>~<n>.svg
+        val hash = Regex("~-?\\d+$")
+
+        // icon id -> <dir>/<stem>.svg of a theme (the default one unless given), without the hash of the settings
+        fun pathOf(id: String, of: Map<String, Map<String, String>> = definitions): Pair<String, String> {
+            val iconPath = of[id]?.get("iconPath") ?: error("no iconDefinition for $id")
             val parts = iconPath.split('/')
-            return parts[parts.size - 2] to parts.last().removeSuffix(".svg")
+            return parts[parts.size - 2] to parts.last().removeSuffix(".svg").replace(hash, "")
         }
+
+        // "<dir>/<stem>" -> the svg of a generated theme folder
+        fun indexOf(folder: File): Map<String, File> {
+            val files = mutableMapOf<String, File>()
+            for (dir in listOf("files", "folders", "foldersOpen", "layers")) {
+                folder.resolve(dir).listFiles()?.filter { it.name.endsWith(".svg") }?.forEach {
+                    files.putIfAbsent("$dir/${it.name.removeSuffix(".svg").replace(hash, "")}", it)
+                }
+            }
+            return files
+        }
+
+        // activeIconPacks: the themes with every pack and no pack have the icons of any choice of packs, besides dist
+        val iconsExport = iconsDir.get().asFile
+        val packsExport = iconsExport.resolve("packs")
+        fun packThemes(style: String) = listOf("all-$style", "none-$style").map { packsExport.resolve(it) }
+        check(packThemes("glass").all { it.resolve("a-file-icon-vscode-icon-theme.json").isFile }) {
+            "$packsExport is incomplete: run `bun run export:jetbrains-icons` in Cool Theme Kit first"
+        }
+        // the icons of dist first, then those of the themes with every pack and no pack
+        val sources = (packThemes("glass").reversed() + dist).map(::indexOf).reduce { found, first -> found + first }
 
         val out = outputDir.get().asFile
         out.deleteRecursively()
@@ -136,15 +160,14 @@ abstract class SyncCoolIcons : DefaultTask() {
             val key = "$dir/$stem"
             if (!copied.add(key)) return
             if (from != stem) copiedFrom[key] = "$dir/$from"
-            val src = dist.resolve("$dir/$from.svg")
-            check(src.isFile) { "$src not found" }
+            val src = sources["$dir/$from"] ?: error("$dir/$from.svg not found in $dist nor $packsExport")
             copySvg(src, out.resolve("$dir/$stem.svg"))
         }
 
         // Resolves the icon of one key for both themes and returns "<dir>/<stem>" (the light/base name).
-        fun resolve(darkId: String, lightId: String): String {
-            val (darkDir, darkStem) = pathOf(darkId)
-            val (lightDir, lightStem) = pathOf(lightId)
+        fun resolve(darkId: String, lightId: String, of: Map<String, Map<String, String>> = definitions): String {
+            val (darkDir, darkStem) = pathOf(darkId, of)
+            val (lightDir, lightStem) = pathOf(lightId, of)
             check(darkDir == lightDir) { "$darkId and $lightId are in different folders" }
             copy(lightDir, lightStem)
             when {
@@ -164,41 +187,114 @@ abstract class SyncCoolIcons : DefaultTask() {
         val withoutDark = mutableSetOf<String>() // "<dir>/<stem>" used with the same icon in both themes
         val withDark = mutableSetOf<String>()
 
-        fun add(kind: String, key: String, darkId: String, lightId: String) {
-            val darkStem = pathOf(darkId).second
-            val ref = resolve(darkId, lightId)
+        // The icon of one name, "<kind>\t<name>" -> "<dir>/<stem>", copying the icon
+        fun refOf(darkId: String, lightId: String, of: Map<String, Map<String, String>> = definitions): String {
+            val darkStem = pathOf(darkId, of).second
+            val ref = resolve(darkId, lightId, of)
             if (darkStem == ref.substringAfter('/')) withoutDark += ref else withDark += ref
-            lines += "$kind\t${norm(key)}\t$ref"
+            return ref
         }
 
-        // VS Code shows the "expanded" icon of a folder while it is open in the tree (CoolFolderIcon does the same).
-        for (kind in listOf("fileNames", "fileExtensions", "languageIds", "folderNames", "folderNamesExpanded")) {
-            val lightSection = section(light, kind)
-            for ((key, id) in section(theme, kind)) add(kind, key, id, lightSection[key] ?: id)
+        fun add(kind: String, key: String, darkId: String, lightId: String) {
+            lines += "$kind\t${norm(key)}\t${refOf(darkId, lightId)}"
         }
-        for (kind in listOf("file", "folder", "folderExpanded", "rootFolder", "rootFolderExpanded")) {
-            val id = theme[kind] as String
-            val lightId = light?.get(kind) as String? ?: id
-            add("default", kind, id, lightId)
+
+        // The names of a theme: "<kind>\t<name>" -> icon (the kinds of the names, and "default" for the default icons).
+        // VS Code shows the "expanded" icon of a folder while it is open in the tree (CoolFolderIcon does the same).
+        fun namesOf(json: Map<String, Any?>): Map<String, String> {
+            @Suppress("UNCHECKED_CAST")
+            val of = json["iconDefinitions"] as Map<String, Map<String, String>>
+
+            @Suppress("UNCHECKED_CAST")
+            val jsonLight = json["light"] as Map<String, Any?>?
+            val names = sortedMapOf<String, String>()
+            for (kind in listOf("fileNames", "fileExtensions", "languageIds", "folderNames", "folderNamesExpanded")) {
+                val lightSection = section(jsonLight, kind)
+                for ((key, id) in section(json, kind)) names["$kind\t${norm(key)}"] = refOf(id, lightSection[key] ?: id, of)
+            }
+            for (kind in listOf("file", "folder", "folderExpanded", "rootFolder", "rootFolderExpanded")) {
+                val id = json[kind] as String
+                names["default\t${norm(kind)}"] = refOf(id, jsonLight?.get(kind) as String? ?: id, of)
+            }
+            return names
+        }
+
+        val names = namesOf(theme)
+        for ((name, ref) in names) lines += "$name\t$ref"
+
+        // activeIconPacks: a name some pack changes gets its icon from the few packs it depends on (packs.json "names"):
+        // "packIcon <kind> <name> <the packs of those that are on, comma separated> <icon, or - for none>" for every
+        // choice of them, from the themes of those choices (packs.json "sets"). "packName <pack> <n>": every pack, in the
+        // order of VS Code; "packDefault <pack> on": those VS Code enables by default. The fixtures of CoolIconPacksTest:
+        // what other choices of packs change from the default ones in VS Code (the samples, every pack, no pack).
+        fun changes(from: Map<String, String>, to: Map<String, String>) =
+            (from.keys + to.keys).filter { from[it] != to[it] }.sorted().map { "$it\t${to[it] ?: "-"}" }
+
+        @Suppress("UNCHECKED_CAST")
+        fun readTheme(folder: File) = JsonSlurper().parse(folder.resolve("a-file-icon-vscode-icon-theme.json"), "UTF-8") as Map<String, Any?>
+
+        @Suppress("UNCHECKED_CAST")
+        val packsJson = JsonSlurper().parse(iconsExport.resolve("packs.json"), "UTF-8") as Map<String, Any?>
+
+        @Suppress("UNCHECKED_CAST")
+        val allPacks = packsJson["packs"] as List<String>
+
+        @Suppress("UNCHECKED_CAST")
+        val sets = packsJson["sets"] as List<Map<String, Any?>>
+        val setNames = sets.associate { set ->
+            @Suppress("UNCHECKED_CAST")
+            (set["packs"] as List<String>).joinToString(",") to namesOf(readTheme(packsExport.resolve(set["folder"] as String)))
+        }
+        for ((index, pack) in allPacks.withIndex()) lines += "packName\t$pack\t$index"
+
+        @Suppress("UNCHECKED_CAST")
+        for (pack in packsJson["default"] as List<String>) lines += "packDefault\t$pack\ton"
+
+        @Suppress("UNCHECKED_CAST")
+        for ((name, packs) in packsJson["names"] as Map<String, List<String>>) {
+            val choices = packs.fold(listOf(listOf<String>())) { found, pack -> found + found.map { it + pack } }
+            for (choice in choices) {
+                val key = allPacks.filter { it in choice }.joinToString(",")
+                val choiceNames = setNames[key] ?: error("no theme of the packs [$key] in $packsExport: run `bun run export:jetbrains-icons` again")
+                lines += "packIcon\t$name\t$key\t${choiceNames[name] ?: "-"}"
+            }
+        }
+        val packFixtures = mutableListOf(
+            "# Generated by `gradlew syncIcons` from Cool Theme Kit (bun run export:jetbrains-icons). Do not edit.",
+            "# packs <n> <the packs, comma separated> | <n> <kind> <name> <icon, or - for none>: what changes from the default packs",
+        )
+
+        @Suppress("UNCHECKED_CAST")
+        val samples = (packsJson["samples"] as List<Map<String, Any?>>).map { (it["packs"] as List<String>) to packsExport.resolve(it["folder"] as String) } +
+            listOf(allPacks to packsExport.resolve("all-glass"), listOf<String>() to packsExport.resolve("none-glass"))
+        for ((index, sample) in samples.withIndex()) {
+            packFixtures += "packs\t$index\t${sample.first.joinToString(",")}"
+            for (change in changes(names, namesOf(readTheme(sample.second)))) packFixtures += "$index\t$change"
         }
 
         // Every bundled icon by its VS Code name, for the associations of the user, which may give a name any of them:
-        // files/<id> is the file icon <id>, folders/<x> and foldersOpen/<x> the folder icon <x> (folder-<x>, folder-<x>-open)
-        for (id in definitions.keys.sorted()) {
-            if (id.endsWith("_dark")) continue
-            val darkId = if ("${id}_dark" in definitions) "${id}_dark" else id
-            val dir = pathOf(id).first
-            when {
-                dir == "files" -> add("fileIcon", id, darkId, id)
-                dir == "folders" && id.startsWith("folder-") -> add("folderIcon", id.removePrefix("folder-"), darkId, id)
-                dir == "foldersOpen" && id.startsWith("folder-") && id.endsWith("-open") ->
-                    add("folderIconExpanded", id.removePrefix("folder-").removeSuffix("-open"), darkId, id)
+        // files/<id> is the file icon <id>, folders/<x> and foldersOpen/<x> the folder icon <x> (folder-<x>, folder-<x>-open).
+        // The icons of the packs too: VS Code gives any of them.
+        for (json in listOf(theme, readTheme(packsExport.resolve("all-glass")))) {
+            @Suppress("UNCHECKED_CAST")
+            val of = json["iconDefinitions"] as Map<String, Map<String, String>>
+            for (id in of.keys.sorted()) {
+                if (id.endsWith("_dark")) continue
+                val darkId = if ("${id}_dark" in of) "${id}_dark" else id
+                val dir = pathOf(id, of).first
+                val entry = when {
+                    dir == "files" -> "fileIcon\t${norm(id)}"
+                    dir == "folders" && id.startsWith("folder-") -> "folderIcon\t${norm(id.removePrefix("folder-"))}"
+                    dir == "foldersOpen" && id.startsWith("folder-") && id.endsWith("-open") ->
+                        "folderIconExpanded\t${norm(id.removePrefix("folder-").removeSuffix("-open"))}"
+                    else -> null
+                } ?: continue
+                if (lines.none { it.startsWith("$entry\t") }) lines += "$entry\t${refOf(darkId, id, of)}"
             }
         }
 
         // The names with a role, and the icon of those that have one of their own (without the marks): a file association
         // of the user can change the icon under the mark of the others (CoolAssociations).
-        val iconsExport = iconsDir.get().asFile
         val roleNamesFile = iconsExport.resolve("role-names.json")
         val noMarksFile = iconsExport.resolve("no-role-marks/a-file-icon-vscode-icon-theme.json")
         check(roleNamesFile.isFile && noMarksFile.isFile) {
@@ -269,13 +365,13 @@ abstract class SyncCoolIcons : DefaultTask() {
         fixtures.deleteRecursively()
         fixtures.mkdirs()
         accentFile.copyTo(fixtures.resolve("accent.json"), overwrite = true)
+        fixtures.resolve("packs.tsv").writeText(packFixtures.joinToString("\n", postfix = "\n"), Charsets.UTF_8)
         logger.lifecycle("Accent: ${used.size} icons take the folder color, fixtures -> $fixtures")
 
         // The other icon styles (iconStyles in gradle.properties: flat, glossy): the svg of that style of every icon copied
         // above, into coolicons-<style>/. Each theme points every name to the same icons, only drawn otherwise (checked
         // here); its files carry the hash of the settings (<stem>~<n>.svg). Then the icons of the style the folder color
         // changes, as for the glass ones (folder-color.txt, and the fixtures of CoolFolderColorTest).
-        val hash = Regex("~-?\\d+$")
         fun stemOf(definitions: Map<String, Map<String, String>>, id: String?): String? =
             id?.let { definitions[it]?.get("iconPath")?.split('/')?.takeLast(2)?.joinToString("/")?.removeSuffix(".svg")?.replace(hash, "") }
 
@@ -306,12 +402,8 @@ abstract class SyncCoolIcons : DefaultTask() {
                     }
                 }
             }
-            val styleFiles = mutableMapOf<String, File>()
-            for (dir in listOf("files", "folders", "foldersOpen", "layers")) {
-                styleExport.resolve(dir).listFiles()?.filter { it.name.endsWith(".svg") }?.forEach {
-                    styleFiles["$dir/${it.name.removeSuffix(".svg").replace(hash, "")}"] = it
-                }
-            }
+            // the icons of the style, then those of its themes with every pack and no pack (activeIconPacks)
+            val styleFiles = (packThemes(style).reversed() + styleExport).map(::indexOf).reduce { found, first -> found + first }
             val styleOut = stylesOut.resolve("coolicons-$style")
             styleOut.deleteRecursively()
             for (key in copied.sorted()) {

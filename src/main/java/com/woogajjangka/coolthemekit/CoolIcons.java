@@ -12,9 +12,14 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -43,6 +48,17 @@ final class CoolIcons {
     /** The file names with a role ({@code main.py} -> {@code run}), and the icon of those that have one of their own. */
     private static final Map<String, String> ROLE_NAMES = new HashMap<>();
     private static final Map<String, String> ROLE_OWN = new HashMap<>();
+    /**
+     * {@code activeIconPacks}: every pack (in the order of VS Code), those VS Code enables by default, and the names some
+     * pack changes: {@code "<kind>\t<name>"} -> the packs it depends on -> the icon for each choice of them
+     * ({@code "redux,ngrx"}, in the order of VS Code; null for no icon).
+     */
+    private static final List<String> PACKS = new ArrayList<>();
+    private static final List<String> DEFAULT_PACKS = new ArrayList<>();
+    private static final Map<String, Map<String, String>> PACK_ICONS = new HashMap<>();
+    private static final Map<String, Set<String>> PACK_DEPENDS = new HashMap<>();
+    /** The icons of the packs last asked for, and those packs */
+    private static volatile Map.Entry<Set<String>, Map<String, String>> packChanges;
 
 
     /**
@@ -96,6 +112,7 @@ final class CoolIcons {
                 if (line.isEmpty() || line.charAt(0) == '#') continue;
                 String[] parts = line.split("\t", 3);
                 if (parts.length != 3) continue;
+                if (readPack(parts)) continue;
                 Map<String, String> target = switch (parts[0]) {
                     case "fileNames" -> FILE_NAMES;
                     case "fileExtensions" -> FILE_EXTENSIONS;
@@ -115,6 +132,80 @@ final class CoolIcons {
         } catch (IOException e) {
             LOG.warn("Cannot read coolicons/mapping.tsv", e);
         }
+    }
+
+    /**
+     * A line of the packs: {@code packName <pack> <n>}, {@code packDefault <pack> on}, and
+     * {@code packIcon <kind> <name> <the packs on, comma separated> <icon|->} (the name, then the packs).
+     */
+    private static boolean readPack(String[] parts) {
+        switch (parts[0]) {
+            case "packName" -> PACKS.add(parts[1]);
+            case "packDefault" -> DEFAULT_PACKS.add(parts[1]);
+            case "packIcon" -> {
+                String[] rest = parts[2].split("\t", -1);
+                if (rest.length == 3) {
+                    String key = parts[1] + "\t" + rest[0];
+                    PACK_ICONS.computeIfAbsent(key, name -> new HashMap<>()).put(rest[1], "-".equals(rest[2]) ? null : rest[2]);
+                    Set<String> depends = PACK_DEPENDS.computeIfAbsent(key, name -> new HashSet<>());
+                    if (!rest[1].isEmpty()) depends.addAll(List.of(rest[1].split(",")));
+                }
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Every pack of {@code activeIconPacks}, in the order of VS Code */
+    static @NotNull List<String> iconPacks() {
+        return List.copyOf(PACKS);
+    }
+
+    /** The packs VS Code enables by default */
+    static @NotNull List<String> defaultIconPacks() {
+        return List.copyOf(DEFAULT_PACKS);
+    }
+
+    /**
+     * The icons of the names some pack changes, with these packs on: {@code "<kind>\t<name>"} -> icon, null for none. A
+     * name gets the icon of the choice of the packs it depends on that are on.
+     */
+    static @NotNull Map<String, String> packChanges(@NotNull Collection<String> active) {
+        Set<String> on = new HashSet<>(active);
+        Map.Entry<Set<String>, Map<String, String>> last = packChanges;
+        if (last != null && last.getKey().equals(on)) return last.getValue();
+        Map<String, String> changes = new HashMap<>();
+        for (Map.Entry<String, Map<String, String>> name : PACK_ICONS.entrySet()) {
+            Set<String> depends = PACK_DEPENDS.getOrDefault(name.getKey(), Set.of());
+            String choice = String.join(",", PACKS.stream().filter(pack -> depends.contains(pack) && on.contains(pack)).toList());
+            if (name.getValue().containsKey(choice)) changes.put(name.getKey(), name.getValue().get(choice));
+        }
+        packChanges = Map.entry(on, changes);
+        return changes;
+    }
+
+    /** The icon of a name of one kind ({@code fileNames}, …, {@code default}) with these packs, or null */
+    static @Nullable String mapped(@NotNull String kind, @NotNull String name, @NotNull Collection<String> active) {
+        Map<String, String> changes = packChanges(active);
+        String key = kind + "\t" + name;
+        if (changes.containsKey(key)) return changes.get(key);
+        Map<String, String> names = switch (kind) {
+            case "fileNames" -> FILE_NAMES;
+            case "fileExtensions" -> FILE_EXTENSIONS;
+            case "languageIds" -> LANGUAGE_IDS;
+            case "folderNames" -> FOLDER_NAMES;
+            case "folderNamesExpanded" -> FOLDER_NAMES_EXPANDED;
+            case "default" -> DEFAULTS;
+            default -> Map.of();
+        };
+        return names.get(name);
+    }
+
+    /** {@link #mapped} with the packs of the settings */
+    private static @Nullable String mapped(@NotNull String kind, @NotNull String name) {
+        return mapped(kind, name, CoolIconsSettings.activeIconPacks());
     }
 
     static String normalize(@NotNull String name) {
@@ -144,7 +235,7 @@ final class CoolIcons {
     /** The icon of a language, from its VS Code id or its JetBrains id ({@code Shell Script}), or null. */
     static @Nullable String languageIcon(@Nullable String languageId) {
         String id = vscodeLanguageId(languageId);
-        return id == null ? null : shown(LANGUAGE_IDS.get(id));
+        return id == null ? null : shown(mapped("languageIds", id));
     }
 
     /** The VS Code id of a language id, VS Code or JetBrains, in lower case; null for none. */
@@ -157,12 +248,12 @@ final class CoolIcons {
 
     /** The icon of a whole file name in the theme ({@code name} normalized), or null. */
     static @Nullable String fileNameIcon(@NotNull String name) {
-        return shown(FILE_NAMES.get(name));
+        return shown(mapped("fileNames", name));
     }
 
     /** The icon of one extension in the theme ({@code d.ts}, normalized), or null. */
     static @Nullable String fileExtensionIcon(@NotNull String extension) {
-        return shown(FILE_EXTENSIONS.get(extension));
+        return shown(mapped("fileExtensions", extension));
     }
 
     /** A bundled file icon by its VS Code name ({@code rust}, {@code typeScript}), in any case, or null. */
@@ -196,7 +287,7 @@ final class CoolIcons {
     }
 
     static @Nullable String defaultFileIcon() {
-        return DEFAULTS.get("file");
+        return mapped("default", "file");
     }
 
     /** The icon of a file, from its name and (when known) its language id. */
@@ -217,13 +308,13 @@ final class CoolIcons {
 
     /** The icon of a folder from its name, or the plain folder icon; {@code expanded}: the icon of the open folder. */
     static @Nullable String folderIcon(@NotNull String folderName, boolean expanded) {
-        String icon = shown((expanded ? FOLDER_NAMES_EXPANDED : FOLDER_NAMES).get(normalize(folderName)));
-        return icon != null ? icon : DEFAULTS.get(expanded ? "folderexpanded" : "folder");
+        String icon = shown(mapped(expanded ? "folderNamesExpanded" : "folderNames", normalize(folderName)));
+        return icon != null ? icon : defaultFolderIcon(expanded);
     }
 
     /** The plain folder icon, closed or open. */
     static @Nullable String defaultFolderIcon(boolean expanded) {
-        return DEFAULTS.get(expanded ? "folderexpanded" : "folder");
+        return mapped("default", expanded ? "folderexpanded" : "folder");
     }
 
     static @Nullable String folderIcon(@NotNull String folderName) {
@@ -231,7 +322,7 @@ final class CoolIcons {
     }
 
     static @Nullable String rootFolderIcon(boolean expanded) {
-        return DEFAULTS.get(expanded ? "rootfolderexpanded" : "rootfolder"); // the keys are stored in lower case
+        return mapped("default", expanded ? "rootfolderexpanded" : "rootfolder"); // the keys are stored in lower case
     }
 
     static @Nullable String rootFolderIcon() {

@@ -71,6 +71,8 @@ final class CoolVsCodeSettings {
         state.saturation = number(json, "saturation", state.saturation);
         state.accentColor = string(json, "accentColor", state.accentColor);
         state.accentTargets = list(json, "accentTargets");
+        // VS Code takes a value that is no list as the default; "none" (or any name of no pack) is no pack
+        if (json.get(PREFIX + "activeIconPacks") instanceof JsonArray) state.activeIconPacks = list(json, "activeIconPacks");
         JsonElement layers = json.get(PREFIX + "iconThemeLayers");
         if (layers != null) state.iconThemeLayers = hasMaterialIconTheme(layers);
         return state;

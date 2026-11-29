@@ -39,6 +39,8 @@ public final class CoolIconsConfigurable implements Configurable {
     private static final CoolAccent.Preset CUSTOM = new CoolAccent.Preset("custom", "", null);
 
     private com.intellij.openapi.ui.TextFieldWithBrowseButton vsCodeSettings;
+    private javax.swing.JButton importButton;
+    private JBCheckBox followVsCode;
     private JBCheckBox roleMarks;
     private JBCheckBox iconThemeLayers;
     private ComboBox<String> folderTheme;
@@ -55,6 +57,7 @@ public final class CoolIconsConfigurable implements Configurable {
     private ComboBox<CoolAccent.Preset> accentPreset;
     private ColorPanel accentColor;
     private final List<JBCheckBox> targets = new ArrayList<>();
+    private final List<JBCheckBox> packs = new ArrayList<>();
     private boolean updating;
 
     @Override
@@ -76,11 +79,17 @@ public final class CoolIconsConfigurable implements Configurable {
         vsCodeSettings.setText(CoolVsCodeSettings.defaultPath().toString());
         vsCodeSettings.addBrowseFolderListener(null,
                 com.intellij.openapi.fileChooser.FileChooserDescriptorFactory.singleFile());
-        javax.swing.JButton importButton = new javax.swing.JButton(CoolThemeKitBundle.message("settings.vscode.import"));
+        importButton = new javax.swing.JButton(CoolThemeKitBundle.message("settings.vscode.import"));
         importButton.addActionListener(event -> importFromVsCode());
         JPanel vsCodeRow = new JPanel(new java.awt.BorderLayout(JBUI.scale(8), 0));
         vsCodeRow.add(vsCodeSettings, java.awt.BorderLayout.CENTER);
         vsCodeRow.add(importButton, java.awt.BorderLayout.EAST);
+        followVsCode = new JBCheckBox(CoolThemeKitBundle.message("settings.vscode.follow"));
+        followVsCode.addActionListener(event -> {
+            // the page shows what following gives at once; a file that cannot be read is not followed
+            if (followVsCode.isSelected() && !importFromVsCode()) followVsCode.setSelected(false);
+            updateFollowing();
+        });
         roleMarks = new JBCheckBox(CoolThemeKitBundle.message("settings.roleMarks"));
         iconThemeLayers = new JBCheckBox(CoolThemeKitBundle.message("settings.iconThemeLayers"));
         folderTheme = new ComboBox<>(CoolIconsSettings.FOLDER_THEMES.toArray(String[]::new));
@@ -91,6 +100,15 @@ public final class CoolIconsConfigurable implements Configurable {
             }
         });
         hideFileIcons = new JBCheckBox(CoolThemeKitBundle.message("settings.hideFileIcons"));
+        // the names of the packs, as the picker of VS Code shows them
+        JPanel packsPanel = new JPanel(new java.awt.GridLayout(0, 6, JBUI.scale(8), 0));
+        packs.clear();
+        for (String pack : CoolIcons.iconPacks()) {
+            JBCheckBox box = new JBCheckBox(pack);
+            box.putClientProperty("pack", pack);
+            packs.add(box);
+            packsPanel.add(box);
+        }
         iconStyle = new ComboBox<>(CoolIconsSettings.STYLES.toArray(String[]::new));
         iconStyle.setRenderer(new SimpleListCellRenderer<>() {
             @Override
@@ -166,6 +184,8 @@ public final class CoolIconsConfigurable implements Configurable {
         JPanel panel = FormBuilder.createFormBuilder()
                 .addLabeledComponent(CoolThemeKitBundle.message("settings.vscode"), vsCodeRow)
                 .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.vscode.hint")), 0)
+                .addComponentToRightColumn(followVsCode)
+                .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.vscode.follow.hint")), 0)
                 .addLabeledComponent(CoolThemeKitBundle.message("settings.iconStyle"), iconStyle)
                 .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.iconStyle.hint")), 0)
                 .addComponent(roleMarks)
@@ -174,6 +194,8 @@ public final class CoolIconsConfigurable implements Configurable {
                 .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.iconThemeLayers.hint")), 0)
                 .addLabeledComponent(CoolThemeKitBundle.message("settings.folderTheme"), folderTheme)
                 .addComponent(hideFileIcons)
+                .addLabeledComponent(CoolThemeKitBundle.message("settings.iconPacks"), packsPanel)
+                .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.iconPacks.hint")), 0)
                 .addComponent(new TitledSeparator(CoolThemeKitBundle.message("settings.colors.title")), JBUI.scale(12))
                 .addLabeledComponent(CoolThemeKitBundle.message("settings.folderColor"), folderColor)
                 .addComponentToRightColumn(hint(CoolThemeKitBundle.message("settings.folderColor.hint")), 0)
@@ -225,16 +247,45 @@ public final class CoolIconsConfigurable implements Configurable {
         return CoolAccent.isDefault(hex) ? null : hex;
     }
 
+    private List<String> chosenPacks() {
+        List<String> chosen = new ArrayList<>();
+        for (JBCheckBox box : packs) if (box.isSelected()) chosen.add((String) box.getClientProperty("pack"));
+        return chosen;
+    }
+
     private List<String> chosenTargets() {
         List<String> chosen = new ArrayList<>();
         for (JBCheckBox box : targets) if (box.isSelected()) chosen.add((String) box.getClientProperty("target"));
         return chosen;
     }
 
+    /** The settings page while it follows VS Code: what VS Code sets is not changed here */
+    private void updateFollowing() {
+        boolean free = !followVsCode.isSelected();
+        importButton.setEnabled(free);
+        for (JComponent component : List.of(iconStyle, roleMarks, iconThemeLayers, folderTheme, hideFileIcons, folderColor, monochrome,
+                opacity, saturation, filesAssociations.getComponent(), foldersAssociations.getComponent(),
+                languagesAssociations.getComponent(), accentPreset, accentColor)) {
+            UIUtil.setEnabled(component, free, true);
+        }
+        for (JBCheckBox box : targets) box.setEnabled(free);
+        for (JBCheckBox box : packs) box.setEnabled(free);
+        monochromeColor.setEnabled(free && monochrome.isSelected());
+    }
+
+    /** The path of the field as the settings keep it: "" for the settings.json of the default profile */
+    private String chosenPath() {
+        String path = vsCodeSettings.getText().trim();
+        return path.equals(CoolVsCodeSettings.defaultPath().toString()) ? "" : path;
+    }
+
     @Override
     public boolean isModified() {
         CoolIconsSettings.State state = CoolIconsSettings.getInstance().getState();
-        return roleMarks.isSelected() != state.roleMarks
+        return followVsCode.isSelected() != state.followVsCode
+                || !chosenPath().equals(state.vsCodeSettingsPath == null ? "" : state.vsCodeSettingsPath.trim())
+                || !chosenPacks().equals(CoolIconsSettings.knownPacks(state.activeIconPacks))
+                || roleMarks.isSelected() != state.roleMarks
                 || iconThemeLayers.isSelected() != state.iconThemeLayers
                 || !Objects.equals(folderTheme.getSelectedItem(), CoolIconsSettings.folderTheme())
                 || hideFileIcons.isSelected() != state.hideFileIcons
@@ -252,8 +303,27 @@ public final class CoolIconsConfigurable implements Configurable {
     }
 
     @Override
-    public void apply() {
+    public void apply() throws com.intellij.openapi.options.ConfigurationException {
         CoolIconsSettings settings = CoolIconsSettings.getInstance();
+        if (followVsCode.isSelected()) {
+            // the file as it is now, not as the page was filled with it
+            String path = vsCodeSettings.getText().trim();
+            CoolIconsSettings.State read;
+            try {
+                // an invalid path is an IllegalArgumentException too
+                read = CoolVsCodeSettings.read(java.nio.file.Files.readString(java.nio.file.Path.of(path)));
+            } catch (java.io.IOException | IllegalArgumentException e) {
+                throw new com.intellij.openapi.options.ConfigurationException(
+                        CoolThemeKitBundle.message("settings.vscode.error", path, e.getMessage()));
+            }
+            settings.setFollowVsCode(true, vsCodeSettings.getText());
+            if (settings.applyVsCode(read)) offerRestart();
+            fill(settings.getState());
+            CoolVsCodeFollower.sync();
+            return;
+        }
+        settings.setFollowVsCode(false, vsCodeSettings.getText());
+        settings.setIconPacks(chosenPacks());
         settings.setRoleMarks(roleMarks.isSelected());
         settings.setIconThemeLayers(iconThemeLayers.isSelected());
         settings.setFolderTheme((String) Objects.requireNonNull(folderTheme.getSelectedItem()), hideFileIcons.isSelected());
@@ -266,7 +336,7 @@ public final class CoolIconsConfigurable implements Configurable {
     }
 
     /** The colors of the theme are read once: a restart shows them (in Islands Dark and Light) */
-    private static void offerRestart() {
+    static void offerRestart() {
         UIThemeLookAndFeelInfo laf = LafManager.getInstance().getCurrentUIThemeLookAndFeel();
         if (laf == null || !CoolThemeCustomizer.THEMES.containsKey(laf.getName())) return;
         Notification notification = new Notification("Cool Theme Kit",
@@ -281,21 +351,28 @@ public final class CoolIconsConfigurable implements Configurable {
     /**
      * Fills the form with the Cool Theme Kit settings of VS Code; Apply saves them. A setting VS Code does not have gets
      * its default value, as in VS Code.
+     * @return whether the file could be read
      */
-    private void importFromVsCode() {
-        java.nio.file.Path path = java.nio.file.Path.of(vsCodeSettings.getText().trim());
+    private boolean importFromVsCode() {
+        String path = vsCodeSettings.getText().trim();
         try {
-            fill(CoolVsCodeSettings.read(java.nio.file.Files.readString(path)));
+            fill(CoolVsCodeSettings.read(java.nio.file.Files.readString(java.nio.file.Path.of(path))));
+            return true;
         } catch (java.io.IOException | IllegalArgumentException e) {
             com.intellij.openapi.ui.Messages.showErrorDialog(vsCodeSettings,
                     CoolThemeKitBundle.message("settings.vscode.error", path, e.getMessage()),
                     CoolThemeKitBundle.message("settings.vscode.import"));
+            return false;
         }
     }
 
     @Override
     public void reset() {
-        fill(CoolIconsSettings.getInstance().getState());
+        CoolIconsSettings.State state = CoolIconsSettings.getInstance().getState();
+        vsCodeSettings.setText(CoolIconsSettings.vsCodeSettings(state).toString());
+        followVsCode.setSelected(state.followVsCode);
+        fill(state);
+        updateFollowing();
     }
 
     /** The form with the values of a state: the saved one, or the one read from VS Code */
@@ -304,6 +381,8 @@ public final class CoolIconsConfigurable implements Configurable {
         iconThemeLayers.setSelected(state.iconThemeLayers);
         folderTheme.setSelectedItem(CoolIconsSettings.FOLDER_THEMES.contains(state.folderTheme) ? state.folderTheme : CoolIconsSettings.FOLDERS_SPECIFIC);
         hideFileIcons.setSelected(state.hideFileIcons);
+        List<String> active = CoolIconsSettings.knownPacks(state.activeIconPacks);
+        for (JBCheckBox box : packs) box.setSelected(active.contains((String) box.getClientProperty("pack")));
         iconStyle.setSelectedItem(CoolIconsSettings.STYLES.contains(state.iconStyle) ? state.iconStyle : CoolIconsSettings.GLASS);
         filesAssociations.setValue(orEmpty(state.filesAssociations));
         foldersAssociations.setValue(orEmpty(state.foldersAssociations));
@@ -349,6 +428,8 @@ public final class CoolIconsConfigurable implements Configurable {
     @Override
     public void disposeUIResources() {
         vsCodeSettings = null;
+        importButton = null;
+        followVsCode = null;
         roleMarks = null;
         iconThemeLayers = null;
         folderTheme = null;
@@ -365,5 +446,6 @@ public final class CoolIconsConfigurable implements Configurable {
         accentPreset = null;
         accentColor = null;
         targets.clear();
+        packs.clear();
     }
 }

@@ -75,6 +75,16 @@ public class CoolVsCodeSettingsTest {
     }
 
     @Test
+    public void withoutAFileNothingIsFollowed() {
+        CoolIconsSettings.State state = new CoolIconsSettings.State();
+        assertFalse(state.followVsCode);
+        assertEquals("an empty path is the default profile", CoolVsCodeSettings.defaultPath(), CoolIconsSettings.vsCodeSettings(state));
+        state.vsCodeSettingsPath = " D:\\profiles\\settings.json ";
+        assertEquals(java.nio.file.Path.of("D:\\profiles\\settings.json"), CoolIconsSettings.vsCodeSettings(state));
+        assertEquals("no application, nothing to follow", null, CoolIconsSettings.followedVsCodeSettings());
+    }
+
+    @Test
     public void classicFoldersKeepOnlyTheAssociationsOfTheUser() {
         CoolAssociations associations = new CoolAssociations(Map.of(), Map.of("candles", "charts"), Map.of());
         assertEquals("folders/charts", associations.folderIcon("candles", false, false));

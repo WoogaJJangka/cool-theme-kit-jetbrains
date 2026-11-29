@@ -24,8 +24,12 @@ other JetBrains IDEs.
   `iconThemeLayers` by default. It can be turned off in the same settings.
 - The folder icons can be the plain folder for every name or none (`folderTheme`: specific, classic, none), and the file
   icons can be hidden (`hideFileIcons`).
+- The icon packs of VS Code (`activeIconPacks`: angular, nest, rails, redux…), with the same packs on by default.
 - **Import from VS Code** fills the settings page with the Cool Theme Kit settings (`a-file-icon-vscode.*`) of your VS Code
   `settings.json` (the default profile is found by itself; pick the file of another profile). Apply saves them.
+- **Follow this file** keeps them the same as in VS Code: the plugin reads the file again whenever it changes (when a
+  project opens, when you come back to the IDE, and when its time changes, looked at every 2 seconds), so you change
+  the settings in VS Code only.
 - Source, test and resource roots and excluded folders keep the icons of the IDE, which tell what the folder is in the
   project.
 
@@ -90,6 +94,13 @@ Install the zip with **Settings | Plugins | ⚙ | Install Plugin from Disk...**.
   extension you give a bundled icon gets that icon with the mark of its role. `CoolAssociationsParityTest` checks sample
   associations against the theme VS Code generates with them. Unlike VS Code, a value that names no icon and no
   existing SVG file is left out (VS Code then shows no icon at all).
+- The icon packs: a name some pack changes depends on a few packs (`redux` and `ngrx` both give `action.ts` an icon,
+  `pycharm` gives the Python files of the others the PyCharm icon). Cool Theme Kit generates the theme of every choice
+  of those packs (`bun run export:jetbrains-icons`, `packs/`), and `syncIcons` keeps the icon of each choice in
+  `mapping.tsv`. `CoolIconPacksTest` checks other choices, every pack and no pack against the themes VS Code generates.
+- `CoolVsCodeFollower` follows the settings.json: it reads it when a project opens and when the IDE is activated, and
+  looks at its time and size every 2 seconds (the file is outside every project, so the file watcher of the IDE does
+  not report it). A file that cannot be read leaves the settings as they are.
 
 ## License
 

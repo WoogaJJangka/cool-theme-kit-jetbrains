@@ -30,7 +30,7 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
 | 플러그인 zip (`build/distributions/`) | `./gradlew buildPlugin` |
 | 단위 테스트 | `./gradlew test` |
 | 샌드박스 IDE (폴더 열기) | `./gradlew runIde -PrunIdeProject=<폴더>` (샌드박스는 `java.exe` 창, 끄면 gradle 도 끝남) |
-| 아이콘 다시 복사 | `./gradlew syncIcons` (먼저 `../cool-theme-kit` 에서 `bun run build` → `bun run export:jetbrains` → `bun run export:jetbrains-icons`) |
+| 아이콘 다시 복사 | `./gradlew syncIcons` (먼저 `../cool-theme-kit` 에서 `bun run build` → `bun run export:jetbrains` → `bun run export:jetbrains-icons`, 마지막은 팩 조합 테마까지 약 11분) |
 
 ## 구조
 - `CoolIcons`: `mapping.tsv` 읽기 + 이름 맞추기(플랫폼 서비스 없이 도는 순수 조회, 단위 테스트 대상).
@@ -88,8 +88,20 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   `%APPDATA%\Code\User\settings.json`, 프로필은 `User/profiles/<id>/` 를 직접 고름)의 `a-file-icon-vscode.*` 로 화면을 채운다
   (`CoolVsCodeSettings`, 없는 설정은 VS Code 기본값, `iconThemeLayers` 는 material-icon-theme 이 있는지만). 적용을 눌러야 저장.
   이 PC 의 settings.json 은 파일 연결 12개·폴더 연결 7개로 읽히고, 그 아이콘이 모두 플러그인에 있다(2026-11-27 확인).
-- 남은 차이 후보: `activeIconPacks`, 층 설정의 세부(`iconThemeByName`, 모드 override, 다른 테마), 번들에 없는 역할 표시 아이콘(연결로
-  생긴 `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), VS Code 설정을 계속 따라가기(지금은 버튼으로 한 번 가져온다).
+- **VS Code 설정 따라가기(2026-11-29)**: "이 파일 따라가기"(`followVsCode`, 파일은 `vsCodeSettingsPath`, "" = 기본 프로필)를 켜면
+  `CoolVsCodeFollower` 가 프로젝트를 열 때·IDE 가 앞으로 올 때·2초마다 파일의 시각·크기를 보고 바뀌었으면 읽어서 적용한다
+  (`applyVsCode`, 강조색 테마 색이 바뀌면 다시 시작 알림). 켜 있는 동안 설정 화면의 아이콘·강조색 칸은 잠긴다. IDE 의 파일
+  감시(`addRootToWatch` + `BulkFileListener`)는 프로젝트 밖 파일의 바깥 변경을 알려 주지 않아서(2026-11-29 샌드박스에서 60초 동안
+  없음) 시각을 본다. 샌드박스 로그로 확인: 시작 때 적용, 바꾼 뒤 3초 안에 다시 적용, 깨진 JSON 은 알림만.
+- **아이콘 팩(2026-11-29)**: VS Code `activeIconPacks`(16개, 기본 9개는 `packDefault`). 팩마다 따로 바꾼 결과를 더하면 틀린다
+  (`redux`·`ngrx` 둘 다 `action.ts` 에 아이콘을 줘서 하나만 끄면 그대로, 둘 다 끄면 없음). 그래서 내보내기(`exportPacks`)가 팩
+  없음·팩 하나씩·만날 수 있는 두 팩(같은 이름을 바꾸거나, 한쪽이 `pycharm` 이고 다른 쪽이 Python 파일을 바꿈)으로 이름마다 기대는
+  팩들을 찾고, 그 팩들의 모든 조합 테마를 만든다. `syncIcons` 가 `packIcon <kind> <이름> <켜진 팩들> <아이콘|->` 로 적고,
+  `CoolIcons.mapped` 가 이름이 기대는 팩 중 켜진 것들의 줄을 쓴다. 표본 조합·모든 팩·팩 없음을 `CoolIconPacksTest` 가 VS Code
+  테마와 비교. 팩 아이콘(`all-<style>`, `none-<style>`)도 스타일마다 복사. `mapping.tsv` 의 같은 이름(대소문자만 다름)은 VS Code 처럼
+  JSON 에서 나중 것(`META-INF` 보다 층의 `meta-inf`).
+- 남은 차이 후보: 층 설정의 세부(`iconThemeByName`, 모드 override, 다른 테마), 번들에 없는 역할 표시 아이콘(연결로 생긴
+  `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), 작업 영역 설정(`.vscode/settings.json`), 팩과 연결이 겹칠 때의 `roleOwn`(기본 팩 기준).
 - **강조색(2026-11-27)**: VS Code `accentColor`·`accentTargets`(`controls`·`tabs`·`folders`)와 같은 설정·프리셋·색
   (`CoolAccent` = Cool Theme Kit `src/themes/accent.ts` 포팅). Islands Dark·Light 에만 적용(VS Code 가 Cool Islands 에만 칠하듯).
   - 테마 색: `CoolThemeCustomizer` 가 플랫폼의 `UIThemeCustomizer`(`open` 서비스, `overrides="true"`)로 테마를 읽을 때
