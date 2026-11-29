@@ -32,7 +32,7 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
         public String accentColor = "";
         /** VS Code {@code accentTargets}: {@code controls}, {@code tabs}, {@code folders} also take the accent */
         public List<String> accentTargets = new ArrayList<>();
-        /** VS Code {@code iconStyle}: {@code glass} (the default), {@code glossy} or {@code flat} */
+        /** VS Code {@code iconStyle}: {@code glass} (the default), {@code glossy}, {@code tile} or {@code flat} */
         public String iconStyle = GLASS;
         /** VS Code {@code filesAssociations}: {@code *.ext} or a file name -> a bundled icon name or an SVG file */
         public Map<String, String> filesAssociations = new LinkedHashMap<>();
@@ -64,9 +64,11 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     static final String GLASS = "glass";
     static final String GLOSSY = "glossy";
+    /** The glass style of Cool Theme Kit before 2026-11-29: a glyph on a tile, a glass folder */
+    static final String TILE = "tile";
     static final String FLAT = "flat";
     /** The values of {@code iconStyle}, in the order of VS Code */
-    static final List<String> STYLES = List.of(GLASS, GLOSSY, FLAT);
+    static final List<String> STYLES = List.of(GLASS, GLOSSY, TILE, FLAT);
 
     private State state = new State();
     /** The associations of the state, read once for every icon asked for. */

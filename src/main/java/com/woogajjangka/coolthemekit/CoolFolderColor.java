@@ -8,11 +8,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The folder color of Cool Theme Kit on an icon drawn in the glass style ({@code accentTargets: folders} in VS Code
- * paints it with the accent). In VS Code the setting recolors the plain folders and the icons drawn in the folder color
- * (most {@code .xxxignore} files), and the glass style derives every color of the icon from that color
- * ({@code glassFolder}, {@code glassFile} of {@code src/icons/glass/glassIcons.ts}). The icons copied from VS Code were
- * drawn with the default color, so recoloring one gives again the derived colors from the new one:
+ * The folder color of Cool Theme Kit on an icon ({@code accentTargets: folders} in VS Code paints it with the accent).
+ * In VS Code the setting recolors the plain folders and the icons drawn in the folder color (most {@code .xxxignore}
+ * files). The glass, glossy and flat styles draw the icon itself in it; the tile style derives every color of the icon
+ * from it ({@code tileFolder}, {@code tileFile} of {@code src/icons/glass/glassIcons.ts}). The icons copied from VS Code
+ * were drawn with the default color, so recoloring a tiled one gives again the derived colors from the new one:
  * <ul>
  *   <li>a folder: the gradients of its back ({@code ctk-b}) and front ({@code ctk-f}), and the glyph of its badge
  *       ({@code ctk-k});</li>
@@ -40,13 +40,13 @@ final class CoolFolderColor {
     static @NotNull String recolor(@NotNull String svg, @NotNull String color) {
         String to = color.toLowerCase(Locale.ROOT);
         if (svg.contains("id=\"ctk-b\"")) {
-            // glassFolder: the back, the front, the glyph of a badge on the front
+            // tileFolder: the back, the front, the glyph of a badge on the front
             String result = gradient(svg, "b", mix(to, BLACK, 0.16), mix(to, BLACK, 0.34));
             result = gradient(result, "f", mix(to, WHITE, 0.3), mix(to, BLACK, 0.04));
             return flood(result, inkOn(mix(to, WHITE, 0.14)));
         }
         if (svg.contains("id=\"ctk-t\"")) {
-            // glassFile: the tile, the glyph, and the icon under the glyph filter painted in the folder color
+            // tileFile: the tile, the glyph, and the icon under the glyph filter painted in the folder color
             String result = gradient(svg, "t", mix(to, WHITE, 0.18), mix(to, BLACK, 0.16));
             result = flood(result, inkOn(to));
             return result.replaceAll("(?i)fill=\"" + DEFAULT_COLOR + "\"", "fill=\"" + to + "\"");
@@ -63,11 +63,11 @@ final class CoolFolderColor {
     }
 
     /**
-     * The icon of a style ({@link CoolIconsSettings#STYLES}) drawn with {@code color}: the glass icons derive their colors
-     * from it, the flat and the glossy ones (the flat icon under the shading of the glass style) are painted in it.
+     * The icon of a style ({@link CoolIconsSettings#STYLES}) drawn with {@code color}: the tile icons derive their colors
+     * from it, the others (the flat icon, as it is, as glass or shaded) are painted in it.
      */
     static @NotNull String recolor(@NotNull String svg, @NotNull String color, @NotNull String style) {
-        return CoolIconsSettings.GLASS.equals(style) ? recolor(svg, color) : recolorFlat(svg, color);
+        return CoolIconsSettings.TILE.equals(style) ? recolor(svg, color) : recolorFlat(svg, color);
     }
 
     /** The stops of the gradient {@code ctk-<id>}, top to bottom */

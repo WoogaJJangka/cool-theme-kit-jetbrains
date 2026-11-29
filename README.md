@@ -4,15 +4,17 @@ The **Cool Icons** of [Cool Theme Kit](https://github.com/WoogaJJangka/cool-them
 other JetBrains IDEs.
 
 - Every file and folder gets the icon PyCharm gives it with the Atom Material Icons plugin, drawn in the glass style of
-  Cool Theme Kit: the glyph on the same rounded tile for files, the same rounded folder for folders.
-- The glyph is the JetBrains New UI icon where the IDE has one, the Atom Material Icons one elsewhere.
+  Cool Theme Kit: each icon in its own shape and colors, half transparent with its outline opaque in its own colors,
+  all about the same size.
+- In the tile style, the glyph on the same rounded tile for files (the JetBrains New UI icon where the IDE has one, the
+  Atom Material Icons one elsewhere) and the same rounded folder for folders.
 - Files with a role show a small mark: run (`main.py`), package (`__init__.py`), test (`conftest.py`), settings
   (`settings.py`). Common names without an icon of their own (`datasets`, `results`, `.claude`, `.env.local`) get one.
   The marks can be turned off in **Settings | Appearance & Behavior | Cool Theme Kit** (`roleMarks` in VS Code).
 - An expanded folder shows the open folder icon, as in the VS Code explorer.
 - The same settings as in VS Code, in **Settings | Appearance & Behavior | Cool Theme Kit**: the icon style (`iconStyle`:
-  glass; glossy, the icons in their own shape with the shading of the glass style; or flat, as the JetBrains icon plugin
-  draws them), and your own icons for names (`filesAssociations`,
+  glass; glossy, the same icons opaque and shaded; tile, glyphs on tiles; or flat, as the JetBrains icon plugin draws
+  them), and your own icons for names (`filesAssociations`,
   `foldersAssociations`, `languagesAssociations`: `*.foo` → `rust`, `README.md` → `docs`, a folder `src` → `tests`, or
   the path of an SVG file). The entries of your VS Code settings can be copied as they are.
 - The icon colors of VS Code too: the folder color (`folderColor`), one color for every icon (`monochrome`,
@@ -75,7 +77,7 @@ Install the zip with **Settings | Plugins | ⚙ | Install Plugin from Disk...**.
   folder and picks one when painted: a tree paints a row by placing the renderer at the row's bounds, so the row being
   painted is the one at the renderer's position. Outside a tree it is the closed folder.
 - The other icon styles (`src/main/resources/coolicons-<style>/`, `iconStyles` in `gradle.properties`: `flat`,
-  `glossy`) are the same names drawn with that `iconStyle`: Cool Theme Kit writes those themes with
+  `glossy`, `tile`) are the same names drawn with that `iconStyle`: Cool Theme Kit writes those themes with
   `bun run export:jetbrains-icons`, and `syncIcons` checks that each points every name to the same icons.
 - The names Cool Icons has no icon for: the same export mixes each theme with Material Icon Theme as VS Code does by
   default (read from the VS Code of the computer that exports), and its icons go to `coolicons*/layers/` with its

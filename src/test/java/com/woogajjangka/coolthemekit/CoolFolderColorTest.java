@@ -73,6 +73,11 @@ public class CoolFolderColorTest {
     }
 
     @Test
+    public void sameTileIconsAsVsCode() throws Exception {
+        sameIconsAsVsCode(CoolIconsSettings.TILE);
+    }
+
+    @Test
     public void otherIconsKeepTheirColor() {
         for (String style : CoolIconsSettings.STYLES) {
             assertTrue(!CoolRecoloredIcons.takesFolderColor("folders/src", style));

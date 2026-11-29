@@ -12,6 +12,7 @@ files/earthlyignore
 files/eslintcache
 files/eslintignore
 files/fossaignore
+files/gitignore
 files/helixignore
 files/helmignore
 files/herokuignore
