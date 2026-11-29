@@ -7,8 +7,8 @@
     <p>The <b>Cool Icons</b> of Cool Theme Kit for VS Code, in PyCharm and the other JetBrains IDEs.</p>
     <ul>
       <li>Every file and folder gets the icon the Atom Material Icons plugin gives it, drawn in the glass style of Cool
-          Theme Kit: each icon in its own shape and colors, half transparent with its outline opaque, all about the
-          same size.</li>
+          Theme Kit: each icon in its own shape and colors, a quarter transparent with a little light on its top edges,
+          all about the same size.</li>
       <li>Or the other styles of Cool Theme Kit: glossy; tile, the glyph on the same rounded tile for files (the
           JetBrains New UI icon where the IDE has one) and the same rounded folder for folders; or flat.</li>
       <li>Files with a role show a small mark: run (<code>main.py</code>), package (<code>__init__.py</code>), test
