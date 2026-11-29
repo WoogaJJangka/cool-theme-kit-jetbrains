@@ -16,12 +16,12 @@ public final class CoolPsiIconProvider extends IconProvider implements DumbAware
     @Override
     public @Nullable Icon getIcon(@NotNull PsiElement element, int flags) {
         if (element instanceof PsiDirectory directory) {
-            return CoolIconResolver.forFolder(directory.getVirtualFile(), directory.getProject());
+            return CoolIconsSettings.forProject(directory.getProject(), () -> CoolIconResolver.forFolder(directory.getVirtualFile(), directory.getProject()));
         }
         if (element instanceof PsiFile file) {
             VirtualFile virtualFile = file.getVirtualFile();
             String name = virtualFile != null ? virtualFile.getName() : file.getName();
-            return CoolIconResolver.forFile(name, file.getFileType());
+            return CoolIconsSettings.forProject(file.getProject(), () -> CoolIconResolver.forFile(name, file.getFileType()));
         }
         return null;
     }

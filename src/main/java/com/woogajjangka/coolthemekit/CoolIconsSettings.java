@@ -54,6 +54,75 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
         public String folderTheme = FOLDERS_SPECIFIC;
         /** VS Code {@code hideFileIcons}: no file icon at all (the folder icons are kept) */
         public boolean hideFileIcons = false;
+        /** Whether the settings above follow a VS Code settings.json ({@link CoolVsCodeFollower}) */
+        public boolean followVsCode = false;
+        /** The VS Code settings.json to import or follow; "" for the one of the default profile */
+        public String vsCodeSettingsPath = "";
+        /** VS Code {@code activeIconPacks}: the packs whose icons are on (Angular, NestJS, Rails, …), the defaults of VS Code */
+        public List<String> activeIconPacks = new ArrayList<>(CoolIcons.defaultIconPacks());
+
+        /** A copy, with copies of its lists and maps */
+        @NotNull State copy() {
+            State copy = new State();
+            copy.roleMarks = roleMarks;
+            copy.accentColor = accentColor;
+            copy.accentTargets = accentTargets == null ? null : new ArrayList<>(accentTargets);
+            copy.iconStyle = iconStyle;
+            copy.filesAssociations = filesAssociations == null ? null : new LinkedHashMap<>(filesAssociations);
+            copy.foldersAssociations = foldersAssociations == null ? null : new LinkedHashMap<>(foldersAssociations);
+            copy.languagesAssociations = languagesAssociations == null ? null : new LinkedHashMap<>(languagesAssociations);
+            copy.folderColor = folderColor;
+            copy.monochrome = monochrome;
+            copy.monochromeColor = monochromeColor;
+            copy.opacity = opacity;
+            copy.saturation = saturation;
+            copy.iconThemeLayers = iconThemeLayers;
+            copy.folderTheme = folderTheme;
+            copy.hideFileIcons = hideFileIcons;
+            copy.followVsCode = followVsCode;
+            copy.vsCodeSettingsPath = vsCodeSettingsPath;
+            copy.activeIconPacks = activeIconPacks == null ? null : new ArrayList<>(activeIconPacks);
+            return copy;
+        }
+    }
+
+    /**
+     * The icon settings of a project that has its own: the VS Code workspace settings of its folder
+     * ({@code .vscode/settings.json}) over the followed settings ({@link CoolVsCodeFollower#workspace}).
+     */
+    record Scope(@NotNull State state, @NotNull CoolAssociations associations) {
+        static @NotNull Scope of(@NotNull State state) {
+            return new Scope(state, new CoolAssociations(orEmpty(state.filesAssociations), orEmpty(state.foldersAssociations),
+                    orEmpty(state.languagesAssociations)));
+        }
+    }
+
+    /** The scope of the icon lookups of this thread, while they are for a project that has its own settings */
+    private static final ThreadLocal<Scope> SCOPE = new ThreadLocal<>();
+
+    /** Runs the icon lookups of a file of a project with the icon settings of that project. */
+    static <T> T forProject(@Nullable Project project, @NotNull java.util.function.Supplier<T> lookup) {
+        return inScope(CoolVsCodeFollower.workspace(project), lookup);
+    }
+
+    /** Runs icon lookups with the settings of a scope; with these settings for none. */
+    static <T> T inScope(@Nullable Scope scope, @NotNull java.util.function.Supplier<T> lookup) {
+        if (scope == null) return lookup.get();
+        Scope before = SCOPE.get();
+        SCOPE.set(scope);
+        try {
+            return lookup.get();
+        } finally {
+            if (before == null) SCOPE.remove();
+            else SCOPE.set(before);
+        }
+    }
+
+    /** The settings the icons are drawn with: those of the scope, or these; null without an application (the unit tests). */
+    private static @Nullable State icons() {
+        Scope scope = SCOPE.get();
+        if (scope != null) return scope.state();
+        return ApplicationManager.getApplication() == null ? null : getInstance().state;
     }
 
     static final String FOLDERS_SPECIFIC = "specific";
@@ -80,7 +149,8 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     /** The value the resolver reads; true without an application (the unit tests). */
     static boolean roleMarks() {
-        return ApplicationManager.getApplication() == null || getInstance().state.roleMarks;
+        State s = icons();
+        return s == null || s.roleMarks;
     }
 
     /** The accent ({@code #rrggbb}), or null for the Islands blue; null without an application (the unit tests) */
@@ -105,8 +175,9 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
      */
     static @Nullable String folderColor() {
         if (!accentTargets().contains("folders")) {
-            if (ApplicationManager.getApplication() == null) return null;
-            String color = hexColor(getInstance().state.folderColor);
+            State s = icons();
+            if (s == null) return null;
+            String color = hexColor(s.folderColor);
             return color == null || color.equalsIgnoreCase(CoolFolderColor.DEFAULT_COLOR) ? null : color;
         }
         String accent = accent();
@@ -120,14 +191,16 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     /** The folder theme, one of {@link #FOLDER_THEMES}; specific in the unit tests or for an unknown value. */
     static @NotNull String folderTheme() {
-        if (ApplicationManager.getApplication() == null) return FOLDERS_SPECIFIC;
-        String theme = getInstance().state.folderTheme;
+        State s = icons();
+        if (s == null) return FOLDERS_SPECIFIC;
+        String theme = s.folderTheme;
         return FOLDER_THEMES.contains(theme) ? theme : FOLDERS_SPECIFIC;
     }
 
     /** Whether the file icons are hidden; false in the unit tests. */
     static boolean hideFileIcons() {
-        return ApplicationManager.getApplication() != null && getInstance().state.hideFileIcons;
+        State s = icons();
+        return s != null && s.hideFileIcons;
     }
 
     void setFolderTheme(@NotNull String folderTheme, boolean hideFileIcons) {
@@ -140,7 +213,8 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     /** Whether the icons of Material Icon Theme fill the names Cool Icons has no icon for; true in the unit tests. */
     static boolean iconThemeLayers() {
-        return ApplicationManager.getApplication() == null || getInstance().state.iconThemeLayers;
+        State s = icons();
+        return s == null || s.iconThemeLayers;
     }
 
     void setIconThemeLayers(boolean iconThemeLayers) {
@@ -151,8 +225,8 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     /** The filters of the icons: the folder color (or accent), monochrome, opacity, saturation; none in the unit tests. */
     static @NotNull CoolIconFilters.Settings filters() {
-        if (ApplicationManager.getApplication() == null) return CoolIconFilters.Settings.NONE;
-        State s = getInstance().state;
+        State s = icons();
+        if (s == null) return CoolIconFilters.Settings.NONE;
         String monochrome = s.monochrome ? hexColor(s.monochromeColor) : null;
         return new CoolIconFilters.Settings(folderColor(), monochrome, unit(s.opacity), unit(s.saturation));
     }
@@ -179,13 +253,16 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
 
     /** The icon style, one of {@link #STYLES}; glass without an application (the unit tests) or for an unknown value. */
     static @NotNull String iconStyle() {
-        if (ApplicationManager.getApplication() == null) return GLASS;
-        String style = getInstance().state.iconStyle;
+        State s = icons();
+        if (s == null) return GLASS;
+        String style = s.iconStyle;
         return STYLES.contains(style) ? style : GLASS;
     }
 
     /** The associations of the user; none without an application (the unit tests). */
     static @NotNull CoolAssociations associations() {
+        Scope scope = SCOPE.get();
+        if (scope != null) return scope.associations();
         if (ApplicationManager.getApplication() == null) return CoolAssociations.NONE;
         CoolIconsSettings settings = getInstance();
         CoolAssociations current = settings.associations;
@@ -260,5 +337,64 @@ public final class CoolIconsSettings implements PersistentStateComponent<CoolIco
             ProjectView.getInstance(project).refresh();
             FileEditorManagerEx.getInstanceEx(project).refreshIcons();
         }
+    }
+
+    /** The packs whose icons are on, known ones only, in the order of VS Code; the defaults of VS Code in the unit tests. */
+    static @NotNull List<String> activeIconPacks() {
+        State s = icons();
+        return s == null ? CoolIcons.defaultIconPacks() : knownPacks(s.activeIconPacks);
+    }
+
+    static @NotNull List<String> knownPacks(@Nullable List<String> packs) {
+        return packs == null ? CoolIcons.defaultIconPacks() : CoolIcons.iconPacks().stream().filter(packs::contains).toList();
+    }
+
+    /** Sets the packs whose icons are on; the icons change at once. */
+    void setIconPacks(@NotNull List<String> packs) {
+        List<String> chosen = knownPacks(packs);
+        if (chosen.equals(knownPacks(state.activeIconPacks))) return;
+        state.activeIconPacks = new ArrayList<>(chosen);
+        refreshIcons();
+    }
+
+    /** The VS Code settings.json of the settings: the chosen one, or the one of the default profile */
+    static @NotNull java.nio.file.Path vsCodeSettings(@NotNull State state) {
+        String path = state.vsCodeSettingsPath == null ? "" : state.vsCodeSettingsPath.trim();
+        return path.isEmpty() ? CoolVsCodeSettings.defaultPath() : java.nio.file.Path.of(path);
+    }
+
+    /** The VS Code settings.json the settings follow, or null; null without an application (the unit tests). */
+    static @Nullable java.nio.file.Path followedVsCodeSettings() {
+        if (ApplicationManager.getApplication() == null) return null;
+        State s = getInstance().state;
+        return s.followVsCode ? vsCodeSettings(s) : null;
+    }
+
+    /** Sets whether the settings follow a VS Code settings.json, and which ("" for the default profile). */
+    void setFollowVsCode(boolean follow, @NotNull String path) {
+        String chosen = path.trim();
+        if (chosen.equals(CoolVsCodeSettings.defaultPath().toString())) chosen = "";
+        if (follow == state.followVsCode && chosen.equals(state.vsCodeSettingsPath)) return;
+        boolean followed = state.followVsCode;
+        state.followVsCode = follow;
+        state.vsCodeSettingsPath = chosen;
+        CoolVsCodeFollower.forget();
+        // the projects with workspace settings of their own get these settings again
+        if (followed) refreshIcons();
+    }
+
+    /**
+     * Takes the settings read from a VS Code settings.json ({@link CoolVsCodeSettings#read}); the icons change at once.
+     * @return whether the colors of the theme change too: a restart shows them
+     */
+    boolean applyVsCode(@NotNull State read) {
+        setIconPacks(read.activeIconPacks == null ? CoolIcons.defaultIconPacks() : read.activeIconPacks);
+        setRoleMarks(read.roleMarks);
+        setIconThemeLayers(read.iconThemeLayers);
+        setFolderTheme(read.folderTheme, read.hideFileIcons);
+        setIcons(read.iconStyle, orEmpty(read.filesAssociations), orEmpty(read.foldersAssociations), orEmpty(read.languagesAssociations));
+        setFilters(read.folderColor, read.monochrome, read.monochromeColor, read.opacity, read.saturation);
+        String accent = CoolAccent.normalize(read.accentColor);
+        return setAccent(CoolAccent.isDefault(accent) ? null : accent, read.accentTargets == null ? List.of() : read.accentTargets);
     }
 }

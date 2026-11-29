@@ -4592,7 +4592,17 @@ fileIcon	angular2resolver	files/angular2resolver
 fileIcon	angular2service	files/angular2service
 fileIcon	angularapprouting	files/angularapprouting
 fileIcon	angularcli	files/angularCli
+fileIcon	angularcomponent	files/angularcomponent
+fileIcon	angularcontroller	files/angularcontroller
+fileIcon	angulardirective	files/angulardirective
+fileIcon	angularguard	files/angularguard
+fileIcon	angularinterceptor	files/angularinterceptor
 fileIcon	angularjs	files/angularjs
+fileIcon	angularmodule	files/angularmodule
+fileIcon	angularpipe	files/angularpipe
+fileIcon	angularresolver	files/angularresolver
+fileIcon	angularrouting	files/angularrouting
+fileIcon	angularservice	files/angularservice
 fileIcon	angulartailwind	files/angulartailwind
 fileIcon	animate	files/animate
 fileIcon	animestudio	files/animestudio
@@ -4851,6 +4861,7 @@ fileIcon	csound	files/csound
 fileIcon	cspell	files/cspell
 fileIcon	csproj	files/csproj
 fileIcon	css	files/css
+fileIcon	css2	files/css2
 fileIcon	csscomb	files/csscomb
 fileIcon	csslint	files/csslint
 fileIcon	cssmap	files/cssmap
@@ -6195,6 +6206,7 @@ fileIcon	vite	files/vite
 fileIcon	vitest	files/vitest
 fileIcon	vm	files/vm
 fileIcon	vmware	files/vmware
+fileIcon	volt	files/volt
 fileIcon	vray	files/vray
 fileIcon	vs	files/vs
 fileIcon	vscode	files/vscode
@@ -12164,7 +12176,6 @@ folderNames	.message	folders/messages
 folderNames	.messages	folders/messages
 folderNames	.messaging	folders/messages
 folderNames	.meta	folders/meta
-folderNames	.meta-inf	folders/idea
 folderNames	.meta-inf	layers/material-icon-theme_folder-config_folder
 folderNames	.metadata	folders/meta
 folderNames	.metas	folders/meta
@@ -14998,7 +15009,6 @@ folderNames	_message	folders/messages
 folderNames	_messages	folders/messages
 folderNames	_messaging	folders/messages
 folderNames	_meta	folders/meta
-folderNames	_meta-inf	folders/idea
 folderNames	_meta-inf	layers/material-icon-theme_folder-config_folder
 folderNames	_metadata	folders/meta
 folderNames	_metas	folders/meta
@@ -16878,7 +16888,6 @@ folderNames	message	folders/messages
 folderNames	messages	folders/messages
 folderNames	messaging	folders/messages
 folderNames	meta	folders/meta
-folderNames	meta-inf	folders/idea
 folderNames	meta-inf	layers/material-icon-theme_folder-config_folder
 folderNames	metadata	folders/meta
 folderNames	metas	folders/meta
@@ -19706,7 +19715,6 @@ folderNamesExpanded	.message	foldersOpen/messages
 folderNamesExpanded	.messages	foldersOpen/messages
 folderNamesExpanded	.messaging	foldersOpen/messages
 folderNamesExpanded	.meta	foldersOpen/meta
-folderNamesExpanded	.meta-inf	foldersOpen/idea
 folderNamesExpanded	.meta-inf	layers/material-icon-theme_folder-config-open_folder
 folderNamesExpanded	.metadata	foldersOpen/meta
 folderNamesExpanded	.metas	foldersOpen/meta
@@ -22540,7 +22548,6 @@ folderNamesExpanded	_message	foldersOpen/messages
 folderNamesExpanded	_messages	foldersOpen/messages
 folderNamesExpanded	_messaging	foldersOpen/messages
 folderNamesExpanded	_meta	foldersOpen/meta
-folderNamesExpanded	_meta-inf	foldersOpen/idea
 folderNamesExpanded	_meta-inf	layers/material-icon-theme_folder-config-open_folder
 folderNamesExpanded	_metadata	foldersOpen/meta
 folderNamesExpanded	_metas	foldersOpen/meta
@@ -24420,7 +24427,6 @@ folderNamesExpanded	message	foldersOpen/messages
 folderNamesExpanded	messages	foldersOpen/messages
 folderNamesExpanded	messaging	foldersOpen/messages
 folderNamesExpanded	meta	foldersOpen/meta
-folderNamesExpanded	meta-inf	foldersOpen/idea
 folderNamesExpanded	meta-inf	layers/material-icon-theme_folder-config-open_folder
 folderNamesExpanded	metadata	foldersOpen/meta
 folderNamesExpanded	metas	foldersOpen/meta
@@ -26594,7 +26600,6 @@ languageIds	terminfo	files/db
 languageIds	terraform	files/terraform
 languageIds	terraform-vars	files/terraform
 languageIds	terragrunt	files/terraform
-languageIds	testoutput	files/vb
 languageIds	testoutput	layers/material-icon-theme_visualstudio
 languageIds	tex	files/tex
 languageIds	text	files/text
@@ -26789,6 +26794,1623 @@ languageIds	zone	files/dns
 languageIds	zork	files/zork
 languageIds	zs	files/zenscript
 languageIds	zscript	files/zbrush
+packDefault	angular2	on
+packDefault	nest	on
+packDefault	next	on
+packDefault	ngrx	on
+packDefault	pycharm	on
+packDefault	rails	on
+packDefault	recoil	on
+packDefault	redux	on
+packDefault	tests	on
+packIcon	fileExtensions	404.js		-
+packIcon	fileExtensions	404.js	next	files/next-404
+packIcon	fileExtensions	404.jsx		-
+packIcon	fileExtensions	404.jsx	next	files/next-404
+packIcon	fileExtensions	404.ts		-
+packIcon	fileExtensions	404.ts	next	files/next-404
+packIcon	fileExtensions	404.tsx		-
+packIcon	fileExtensions	404.tsx	next	files/next-404
+packIcon	fileExtensions	action.js		-
+packIcon	fileExtensions	action.js	ngrx	files/ngrx-actions
+packIcon	fileExtensions	action.js	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	action.js	redux	files/redux-action
+packIcon	fileExtensions	action.jsx		-
+packIcon	fileExtensions	action.jsx	ngrx	files/ngrx-actions
+packIcon	fileExtensions	action.jsx	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	action.jsx	redux	files/redux-action
+packIcon	fileExtensions	action.ts		-
+packIcon	fileExtensions	action.ts	ngrx	files/ngrx-actions
+packIcon	fileExtensions	action.ts	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	action.ts	redux	files/redux-action
+packIcon	fileExtensions	action.tsx		-
+packIcon	fileExtensions	action.tsx	ngrx	files/ngrx-actions
+packIcon	fileExtensions	action.tsx	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	action.tsx	redux	files/redux-action
+packIcon	fileExtensions	action/js		-
+packIcon	fileExtensions	action/js	redux	files/redux-action-files
+packIcon	fileExtensions	action/jsx		-
+packIcon	fileExtensions	action/jsx	redux	files/redux-action-files
+packIcon	fileExtensions	action/ts		-
+packIcon	fileExtensions	action/ts	redux	files/redux-action-files
+packIcon	fileExtensions	action/tsx		-
+packIcon	fileExtensions	action/tsx	redux	files/redux-action-files
+packIcon	fileExtensions	actions.js		-
+packIcon	fileExtensions	actions.js	ngrx	files/ngrx-actions
+packIcon	fileExtensions	actions.js	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	actions.js	redux	files/redux-action
+packIcon	fileExtensions	actions.jsx		-
+packIcon	fileExtensions	actions.jsx	ngrx	files/ngrx-actions
+packIcon	fileExtensions	actions.jsx	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	actions.jsx	redux	files/redux-action
+packIcon	fileExtensions	actions.ts		-
+packIcon	fileExtensions	actions.ts	ngrx	files/ngrx-actions
+packIcon	fileExtensions	actions.ts	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	actions.ts	redux	files/redux-action
+packIcon	fileExtensions	actions.tsx		-
+packIcon	fileExtensions	actions.tsx	ngrx	files/ngrx-actions
+packIcon	fileExtensions	actions.tsx	ngrx,redux	files/ngrx-actions
+packIcon	fileExtensions	actions.tsx	redux	files/redux-action
+packIcon	fileExtensions	actions/cjs		-
+packIcon	fileExtensions	actions/cjs	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/js		-
+packIcon	fileExtensions	actions/js	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/js	ngrx,redux	files/redux-action-files
+packIcon	fileExtensions	actions/js	redux	files/redux-action-files
+packIcon	fileExtensions	actions/jsx		-
+packIcon	fileExtensions	actions/jsx	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/jsx	ngrx,redux	files/redux-action-files
+packIcon	fileExtensions	actions/jsx	redux	files/redux-action-files
+packIcon	fileExtensions	actions/mjs		-
+packIcon	fileExtensions	actions/mjs	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/ts		-
+packIcon	fileExtensions	actions/ts	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/ts	ngrx,redux	files/redux-action-files
+packIcon	fileExtensions	actions/ts	redux	files/redux-action-files
+packIcon	fileExtensions	actions/tsx		-
+packIcon	fileExtensions	actions/tsx	ngrx	files/ngrx-actions-files
+packIcon	fileExtensions	actions/tsx	ngrx,redux	files/redux-action-files
+packIcon	fileExtensions	actions/tsx	redux	files/redux-action-files
+packIcon	fileExtensions	adapter.js		-
+packIcon	fileExtensions	adapter.js	nest	files/nestadapter
+packIcon	fileExtensions	adapter.ts		-
+packIcon	fileExtensions	adapter.ts	nest	files/nestadapter
+packIcon	fileExtensions	args.js		-
+packIcon	fileExtensions	args.js	nest	files/nestargs
+packIcon	fileExtensions	args.ts		-
+packIcon	fileExtensions	args.ts	nest	files/nestargs
+packIcon	fileExtensions	arguments.js		-
+packIcon	fileExtensions	arguments.js	nest	files/nestargs
+packIcon	fileExtensions	arguments.ts		-
+packIcon	fileExtensions	arguments.ts	nest	files/nestargs
+packIcon	fileExtensions	atom.js		-
+packIcon	fileExtensions	atom.js	recoil	files/recoil
+packIcon	fileExtensions	atom.ts		-
+packIcon	fileExtensions	atom.ts	recoil	files/recoil
+packIcon	fileExtensions	atoms.js		-
+packIcon	fileExtensions	atoms.js	recoil	files/recoil
+packIcon	fileExtensions	atoms.ts		-
+packIcon	fileExtensions	atoms.ts	recoil	files/recoil
+packIcon	fileExtensions	atoms/js		-
+packIcon	fileExtensions	atoms/js	recoil	files/recoilfiles
+packIcon	fileExtensions	atoms/jsx		-
+packIcon	fileExtensions	atoms/jsx	recoil	files/recoilfiles
+packIcon	fileExtensions	atoms/ts		-
+packIcon	fileExtensions	atoms/ts	recoil	files/recoilfiles
+packIcon	fileExtensions	atoms/tsx		-
+packIcon	fileExtensions	atoms/tsx	recoil	files/recoilfiles
+packIcon	fileExtensions	channel/rb		-
+packIcon	fileExtensions	channel/rb	rails	files/railschannelfiles
+packIcon	fileExtensions	channels/rb		-
+packIcon	fileExtensions	channels/rb	rails	files/railschannelfiles
+packIcon	fileExtensions	command.js		-
+packIcon	fileExtensions	command.js	nest	files/nestcommands
+packIcon	fileExtensions	command.ts		-
+packIcon	fileExtensions	command.ts	nest	files/nestcommands
+packIcon	fileExtensions	commands.js		-
+packIcon	fileExtensions	commands.js	nest	files/nestcommands
+packIcon	fileExtensions	commands.ts		-
+packIcon	fileExtensions	commands.ts	nest	files/nestcommands
+packIcon	fileExtensions	component.dart		-
+packIcon	fileExtensions	component.dart	angular	files/angularcomponent
+packIcon	fileExtensions	component.dart	angular,angular2	files/angular2component
+packIcon	fileExtensions	component.dart	angular2	files/angular2component
+packIcon	fileExtensions	component.js		-
+packIcon	fileExtensions	component.js	angular	files/angularcomponent
+packIcon	fileExtensions	component.js	angular,angular2	files/angular2component
+packIcon	fileExtensions	component.js	angular2	files/angular2component
+packIcon	fileExtensions	component.ts		-
+packIcon	fileExtensions	component.ts	angular	files/angularcomponent
+packIcon	fileExtensions	component.ts	angular,angular2	files/angular2component
+packIcon	fileExtensions	component.ts	angular2	files/angular2component
+packIcon	fileExtensions	concern/rb		-
+packIcon	fileExtensions	concern/rb	rails	files/railsconcernfiles
+packIcon	fileExtensions	concerns/rb		-
+packIcon	fileExtensions	concerns/rb	rails	files/railsconcernfiles
+packIcon	fileExtensions	constant.js		-
+packIcon	fileExtensions	constant.js	nest	files/nestconstants
+packIcon	fileExtensions	constant.ts		-
+packIcon	fileExtensions	constant.ts	nest	files/nestconstants
+packIcon	fileExtensions	constants.js		-
+packIcon	fileExtensions	constants.js	nest	files/nestconstants
+packIcon	fileExtensions	constants.ts		-
+packIcon	fileExtensions	constants.ts	nest	files/nestconstants
+packIcon	fileExtensions	controller.dart		-
+packIcon	fileExtensions	controller.dart	angular	files/angularcontroller
+packIcon	fileExtensions	controller.dart	angular,angular2	files/angular2controller
+packIcon	fileExtensions	controller.dart	angular2	files/angular2controller
+packIcon	fileExtensions	controller.js		-
+packIcon	fileExtensions	controller.js	angular	files/angularcontroller
+packIcon	fileExtensions	controller.js	angular,angular2	files/angular2controller
+packIcon	fileExtensions	controller.js	angular,angular2,nest	files/angular2controller
+packIcon	fileExtensions	controller.js	angular,nest	files/nestcontroller
+packIcon	fileExtensions	controller.js	angular2	files/angular2controller
+packIcon	fileExtensions	controller.js	angular2,nest	files/angular2controller
+packIcon	fileExtensions	controller.js	nest	files/nestcontroller
+packIcon	fileExtensions	controller.ts		-
+packIcon	fileExtensions	controller.ts	angular	files/angularcontroller
+packIcon	fileExtensions	controller.ts	angular,angular2	files/angular2controller
+packIcon	fileExtensions	controller.ts	angular,angular2,nest	files/angular2controller
+packIcon	fileExtensions	controller.ts	angular,nest	files/nestcontroller
+packIcon	fileExtensions	controller.ts	angular2	files/angular2controller
+packIcon	fileExtensions	controller.ts	angular2,nest	files/angular2controller
+packIcon	fileExtensions	controller.ts	nest	files/nestcontroller
+packIcon	fileExtensions	controller/rb		-
+packIcon	fileExtensions	controller/rb	rails	files/railscontrollerfiles
+packIcon	fileExtensions	controllers/rb		-
+packIcon	fileExtensions	controllers/rb	rails	files/railscontrollerfiles
+packIcon	fileExtensions	cron.js		-
+packIcon	fileExtensions	cron.js	nest	files/nestcron
+packIcon	fileExtensions	cron.ts		-
+packIcon	fileExtensions	cron.ts	nest	files/nestcron
+packIcon	fileExtensions	css		files/css
+packIcon	fileExtensions	css	css	files/css2
+packIcon	fileExtensions	dataloaders.js		-
+packIcon	fileExtensions	dataloaders.js	nest	files/nestloader
+packIcon	fileExtensions	dataloaders.ts		-
+packIcon	fileExtensions	dataloaders.ts	nest	files/nestloader
+packIcon	fileExtensions	decorator.js		-
+packIcon	fileExtensions	decorator.js	nest	files/nestdecorator
+packIcon	fileExtensions	decorator.ts		-
+packIcon	fileExtensions	decorator.ts	nest	files/nestdecorator
+packIcon	fileExtensions	directive.dart		-
+packIcon	fileExtensions	directive.dart	angular	files/angulardirective
+packIcon	fileExtensions	directive.dart	angular,angular2	files/angular2directive
+packIcon	fileExtensions	directive.dart	angular2	files/angular2directive
+packIcon	fileExtensions	directive.js		-
+packIcon	fileExtensions	directive.js	angular	files/angulardirective
+packIcon	fileExtensions	directive.js	angular,angular2	files/angular2directive
+packIcon	fileExtensions	directive.js	angular2	files/angular2directive
+packIcon	fileExtensions	directive.ts		-
+packIcon	fileExtensions	directive.ts	angular	files/angulardirective
+packIcon	fileExtensions	directive.ts	angular,angular2	files/angular2directive
+packIcon	fileExtensions	directive.ts	angular2	files/angular2directive
+packIcon	fileExtensions	dto.js		-
+packIcon	fileExtensions	dto.js	nest	files/nestdto
+packIcon	fileExtensions	dto.ts		-
+packIcon	fileExtensions	dto.ts	nest	files/nestdto
+packIcon	fileExtensions	e2e-spec.js		-
+packIcon	fileExtensions	e2e-spec.js	nest	files/neste2e
+packIcon	fileExtensions	e2e-spec.js	nest,tests	files/testjs
+packIcon	fileExtensions	e2e-spec.js	tests	files/testjs
+packIcon	fileExtensions	e2e-spec.ts		-
+packIcon	fileExtensions	e2e-spec.ts	nest	files/neste2e
+packIcon	fileExtensions	e2e-spec.ts	nest,tests	files/testts
+packIcon	fileExtensions	e2e-spec.ts	tests	files/testts
+packIcon	fileExtensions	e2e.js		-
+packIcon	fileExtensions	e2e.js	nest	files/neste2e
+packIcon	fileExtensions	e2e.ts		-
+packIcon	fileExtensions	e2e.ts	nest	files/neste2e
+packIcon	fileExtensions	effect.js		-
+packIcon	fileExtensions	effect.js	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effect.jsx		-
+packIcon	fileExtensions	effect.jsx	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effect.ts		-
+packIcon	fileExtensions	effect.ts	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effect.tsx		-
+packIcon	fileExtensions	effect.tsx	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effects.js		-
+packIcon	fileExtensions	effects.js	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effects.jsx		-
+packIcon	fileExtensions	effects.jsx	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effects.ts		-
+packIcon	fileExtensions	effects.ts	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effects.tsx		-
+packIcon	fileExtensions	effects.tsx	ngrx	files/ngrx-effects
+packIcon	fileExtensions	effects/cjs		-
+packIcon	fileExtensions	effects/cjs	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	effects/js		-
+packIcon	fileExtensions	effects/js	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	effects/jsx		-
+packIcon	fileExtensions	effects/jsx	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	effects/mjs		-
+packIcon	fileExtensions	effects/mjs	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	effects/ts		-
+packIcon	fileExtensions	effects/ts	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	effects/tsx		-
+packIcon	fileExtensions	effects/tsx	ngrx	files/ngrx-effects-files
+packIcon	fileExtensions	entities.js		-
+packIcon	fileExtensions	entities.js	nest	files/nestentity
+packIcon	fileExtensions	entities.js	nest,ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities.js	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities.jsx		-
+packIcon	fileExtensions	entities.jsx	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities.ts		-
+packIcon	fileExtensions	entities.ts	nest	files/nestentity
+packIcon	fileExtensions	entities.ts	nest,ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities.ts	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities.tsx		-
+packIcon	fileExtensions	entities.tsx	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entities/cjs		-
+packIcon	fileExtensions	entities/cjs	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entities/js		-
+packIcon	fileExtensions	entities/js	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entities/jsx		-
+packIcon	fileExtensions	entities/jsx	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entities/mjs		-
+packIcon	fileExtensions	entities/mjs	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entities/ts		-
+packIcon	fileExtensions	entities/ts	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entities/tsx		-
+packIcon	fileExtensions	entities/tsx	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity.js		-
+packIcon	fileExtensions	entity.js	nest	files/nestentity
+packIcon	fileExtensions	entity.js	nest,ngrx	files/nestentity
+packIcon	fileExtensions	entity.js	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entity.jsx		-
+packIcon	fileExtensions	entity.jsx	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entity.ts		-
+packIcon	fileExtensions	entity.ts	nest	files/nestentity
+packIcon	fileExtensions	entity.ts	nest,ngrx	files/nestentity
+packIcon	fileExtensions	entity.ts	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entity.tsx		-
+packIcon	fileExtensions	entity.tsx	ngrx	files/ngrx-entities
+packIcon	fileExtensions	entity/cjs		-
+packIcon	fileExtensions	entity/cjs	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity/js		-
+packIcon	fileExtensions	entity/js	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity/jsx		-
+packIcon	fileExtensions	entity/jsx	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity/mjs		-
+packIcon	fileExtensions	entity/mjs	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity/ts		-
+packIcon	fileExtensions	entity/ts	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	entity/tsx		-
+packIcon	fileExtensions	entity/tsx	ngrx	files/ngrx-entities-files
+packIcon	fileExtensions	epic.js		-
+packIcon	fileExtensions	epic.js	redux	files/redux-epic
+packIcon	fileExtensions	epic.jsx		-
+packIcon	fileExtensions	epic.jsx	redux	files/redux-epic
+packIcon	fileExtensions	epic.ts		-
+packIcon	fileExtensions	epic.ts	redux	files/redux-epic
+packIcon	fileExtensions	epic.tsx		-
+packIcon	fileExtensions	epic.tsx	redux	files/redux-epic
+packIcon	fileExtensions	epic/js		-
+packIcon	fileExtensions	epic/js	redux	files/redux-epic-files
+packIcon	fileExtensions	epic/jsx		-
+packIcon	fileExtensions	epic/jsx	redux	files/redux-epic-files
+packIcon	fileExtensions	epic/ts		-
+packIcon	fileExtensions	epic/ts	redux	files/redux-epic-files
+packIcon	fileExtensions	epic/tsx		-
+packIcon	fileExtensions	epic/tsx	redux	files/redux-epic-files
+packIcon	fileExtensions	epics.js		-
+packIcon	fileExtensions	epics.js	redux	files/redux-epic
+packIcon	fileExtensions	epics.jsx		-
+packIcon	fileExtensions	epics.jsx	redux	files/redux-epic
+packIcon	fileExtensions	epics.ts		-
+packIcon	fileExtensions	epics.ts	redux	files/redux-epic
+packIcon	fileExtensions	epics.tsx		-
+packIcon	fileExtensions	epics.tsx	redux	files/redux-epic
+packIcon	fileExtensions	epics/js		-
+packIcon	fileExtensions	epics/js	redux	files/redux-epic-files
+packIcon	fileExtensions	epics/jsx		-
+packIcon	fileExtensions	epics/jsx	redux	files/redux-epic-files
+packIcon	fileExtensions	epics/ts		-
+packIcon	fileExtensions	epics/ts	redux	files/redux-epic-files
+packIcon	fileExtensions	epics/tsx		-
+packIcon	fileExtensions	epics/tsx	redux	files/redux-epic-files
+packIcon	fileExtensions	error.js		-
+packIcon	fileExtensions	error.js	next	files/next-error
+packIcon	fileExtensions	error.jsx		-
+packIcon	fileExtensions	error.jsx	next	files/next-error
+packIcon	fileExtensions	error.ts		-
+packIcon	fileExtensions	error.ts	next	files/next-error
+packIcon	fileExtensions	error.tsx		-
+packIcon	fileExtensions	error.tsx	next	files/next-error
+packIcon	fileExtensions	factories/rb		-
+packIcon	fileExtensions	factories/rb	rails	files/railsfactoryfiles
+packIcon	fileExtensions	factory/rb		-
+packIcon	fileExtensions	factory/rb	rails	files/railsfactoryfiles
+packIcon	fileExtensions	filter.js		-
+packIcon	fileExtensions	filter.js	nest	files/nestfilter
+packIcon	fileExtensions	filter.ts		-
+packIcon	fileExtensions	filter.ts	nest	files/nestfilter
+packIcon	fileExtensions	fixture.js		-
+packIcon	fileExtensions	fixture.js	nest	files/nestfixture
+packIcon	fileExtensions	fixture.ts		-
+packIcon	fileExtensions	fixture.ts	nest	files/nestfixture
+packIcon	fileExtensions	fixture/rb		-
+packIcon	fileExtensions	fixture/rb	rails	files/railsfixturefiles
+packIcon	fileExtensions	fixtures/rb		-
+packIcon	fileExtensions	fixtures/rb	rails	files/railsfixturefiles
+packIcon	fileExtensions	gateway.js		-
+packIcon	fileExtensions	gateway.js	nest	files/nestgateway
+packIcon	fileExtensions	gateway.ts		-
+packIcon	fileExtensions	gateway.ts	nest	files/nestgateway
+packIcon	fileExtensions	gql.js		-
+packIcon	fileExtensions	gql.js	nest	files/nestgql
+packIcon	fileExtensions	gql.ts		-
+packIcon	fileExtensions	gql.ts	nest	files/nestgql
+packIcon	fileExtensions	graphql.js		-
+packIcon	fileExtensions	graphql.js	nest	files/nestgql
+packIcon	fileExtensions	graphql.ts		-
+packIcon	fileExtensions	graphql.ts	nest	files/nestgql
+packIcon	fileExtensions	guard.dart		-
+packIcon	fileExtensions	guard.dart	angular	files/angularguard
+packIcon	fileExtensions	guard.dart	angular,angular2	files/angular2guard
+packIcon	fileExtensions	guard.dart	angular2	files/angular2guard
+packIcon	fileExtensions	guard.js		-
+packIcon	fileExtensions	guard.js	angular	files/angularguard
+packIcon	fileExtensions	guard.js	angular,angular2	files/angular2guard
+packIcon	fileExtensions	guard.js	angular,angular2,nest	files/angular2guard
+packIcon	fileExtensions	guard.js	angular,nest	files/nestguard
+packIcon	fileExtensions	guard.js	angular2	files/angular2guard
+packIcon	fileExtensions	guard.js	angular2,nest	files/angular2guard
+packIcon	fileExtensions	guard.js	nest	files/nestguard
+packIcon	fileExtensions	guard.ts		-
+packIcon	fileExtensions	guard.ts	angular	files/angularguard
+packIcon	fileExtensions	guard.ts	angular,angular2	files/angular2guard
+packIcon	fileExtensions	guard.ts	angular,angular2,nest	files/angular2guard
+packIcon	fileExtensions	guard.ts	angular,nest	files/nestguard
+packIcon	fileExtensions	guard.ts	angular2	files/angular2guard
+packIcon	fileExtensions	guard.ts	angular2,nest	files/angular2guard
+packIcon	fileExtensions	guard.ts	nest	files/nestguard
+packIcon	fileExtensions	handler.js		-
+packIcon	fileExtensions	handler.js	nest	files/nesthandlers
+packIcon	fileExtensions	handler.ts		-
+packIcon	fileExtensions	handler.ts	nest	files/nesthandlers
+packIcon	fileExtensions	handlers.js		-
+packIcon	fileExtensions	handlers.js	nest	files/nesthandlers
+packIcon	fileExtensions	handlers.ts		-
+packIcon	fileExtensions	handlers.ts	nest	files/nesthandlers
+packIcon	fileExtensions	health.ts		-
+packIcon	fileExtensions	health.ts	nest	files/nesthealth
+packIcon	fileExtensions	helper/rb		-
+packIcon	fileExtensions	helper/rb	rails	files/railshelperfiles
+packIcon	fileExtensions	helpers/rb		-
+packIcon	fileExtensions	helpers/rb	rails	files/railshelperfiles
+packIcon	fileExtensions	input.js		-
+packIcon	fileExtensions	input.js	nest	files/nestinput
+packIcon	fileExtensions	input.ts		-
+packIcon	fileExtensions	input.ts	nest	files/nestinput
+packIcon	fileExtensions	interceptor.dart		-
+packIcon	fileExtensions	interceptor.dart	angular	files/angularinterceptor
+packIcon	fileExtensions	interceptor.dart	angular,angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.dart	angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.js		-
+packIcon	fileExtensions	interceptor.js	angular	files/angularinterceptor
+packIcon	fileExtensions	interceptor.js	angular,angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.js	angular,angular2,nest	files/angular2interceptor
+packIcon	fileExtensions	interceptor.js	angular,nest	files/nestinterceptor
+packIcon	fileExtensions	interceptor.js	angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.js	angular2,nest	files/angular2interceptor
+packIcon	fileExtensions	interceptor.js	nest	files/nestinterceptor
+packIcon	fileExtensions	interceptor.ts		-
+packIcon	fileExtensions	interceptor.ts	angular	files/angularinterceptor
+packIcon	fileExtensions	interceptor.ts	angular,angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.ts	angular,angular2,nest	files/angular2interceptor
+packIcon	fileExtensions	interceptor.ts	angular,nest	files/nestinterceptor
+packIcon	fileExtensions	interceptor.ts	angular2	files/angular2interceptor
+packIcon	fileExtensions	interceptor.ts	angular2,nest	files/angular2interceptor
+packIcon	fileExtensions	interceptor.ts	nest	files/nestinterceptor
+packIcon	fileExtensions	job/rb		-
+packIcon	fileExtensions	job/rb	rails	files/railsjobfiles
+packIcon	fileExtensions	jobs/rb		-
+packIcon	fileExtensions	jobs/rb	rails	files/railsjobfiles
+packIcon	fileExtensions	layout.js		-
+packIcon	fileExtensions	layout.js	next	files/next-layout
+packIcon	fileExtensions	layout.jsx		-
+packIcon	fileExtensions	layout.jsx	next	files/next-layout
+packIcon	fileExtensions	layout.ts		-
+packIcon	fileExtensions	layout.ts	next	files/next-layout
+packIcon	fileExtensions	layout.tsx		-
+packIcon	fileExtensions	layout.tsx	next	files/next-layout
+packIcon	fileExtensions	listener.js		-
+packIcon	fileExtensions	listener.js	nest	files/nestlistener
+packIcon	fileExtensions	listener.ts		-
+packIcon	fileExtensions	listener.ts	nest	files/nestlistener
+packIcon	fileExtensions	listeners.js		-
+packIcon	fileExtensions	listeners.js	nest	files/nestlistener
+packIcon	fileExtensions	listeners.ts		-
+packIcon	fileExtensions	listeners.ts	nest	files/nestlistener
+packIcon	fileExtensions	loaders.js		-
+packIcon	fileExtensions	loaders.js	nest	files/nestloader
+packIcon	fileExtensions	loaders.ts		-
+packIcon	fileExtensions	loaders.ts	nest	files/nestloader
+packIcon	fileExtensions	mailer/rb		-
+packIcon	fileExtensions	mailer/rb	rails	files/railsmailerfiles
+packIcon	fileExtensions	mailers/rb		-
+packIcon	fileExtensions	mailers/rb	rails	files/railsmailerfiles
+packIcon	fileExtensions	middleware.js		-
+packIcon	fileExtensions	middleware.js	nest	files/nestmiddleware
+packIcon	fileExtensions	middleware.ts		-
+packIcon	fileExtensions	middleware.ts	nest	files/nestmiddleware
+packIcon	fileExtensions	mock.py		files/mock
+packIcon	fileExtensions	mock.py	pycharm	files/pycharm-python
+packIcon	fileExtensions	model.js		-
+packIcon	fileExtensions	model.js	nest	files/nestmodel
+packIcon	fileExtensions	model.ts		-
+packIcon	fileExtensions	model.ts	nest	files/nestmodel
+packIcon	fileExtensions	module.dart		-
+packIcon	fileExtensions	module.dart	angular	files/angularmodule
+packIcon	fileExtensions	module.dart	angular,angular2	files/angular2module
+packIcon	fileExtensions	module.dart	angular2	files/angular2module
+packIcon	fileExtensions	module.js		-
+packIcon	fileExtensions	module.js	angular	files/angularmodule
+packIcon	fileExtensions	module.js	angular,angular2	files/angular2module
+packIcon	fileExtensions	module.js	angular,angular2,nest	files/angular2module
+packIcon	fileExtensions	module.js	angular,nest	files/nestmodule
+packIcon	fileExtensions	module.js	angular2	files/angular2module
+packIcon	fileExtensions	module.js	angular2,nest	files/angular2module
+packIcon	fileExtensions	module.js	nest	files/nestmodule
+packIcon	fileExtensions	module.ts		-
+packIcon	fileExtensions	module.ts	angular	files/angularmodule
+packIcon	fileExtensions	module.ts	angular,angular2	files/angular2module
+packIcon	fileExtensions	module.ts	angular,angular2,nest	files/angular2module
+packIcon	fileExtensions	module.ts	angular,nest	files/nestmodule
+packIcon	fileExtensions	module.ts	angular2	files/angular2module
+packIcon	fileExtensions	module.ts	angular2,nest	files/angular2module
+packIcon	fileExtensions	module.ts	nest	files/nestmodule
+packIcon	fileExtensions	ngtemplate		files/angular
+packIcon	fileExtensions	ngtemplate	angular2	files/angular2
+packIcon	fileExtensions	not-found.js		-
+packIcon	fileExtensions	not-found.js	next	files/next-404
+packIcon	fileExtensions	not-found.jsx		-
+packIcon	fileExtensions	not-found.jsx	next	files/next-404
+packIcon	fileExtensions	not-found.ts		-
+packIcon	fileExtensions	not-found.ts	next	files/next-404
+packIcon	fileExtensions	not-found.tsx		-
+packIcon	fileExtensions	not-found.tsx	next	files/next-404
+packIcon	fileExtensions	page.dart		-
+packIcon	fileExtensions	page.dart	angular	files/ionic
+packIcon	fileExtensions	page.js		-
+packIcon	fileExtensions	page.js	angular	files/ionic
+packIcon	fileExtensions	page.js	angular,next	files/next-page
+packIcon	fileExtensions	page.js	next	files/next-page
+packIcon	fileExtensions	page.jsx		-
+packIcon	fileExtensions	page.jsx	next	files/next-page
+packIcon	fileExtensions	page.ts		-
+packIcon	fileExtensions	page.ts	angular	files/ionic
+packIcon	fileExtensions	page.ts	angular,next	files/next-page
+packIcon	fileExtensions	page.ts	next	files/next-page
+packIcon	fileExtensions	page.tsx		-
+packIcon	fileExtensions	page.tsx	next	files/next-page
+packIcon	fileExtensions	pipe.dart		-
+packIcon	fileExtensions	pipe.dart	angular	files/angularpipe
+packIcon	fileExtensions	pipe.dart	angular,angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.dart	angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.js		-
+packIcon	fileExtensions	pipe.js	angular	files/angularpipe
+packIcon	fileExtensions	pipe.js	angular,angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.js	angular,angular2,nest	files/angular2pipe
+packIcon	fileExtensions	pipe.js	angular,nest	files/nestpipe
+packIcon	fileExtensions	pipe.js	angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.js	angular2,nest	files/angular2pipe
+packIcon	fileExtensions	pipe.js	nest	files/nestpipe
+packIcon	fileExtensions	pipe.ts		-
+packIcon	fileExtensions	pipe.ts	angular	files/angularpipe
+packIcon	fileExtensions	pipe.ts	angular,angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.ts	angular,angular2,nest	files/angular2pipe
+packIcon	fileExtensions	pipe.ts	angular,nest	files/nestpipe
+packIcon	fileExtensions	pipe.ts	angular2	files/angular2pipe
+packIcon	fileExtensions	pipe.ts	angular2,nest	files/angular2pipe
+packIcon	fileExtensions	pipe.ts	nest	files/nestpipe
+packIcon	fileExtensions	processor.js		-
+packIcon	fileExtensions	processor.js	nest	files/nestprocessor
+packIcon	fileExtensions	processor.ts		-
+packIcon	fileExtensions	processor.ts	nest	files/nestprocessor
+packIcon	fileExtensions	processors.js		-
+packIcon	fileExtensions	processors.js	nest	files/nestprocessor
+packIcon	fileExtensions	processors.ts		-
+packIcon	fileExtensions	processors.ts	nest	files/nestprocessor
+packIcon	fileExtensions	provider.js		-
+packIcon	fileExtensions	provider.js	nest	files/nestprovider
+packIcon	fileExtensions	provider.ts		-
+packIcon	fileExtensions	provider.ts	nest	files/nestprovider
+packIcon	fileExtensions	py		files/python
+packIcon	fileExtensions	py	pycharm	files/pycharm-python
+packIcon	fileExtensions	pyi		files/python
+packIcon	fileExtensions	pyi	pycharm	files/pycharm-python
+packIcon	fileExtensions	pyw		files/python
+packIcon	fileExtensions	pyw	pycharm	files/pycharm-python
+packIcon	fileExtensions	queue.js		-
+packIcon	fileExtensions	queue.js	nest	files/nestqueues
+packIcon	fileExtensions	queue.ts		-
+packIcon	fileExtensions	queue.ts	nest	files/nestqueues
+packIcon	fileExtensions	queues.js		-
+packIcon	fileExtensions	queues.js	nest	files/nestqueues
+packIcon	fileExtensions	queues.ts		-
+packIcon	fileExtensions	queues.ts	nest	files/nestqueues
+packIcon	fileExtensions	recoil/js		-
+packIcon	fileExtensions	recoil/js	recoil	files/recoilfiles
+packIcon	fileExtensions	recoil/jsx		-
+packIcon	fileExtensions	recoil/jsx	recoil	files/recoilfiles
+packIcon	fileExtensions	recoil/ts		-
+packIcon	fileExtensions	recoil/ts	recoil	files/recoilfiles
+packIcon	fileExtensions	recoil/tsx		-
+packIcon	fileExtensions	recoil/tsx	recoil	files/recoilfiles
+packIcon	fileExtensions	reducer.js		-
+packIcon	fileExtensions	reducer.js	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducer.js	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducer.js	redux	files/redux-reducer
+packIcon	fileExtensions	reducer.jsx		-
+packIcon	fileExtensions	reducer.jsx	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducer.jsx	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducer.jsx	redux	files/redux-reducer
+packIcon	fileExtensions	reducer.ts		-
+packIcon	fileExtensions	reducer.ts	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducer.ts	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducer.ts	redux	files/redux-reducer
+packIcon	fileExtensions	reducer.tsx		-
+packIcon	fileExtensions	reducer.tsx	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducer.tsx	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducer.tsx	redux	files/redux-reducer
+packIcon	fileExtensions	reducer/js		-
+packIcon	fileExtensions	reducer/js	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducer/jsx		-
+packIcon	fileExtensions	reducer/jsx	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducer/ts		-
+packIcon	fileExtensions	reducer/ts	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducer/tsx		-
+packIcon	fileExtensions	reducer/tsx	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers.js		-
+packIcon	fileExtensions	reducers.js	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducers.js	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducers.js	redux	files/redux-reducer
+packIcon	fileExtensions	reducers.jsx		-
+packIcon	fileExtensions	reducers.jsx	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducers.jsx	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducers.jsx	redux	files/redux-reducer
+packIcon	fileExtensions	reducers.ts		-
+packIcon	fileExtensions	reducers.ts	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducers.ts	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducers.ts	redux	files/redux-reducer
+packIcon	fileExtensions	reducers.tsx		-
+packIcon	fileExtensions	reducers.tsx	ngrx	files/ngrx-reducers
+packIcon	fileExtensions	reducers.tsx	ngrx,redux	files/ngrx-reducers
+packIcon	fileExtensions	reducers.tsx	redux	files/redux-reducer
+packIcon	fileExtensions	reducers/cjs		-
+packIcon	fileExtensions	reducers/cjs	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/js		-
+packIcon	fileExtensions	reducers/js	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/js	ngrx,redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/js	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/jsx		-
+packIcon	fileExtensions	reducers/jsx	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/jsx	ngrx,redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/jsx	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/mjs		-
+packIcon	fileExtensions	reducers/mjs	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/ts		-
+packIcon	fileExtensions	reducers/ts	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/ts	ngrx,redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/ts	redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/tsx		-
+packIcon	fileExtensions	reducers/tsx	ngrx	files/ngrx-reducers-files
+packIcon	fileExtensions	reducers/tsx	ngrx,redux	files/redux-reducer-files
+packIcon	fileExtensions	reducers/tsx	redux	files/redux-reducer-files
+packIcon	fileExtensions	repo.js		-
+packIcon	fileExtensions	repo.js	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repo.jsx		-
+packIcon	fileExtensions	repo.jsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repo.ts		-
+packIcon	fileExtensions	repo.ts	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repo.tsx		-
+packIcon	fileExtensions	repo.tsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repos.js		-
+packIcon	fileExtensions	repos.js	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repos.jsx		-
+packIcon	fileExtensions	repos.jsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repos.ts		-
+packIcon	fileExtensions	repos.ts	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repos.tsx		-
+packIcon	fileExtensions	repos.tsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repos/cjs		-
+packIcon	fileExtensions	repos/cjs	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repos/js		-
+packIcon	fileExtensions	repos/js	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repos/jsx		-
+packIcon	fileExtensions	repos/jsx	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repos/mjs		-
+packIcon	fileExtensions	repos/mjs	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repos/ts		-
+packIcon	fileExtensions	repos/ts	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repos/tsx		-
+packIcon	fileExtensions	repos/tsx	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories.js		-
+packIcon	fileExtensions	repositories.js	nest	files/nestrepository
+packIcon	fileExtensions	repositories.js	nest,ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories.js	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories.jsx		-
+packIcon	fileExtensions	repositories.jsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories.ts		-
+packIcon	fileExtensions	repositories.ts	nest	files/nestrepository
+packIcon	fileExtensions	repositories.ts	nest,ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories.ts	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories.tsx		-
+packIcon	fileExtensions	repositories.tsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repositories/cjs		-
+packIcon	fileExtensions	repositories/cjs	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories/js		-
+packIcon	fileExtensions	repositories/js	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories/jsx		-
+packIcon	fileExtensions	repositories/jsx	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories/mjs		-
+packIcon	fileExtensions	repositories/mjs	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories/ts		-
+packIcon	fileExtensions	repositories/ts	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repositories/tsx		-
+packIcon	fileExtensions	repositories/tsx	ngrx	files/ngrx-repo-files
+packIcon	fileExtensions	repository.js		-
+packIcon	fileExtensions	repository.js	nest	files/nestrepository
+packIcon	fileExtensions	repository.js	nest,ngrx	files/nestrepository
+packIcon	fileExtensions	repository.js	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repository.jsx		-
+packIcon	fileExtensions	repository.jsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repository.ts		-
+packIcon	fileExtensions	repository.ts	nest	files/nestrepository
+packIcon	fileExtensions	repository.ts	nest,ngrx	files/nestrepository
+packIcon	fileExtensions	repository.ts	ngrx	files/ngrx-repo
+packIcon	fileExtensions	repository.tsx		-
+packIcon	fileExtensions	repository.tsx	ngrx	files/ngrx-repo
+packIcon	fileExtensions	resolver.dart		-
+packIcon	fileExtensions	resolver.dart	angular	files/angularresolver
+packIcon	fileExtensions	resolver.dart	angular,angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.dart	angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.js		-
+packIcon	fileExtensions	resolver.js	angular	files/angularresolver
+packIcon	fileExtensions	resolver.js	angular,angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.js	angular,angular2,nest	files/angular2resolver
+packIcon	fileExtensions	resolver.js	angular,nest	files/nestresolver
+packIcon	fileExtensions	resolver.js	angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.js	angular2,nest	files/angular2resolver
+packIcon	fileExtensions	resolver.js	nest	files/nestresolver
+packIcon	fileExtensions	resolver.ts		-
+packIcon	fileExtensions	resolver.ts	angular	files/angularresolver
+packIcon	fileExtensions	resolver.ts	angular,angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.ts	angular,angular2,nest	files/angular2resolver
+packIcon	fileExtensions	resolver.ts	angular,nest	files/nestresolver
+packIcon	fileExtensions	resolver.ts	angular2	files/angular2resolver
+packIcon	fileExtensions	resolver.ts	angular2,nest	files/angular2resolver
+packIcon	fileExtensions	resolver.ts	nest	files/nestresolver
+packIcon	fileExtensions	resolvers.js		-
+packIcon	fileExtensions	resolvers.js	nest	files/nestresolver
+packIcon	fileExtensions	resolvers.ts		-
+packIcon	fileExtensions	resolvers.ts	nest	files/nestresolver
+packIcon	fileExtensions	route.js		-
+packIcon	fileExtensions	route.js	next	files/next-route
+packIcon	fileExtensions	route.jsx		-
+packIcon	fileExtensions	route.jsx	next	files/next-route
+packIcon	fileExtensions	route.ts		-
+packIcon	fileExtensions	route.ts	next	files/next-route
+packIcon	fileExtensions	route.tsx		-
+packIcon	fileExtensions	route.tsx	next	files/next-route
+packIcon	fileExtensions	routing.dart		-
+packIcon	fileExtensions	routing.dart	angular	files/angularrouting
+packIcon	fileExtensions	routing.js		-
+packIcon	fileExtensions	routing.js	angular	files/angularrouting
+packIcon	fileExtensions	routing.ts		-
+packIcon	fileExtensions	routing.ts	angular	files/angularrouting
+packIcon	fileExtensions	saga.js		-
+packIcon	fileExtensions	saga.js	redux	files/redux-saga
+packIcon	fileExtensions	saga.jsx		-
+packIcon	fileExtensions	saga.jsx	redux	files/redux-saga
+packIcon	fileExtensions	saga.ts		-
+packIcon	fileExtensions	saga.ts	redux	files/redux-saga
+packIcon	fileExtensions	saga.tsx		-
+packIcon	fileExtensions	saga.tsx	redux	files/redux-saga
+packIcon	fileExtensions	saga/js		-
+packIcon	fileExtensions	saga/js	redux	files/redux-saga-files
+packIcon	fileExtensions	saga/jsx		-
+packIcon	fileExtensions	saga/jsx	redux	files/redux-saga-files
+packIcon	fileExtensions	saga/ts		-
+packIcon	fileExtensions	saga/ts	redux	files/redux-saga-files
+packIcon	fileExtensions	saga/tsx		-
+packIcon	fileExtensions	saga/tsx	redux	files/redux-saga-files
+packIcon	fileExtensions	sagas.js		-
+packIcon	fileExtensions	sagas.js	redux	files/redux-saga
+packIcon	fileExtensions	sagas.jsx		-
+packIcon	fileExtensions	sagas.jsx	redux	files/redux-saga
+packIcon	fileExtensions	sagas.ts		-
+packIcon	fileExtensions	sagas.ts	redux	files/redux-saga
+packIcon	fileExtensions	sagas.tsx		-
+packIcon	fileExtensions	sagas.tsx	redux	files/redux-saga
+packIcon	fileExtensions	sagas/js		-
+packIcon	fileExtensions	sagas/js	redux	files/redux-saga-files
+packIcon	fileExtensions	sagas/jsx		-
+packIcon	fileExtensions	sagas/jsx	redux	files/redux-saga-files
+packIcon	fileExtensions	sagas/ts		-
+packIcon	fileExtensions	sagas/ts	redux	files/redux-saga-files
+packIcon	fileExtensions	sagas/tsx		-
+packIcon	fileExtensions	sagas/tsx	redux	files/redux-saga-files
+packIcon	fileExtensions	scalar.js		-
+packIcon	fileExtensions	scalar.js	nest	files/nestscalar
+packIcon	fileExtensions	scalar.ts		-
+packIcon	fileExtensions	scalar.ts	nest	files/nestscalar
+packIcon	fileExtensions	schema.js		-
+packIcon	fileExtensions	schema.js	nest	files/nestschema
+packIcon	fileExtensions	schema.ts		-
+packIcon	fileExtensions	schema.ts	nest	files/nestschema
+packIcon	fileExtensions	schema/rb		-
+packIcon	fileExtensions	schema/rb	rails	files/railsschemafiles
+packIcon	fileExtensions	schemas/rb		-
+packIcon	fileExtensions	schemas/rb	rails	files/railsschemafiles
+packIcon	fileExtensions	selector.js		-
+packIcon	fileExtensions	selector.js	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selector.js	ngrx,recoil	files/ngrx-selectors
+packIcon	fileExtensions	selector.js	ngrx,recoil,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.js	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.js	recoil	files/recoil
+packIcon	fileExtensions	selector.js	recoil,redux	files/redux-selector
+packIcon	fileExtensions	selector.js	redux	files/redux-selector
+packIcon	fileExtensions	selector.jsx		-
+packIcon	fileExtensions	selector.jsx	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selector.jsx	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.jsx	redux	files/redux-selector
+packIcon	fileExtensions	selector.ts		-
+packIcon	fileExtensions	selector.ts	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selector.ts	ngrx,recoil	files/ngrx-selectors
+packIcon	fileExtensions	selector.ts	ngrx,recoil,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.ts	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.ts	recoil	files/recoil
+packIcon	fileExtensions	selector.ts	recoil,redux	files/redux-selector
+packIcon	fileExtensions	selector.ts	redux	files/redux-selector
+packIcon	fileExtensions	selector.tsx		-
+packIcon	fileExtensions	selector.tsx	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selector.tsx	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selector.tsx	redux	files/redux-selector
+packIcon	fileExtensions	selector/js		-
+packIcon	fileExtensions	selector/js	redux	files/redux-selector-files
+packIcon	fileExtensions	selector/jsx		-
+packIcon	fileExtensions	selector/jsx	redux	files/redux-selector-files
+packIcon	fileExtensions	selector/ts		-
+packIcon	fileExtensions	selector/ts	redux	files/redux-selector-files
+packIcon	fileExtensions	selector/tsx		-
+packIcon	fileExtensions	selector/tsx	redux	files/redux-selector-files
+packIcon	fileExtensions	selectors.js		-
+packIcon	fileExtensions	selectors.js	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selectors.js	ngrx,recoil	files/ngrx-selectors
+packIcon	fileExtensions	selectors.js	ngrx,recoil,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.js	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.js	recoil	files/recoil
+packIcon	fileExtensions	selectors.js	recoil,redux	files/redux-selector
+packIcon	fileExtensions	selectors.js	redux	files/redux-selector
+packIcon	fileExtensions	selectors.jsx		-
+packIcon	fileExtensions	selectors.jsx	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selectors.jsx	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.jsx	redux	files/redux-selector
+packIcon	fileExtensions	selectors.ts		-
+packIcon	fileExtensions	selectors.ts	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selectors.ts	ngrx,recoil	files/ngrx-selectors
+packIcon	fileExtensions	selectors.ts	ngrx,recoil,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.ts	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.ts	recoil	files/recoil
+packIcon	fileExtensions	selectors.ts	recoil,redux	files/redux-selector
+packIcon	fileExtensions	selectors.ts	redux	files/redux-selector
+packIcon	fileExtensions	selectors.tsx		-
+packIcon	fileExtensions	selectors.tsx	ngrx	files/ngrx-selectors
+packIcon	fileExtensions	selectors.tsx	ngrx,redux	files/ngrx-selectors
+packIcon	fileExtensions	selectors.tsx	redux	files/redux-selector
+packIcon	fileExtensions	selectors/cjs		-
+packIcon	fileExtensions	selectors/cjs	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/js		-
+packIcon	fileExtensions	selectors/js	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/js	ngrx,redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/js	redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/jsx		-
+packIcon	fileExtensions	selectors/jsx	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/jsx	ngrx,redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/jsx	redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/mjs		-
+packIcon	fileExtensions	selectors/mjs	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/ts		-
+packIcon	fileExtensions	selectors/ts	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/ts	ngrx,redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/ts	redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/tsx		-
+packIcon	fileExtensions	selectors/tsx	ngrx	files/ngrx-selectors-files
+packIcon	fileExtensions	selectors/tsx	ngrx,redux	files/redux-selector-files
+packIcon	fileExtensions	selectors/tsx	redux	files/redux-selector-files
+packIcon	fileExtensions	serializer/rb		-
+packIcon	fileExtensions	serializer/rb	rails	files/railsserializerfiles
+packIcon	fileExtensions	serializers/rb		-
+packIcon	fileExtensions	serializers/rb	rails	files/railsserializerfiles
+packIcon	fileExtensions	service.dart		-
+packIcon	fileExtensions	service.dart	angular	files/angularservice
+packIcon	fileExtensions	service.dart	angular,angular2	files/angular2service
+packIcon	fileExtensions	service.dart	angular2	files/angular2service
+packIcon	fileExtensions	service.js		-
+packIcon	fileExtensions	service.js	angular	files/angularservice
+packIcon	fileExtensions	service.js	angular,angular2	files/angular2service
+packIcon	fileExtensions	service.js	angular,angular2,nest	files/angular2service
+packIcon	fileExtensions	service.js	angular,nest	files/nestservice
+packIcon	fileExtensions	service.js	angular2	files/angular2service
+packIcon	fileExtensions	service.js	angular2,nest	files/angular2service
+packIcon	fileExtensions	service.js	nest	files/nestservice
+packIcon	fileExtensions	service.ts		-
+packIcon	fileExtensions	service.ts	angular	files/angularservice
+packIcon	fileExtensions	service.ts	angular,angular2	files/angular2service
+packIcon	fileExtensions	service.ts	angular,angular2,nest	files/angular2service
+packIcon	fileExtensions	service.ts	angular,nest	files/nestservice
+packIcon	fileExtensions	service.ts	angular2	files/angular2service
+packIcon	fileExtensions	service.ts	angular2,nest	files/angular2service
+packIcon	fileExtensions	service.ts	nest	files/nestservice
+packIcon	fileExtensions	service/rb		-
+packIcon	fileExtensions	service/rb	rails	files/railsservicefiles
+packIcon	fileExtensions	services/rb		-
+packIcon	fileExtensions	services/rb	rails	files/railsservicefiles
+packIcon	fileExtensions	slice.js		-
+packIcon	fileExtensions	slice.js	redux	files/redux-slice
+packIcon	fileExtensions	slice.ts		-
+packIcon	fileExtensions	slice.ts	redux	files/redux-slice
+packIcon	fileExtensions	slice/js		-
+packIcon	fileExtensions	slice/js	redux	files/redux-slice-files
+packIcon	fileExtensions	slice/jsx		-
+packIcon	fileExtensions	slice/jsx	redux	files/redux-slice-files
+packIcon	fileExtensions	slice/ts		-
+packIcon	fileExtensions	slice/ts	redux	files/redux-slice-files
+packIcon	fileExtensions	slice/tsx		-
+packIcon	fileExtensions	slice/tsx	redux	files/redux-slice-files
+packIcon	fileExtensions	slices.js		-
+packIcon	fileExtensions	slices.js	redux	files/redux-slice
+packIcon	fileExtensions	slices.ts		-
+packIcon	fileExtensions	slices.ts	redux	files/redux-slice
+packIcon	fileExtensions	slices/js		-
+packIcon	fileExtensions	slices/js	redux	files/redux-slice-files
+packIcon	fileExtensions	slices/jsx		-
+packIcon	fileExtensions	slices/jsx	redux	files/redux-slice-files
+packIcon	fileExtensions	slices/ts		-
+packIcon	fileExtensions	slices/ts	redux	files/redux-slice-files
+packIcon	fileExtensions	slices/tsx		-
+packIcon	fileExtensions	slices/tsx	redux	files/redux-slice-files
+packIcon	fileExtensions	spec.cjs		-
+packIcon	fileExtensions	spec.cjs	tests	files/testjs
+packIcon	fileExtensions	spec.coffee		-
+packIcon	fileExtensions	spec.coffee	tests	files/testcoffee
+packIcon	fileExtensions	spec.dart		-
+packIcon	fileExtensions	spec.dart	tests	files/testdart
+packIcon	fileExtensions	spec.es6		-
+packIcon	fileExtensions	spec.es6	tests	files/testjs
+packIcon	fileExtensions	spec.go		-
+packIcon	fileExtensions	spec.go	tests	files/testgo
+packIcon	fileExtensions	spec.hs		-
+packIcon	fileExtensions	spec.hs	tests	files/testhaskell
+packIcon	fileExtensions	spec.ipy		-
+packIcon	fileExtensions	spec.ipy	tests	files/testpy
+packIcon	fileExtensions	spec.js		-
+packIcon	fileExtensions	spec.js	tests	files/testjs
+packIcon	fileExtensions	spec.jsx		-
+packIcon	fileExtensions	spec.jsx	tests	files/testreact
+packIcon	fileExtensions	spec.mjs		-
+packIcon	fileExtensions	spec.mjs	tests	files/testjs
+packIcon	fileExtensions	spec.pep		-
+packIcon	fileExtensions	spec.pep	tests	files/testpy
+packIcon	fileExtensions	spec.perl		-
+packIcon	fileExtensions	spec.perl	tests	files/testperl
+packIcon	fileExtensions	spec.ph		-
+packIcon	fileExtensions	spec.ph	tests	files/testperl
+packIcon	fileExtensions	spec.pl		-
+packIcon	fileExtensions	spec.pl	tests	files/testperl
+packIcon	fileExtensions	spec.pl6		-
+packIcon	fileExtensions	spec.pl6	tests	files/testperl
+packIcon	fileExtensions	spec.pm6		-
+packIcon	fileExtensions	spec.pm6	tests	files/testperl
+packIcon	fileExtensions	spec.py		-
+packIcon	fileExtensions	spec.py	pycharm	-
+packIcon	fileExtensions	spec.py	pycharm,tests	files/pycharm-python
+packIcon	fileExtensions	spec.py	tests	files/testpy
+packIcon	fileExtensions	spec.py3		-
+packIcon	fileExtensions	spec.py3	tests	files/testpy
+packIcon	fileExtensions	spec.python		-
+packIcon	fileExtensions	spec.python	tests	files/testpy
+packIcon	fileExtensions	spec.rb		-
+packIcon	fileExtensions	spec.rb	tests	files/testruby
+packIcon	fileExtensions	spec.rbs		-
+packIcon	fileExtensions	spec.rbs	tests	files/testruby
+packIcon	fileExtensions	spec.rs		-
+packIcon	fileExtensions	spec.rs	tests	files/testrust
+packIcon	fileExtensions	spec.ruby		-
+packIcon	fileExtensions	spec.ruby	tests	files/testruby
+packIcon	fileExtensions	spec.scala		-
+packIcon	fileExtensions	spec.scala	tests	files/testscala
+packIcon	fileExtensions	spec.ts		-
+packIcon	fileExtensions	spec.ts	tests	files/testts
+packIcon	fileExtensions	spec.tsx		-
+packIcon	fileExtensions	spec.tsx	tests	files/testreact
+packIcon	fileExtensions	spec.whl		-
+packIcon	fileExtensions	spec.whl	tests	files/testpy
+packIcon	fileExtensions	spy.py		files/mock
+packIcon	fileExtensions	spy.py	pycharm	files/pycharm-python
+packIcon	fileExtensions	state.js		-
+packIcon	fileExtensions	state.js	ngrx	files/ngrx-state
+packIcon	fileExtensions	state.jsx		-
+packIcon	fileExtensions	state.jsx	ngrx	files/ngrx-state
+packIcon	fileExtensions	state.ts		-
+packIcon	fileExtensions	state.ts	ngrx	files/ngrx-state
+packIcon	fileExtensions	state.tsx		-
+packIcon	fileExtensions	state.tsx	ngrx	files/ngrx-state
+packIcon	fileExtensions	state/cjs		-
+packIcon	fileExtensions	state/cjs	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	state/js		-
+packIcon	fileExtensions	state/js	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	state/jsx		-
+packIcon	fileExtensions	state/jsx	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	state/mjs		-
+packIcon	fileExtensions	state/mjs	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	state/ts		-
+packIcon	fileExtensions	state/ts	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	state/tsx		-
+packIcon	fileExtensions	state/tsx	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states.js		-
+packIcon	fileExtensions	states.js	ngrx	files/ngrx-state
+packIcon	fileExtensions	states.jsx		-
+packIcon	fileExtensions	states.jsx	ngrx	files/ngrx-state
+packIcon	fileExtensions	states.ts		-
+packIcon	fileExtensions	states.ts	ngrx	files/ngrx-state
+packIcon	fileExtensions	states.tsx		-
+packIcon	fileExtensions	states.tsx	ngrx	files/ngrx-state
+packIcon	fileExtensions	states/cjs		-
+packIcon	fileExtensions	states/cjs	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states/js		-
+packIcon	fileExtensions	states/js	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states/jsx		-
+packIcon	fileExtensions	states/jsx	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states/mjs		-
+packIcon	fileExtensions	states/mjs	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states/ts		-
+packIcon	fileExtensions	states/ts	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	states/tsx		-
+packIcon	fileExtensions	states/tsx	ngrx	files/ngrx-state-files
+packIcon	fileExtensions	store.js		-
+packIcon	fileExtensions	store.js	redux	files/redux-store
+packIcon	fileExtensions	store.jsx		-
+packIcon	fileExtensions	store.jsx	redux	files/redux-store
+packIcon	fileExtensions	store.ts		-
+packIcon	fileExtensions	store.ts	redux	files/redux-store
+packIcon	fileExtensions	store.tsx		-
+packIcon	fileExtensions	store.tsx	redux	files/redux-store
+packIcon	fileExtensions	store/js		-
+packIcon	fileExtensions	store/js	redux	files/redux-store-files
+packIcon	fileExtensions	store/jsx		-
+packIcon	fileExtensions	store/jsx	redux	files/redux-store-files
+packIcon	fileExtensions	store/ts		-
+packIcon	fileExtensions	store/ts	redux	files/redux-store-files
+packIcon	fileExtensions	store/tsx		-
+packIcon	fileExtensions	store/tsx	redux	files/redux-store-files
+packIcon	fileExtensions	stores.js		-
+packIcon	fileExtensions	stores.js	redux	files/redux-store
+packIcon	fileExtensions	stores.jsx		-
+packIcon	fileExtensions	stores.jsx	redux	files/redux-store
+packIcon	fileExtensions	stores.ts		-
+packIcon	fileExtensions	stores.ts	redux	files/redux-store
+packIcon	fileExtensions	stores.tsx		-
+packIcon	fileExtensions	stores.tsx	redux	files/redux-store
+packIcon	fileExtensions	stores/js		-
+packIcon	fileExtensions	stores/js	redux	files/redux-store-files
+packIcon	fileExtensions	stores/jsx		-
+packIcon	fileExtensions	stores/jsx	redux	files/redux-store-files
+packIcon	fileExtensions	stores/ts		-
+packIcon	fileExtensions	stores/ts	redux	files/redux-store-files
+packIcon	fileExtensions	stores/tsx		-
+packIcon	fileExtensions	stores/tsx	redux	files/redux-store-files
+packIcon	fileExtensions	strategy.js		-
+packIcon	fileExtensions	strategy.js	nest	files/neststrategy
+packIcon	fileExtensions	strategy.ts		-
+packIcon	fileExtensions	strategy.ts	nest	files/neststrategy
+packIcon	fileExtensions	stub.py		files/mock
+packIcon	fileExtensions	stub.py	pycharm	files/pycharm-python
+packIcon	fileExtensions	subscriber.js		-
+packIcon	fileExtensions	subscriber.js	nest	files/nestsubscriber
+packIcon	fileExtensions	subscriber.ts		-
+packIcon	fileExtensions	subscriber.ts	nest	files/nestsubscriber
+packIcon	fileExtensions	task.js		-
+packIcon	fileExtensions	task.js	nest	files/nestcron
+packIcon	fileExtensions	task.ts		-
+packIcon	fileExtensions	task.ts	nest	files/nestcron
+packIcon	fileExtensions	tasks.js		-
+packIcon	fileExtensions	tasks.js	nest	files/nestcron
+packIcon	fileExtensions	tasks.ts		-
+packIcon	fileExtensions	tasks.ts	nest	files/nestcron
+packIcon	fileExtensions	test.cjs		-
+packIcon	fileExtensions	test.cjs	tests	files/testjs
+packIcon	fileExtensions	test.coffee		-
+packIcon	fileExtensions	test.coffee	tests	files/testcoffee
+packIcon	fileExtensions	test.dart		-
+packIcon	fileExtensions	test.dart	tests	files/testdart
+packIcon	fileExtensions	test.es6		-
+packIcon	fileExtensions	test.es6	tests	files/testjs
+packIcon	fileExtensions	test.go		-
+packIcon	fileExtensions	test.go	tests	files/testgo
+packIcon	fileExtensions	test.hs		-
+packIcon	fileExtensions	test.hs	tests	files/testhaskell
+packIcon	fileExtensions	test.ipy		-
+packIcon	fileExtensions	test.ipy	tests	files/testpy
+packIcon	fileExtensions	test.js		-
+packIcon	fileExtensions	test.js	tests	files/testjs
+packIcon	fileExtensions	test.jsx		-
+packIcon	fileExtensions	test.jsx	tests	files/testreact
+packIcon	fileExtensions	test.mjs		-
+packIcon	fileExtensions	test.mjs	tests	files/testjs
+packIcon	fileExtensions	test.pep		-
+packIcon	fileExtensions	test.pep	tests	files/testpy
+packIcon	fileExtensions	test.perl		-
+packIcon	fileExtensions	test.perl	tests	files/testperl
+packIcon	fileExtensions	test.ph		-
+packIcon	fileExtensions	test.ph	tests	files/testperl
+packIcon	fileExtensions	test.php		-
+packIcon	fileExtensions	test.php	tests	files/testphp
+packIcon	fileExtensions	test.pl		-
+packIcon	fileExtensions	test.pl	tests	files/testperl
+packIcon	fileExtensions	test.pl6		-
+packIcon	fileExtensions	test.pl6	tests	files/testperl
+packIcon	fileExtensions	test.pm6		-
+packIcon	fileExtensions	test.pm6	tests	files/testperl
+packIcon	fileExtensions	test.py		-
+packIcon	fileExtensions	test.py	pycharm	-
+packIcon	fileExtensions	test.py	pycharm,tests	files/pycharm-python
+packIcon	fileExtensions	test.py	tests	files/testpy
+packIcon	fileExtensions	test.py3		-
+packIcon	fileExtensions	test.py3	tests	files/testpy
+packIcon	fileExtensions	test.python		-
+packIcon	fileExtensions	test.python	tests	files/testpy
+packIcon	fileExtensions	test.rb		-
+packIcon	fileExtensions	test.rb	tests	files/testruby
+packIcon	fileExtensions	test.rbs		-
+packIcon	fileExtensions	test.rbs	tests	files/testruby
+packIcon	fileExtensions	test.rs		-
+packIcon	fileExtensions	test.rs	tests	files/testrust
+packIcon	fileExtensions	test.ruby		-
+packIcon	fileExtensions	test.ruby	tests	files/testruby
+packIcon	fileExtensions	test.scala		-
+packIcon	fileExtensions	test.scala	tests	files/testscala
+packIcon	fileExtensions	test.ts		-
+packIcon	fileExtensions	test.ts	tests	files/testts
+packIcon	fileExtensions	test.tsx		-
+packIcon	fileExtensions	test.tsx	tests	files/testreact
+packIcon	fileExtensions	test.whl		-
+packIcon	fileExtensions	test.whl	tests	files/testpy
+packIcon	fileExtensions	testdata.js		-
+packIcon	fileExtensions	testdata.js	nest	files/nestfixture
+packIcon	fileExtensions	testdata.ts		-
+packIcon	fileExtensions	testdata.ts	nest	files/nestfixture
+packIcon	fileExtensions	thunk.js		-
+packIcon	fileExtensions	thunk.js	redux	files/redux-thunk
+packIcon	fileExtensions	thunk.jsx		-
+packIcon	fileExtensions	thunk.jsx	redux	files/redux-thunk
+packIcon	fileExtensions	thunk.ts		-
+packIcon	fileExtensions	thunk.ts	redux	files/redux-thunk
+packIcon	fileExtensions	thunk.tsx		-
+packIcon	fileExtensions	thunk.tsx	redux	files/redux-thunk
+packIcon	fileExtensions	thunks.js		-
+packIcon	fileExtensions	thunks.js	redux	files/redux-thunk
+packIcon	fileExtensions	thunks.jsx		-
+packIcon	fileExtensions	thunks.jsx	redux	files/redux-thunk
+packIcon	fileExtensions	thunks.ts		-
+packIcon	fileExtensions	thunks.ts	redux	files/redux-thunk
+packIcon	fileExtensions	thunks.tsx		-
+packIcon	fileExtensions	thunks.tsx	redux	files/redux-thunk
+packIcon	fileExtensions	thunks/js		-
+packIcon	fileExtensions	thunks/js	redux	files/redux-thunk-files
+packIcon	fileExtensions	thunks/jsx		-
+packIcon	fileExtensions	thunks/jsx	redux	files/redux-thunk-files
+packIcon	fileExtensions	thunks/ts		-
+packIcon	fileExtensions	thunks/ts	redux	files/redux-thunk-files
+packIcon	fileExtensions	thunks/tsx		-
+packIcon	fileExtensions	thunks/tsx	redux	files/redux-thunk-files
+packIcon	fileExtensions	tss		files/css
+packIcon	fileExtensions	tss	css	files/css2
+packIcon	fileExtensions	type.js		-
+packIcon	fileExtensions	type.js	nest	files/nesttypes
+packIcon	fileExtensions	type.ts		-
+packIcon	fileExtensions	type.ts	nest	files/nesttypes
+packIcon	fileExtensions	types.js		-
+packIcon	fileExtensions	types.js	nest	files/nesttypes
+packIcon	fileExtensions	types.ts		-
+packIcon	fileExtensions	types.ts	nest	files/nesttypes
+packIcon	fileExtensions	util.js		-
+packIcon	fileExtensions	util.js	nest	files/nestutil
+packIcon	fileExtensions	util.ts		-
+packIcon	fileExtensions	util.ts	nest	files/nestutil
+packIcon	fileExtensions	utils.js		-
+packIcon	fileExtensions	utils.js	nest	files/nestutil
+packIcon	fileExtensions	utils.ts		-
+packIcon	fileExtensions	utils.ts	nest	files/nestutil
+packIcon	fileNames	404.js		-
+packIcon	fileNames	404.js	next	files/next-404
+packIcon	fileNames	404.jsx		-
+packIcon	fileNames	404.jsx	next	files/next-404
+packIcon	fileNames	404.ts		-
+packIcon	fileNames	404.ts	next	files/next-404
+packIcon	fileNames	404.tsx		-
+packIcon	fileNames	404.tsx	next	files/next-404
+packIcon	fileNames	__init__.py		files/indexpy
+packIcon	fileNames	__init__.py	pycharm	files/role-package-pycharm-python
+packIcon	fileNames	__init__.pyi		files/role-package-python
+packIcon	fileNames	__init__.pyi	pycharm	files/role-package-pycharm-python
+packIcon	fileNames	__main__.py		files/role-run-python
+packIcon	fileNames	__main__.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	action.js		-
+packIcon	fileNames	action.js	ngrx	files/ngrx-actions
+packIcon	fileNames	action.js	ngrx,redux	files/redux-action
+packIcon	fileNames	action.js	redux	files/redux-action
+packIcon	fileNames	action.jsx		-
+packIcon	fileNames	action.jsx	ngrx	files/ngrx-actions
+packIcon	fileNames	action.jsx	ngrx,redux	files/redux-action
+packIcon	fileNames	action.jsx	redux	files/redux-action
+packIcon	fileNames	action.mjs		-
+packIcon	fileNames	action.mjs	redux	files/redux-action
+packIcon	fileNames	action.ts		-
+packIcon	fileNames	action.ts	ngrx	files/ngrx-actions
+packIcon	fileNames	action.ts	ngrx,redux	files/redux-action
+packIcon	fileNames	action.ts	redux	files/redux-action
+packIcon	fileNames	action.tsx		-
+packIcon	fileNames	action.tsx	ngrx	files/ngrx-actions
+packIcon	fileNames	action.tsx	ngrx,redux	files/redux-action
+packIcon	fileNames	action.tsx	redux	files/redux-action
+packIcon	fileNames	actions.cjs		-
+packIcon	fileNames	actions.cjs	redux	files/redux-action
+packIcon	fileNames	actions.js		-
+packIcon	fileNames	actions.js	ngrx	files/ngrx-actions
+packIcon	fileNames	actions.js	ngrx,redux	files/redux-action
+packIcon	fileNames	actions.js	redux	files/redux-action
+packIcon	fileNames	actions.jsx		-
+packIcon	fileNames	actions.jsx	ngrx	files/ngrx-actions
+packIcon	fileNames	actions.jsx	ngrx,redux	files/redux-action
+packIcon	fileNames	actions.jsx	redux	files/redux-action
+packIcon	fileNames	actions.ts		-
+packIcon	fileNames	actions.ts	ngrx	files/ngrx-actions
+packIcon	fileNames	actions.ts	ngrx,redux	files/redux-action
+packIcon	fileNames	actions.ts	redux	files/redux-action
+packIcon	fileNames	actions.tsx		-
+packIcon	fileNames	actions.tsx	ngrx	files/ngrx-actions
+packIcon	fileNames	actions.tsx	ngrx,redux	files/redux-action
+packIcon	fileNames	actions.tsx	redux	files/redux-action
+packIcon	fileNames	angular-routing.dart		-
+packIcon	fileNames	angular-routing.dart	angular	files/angularrouting
+packIcon	fileNames	angular-routing.js		-
+packIcon	fileNames	angular-routing.js	angular	files/angularrouting
+packIcon	fileNames	angular-routing.ts		-
+packIcon	fileNames	angular-routing.ts	angular	files/angularrouting
+packIcon	fileNames	angular_routing.dart		-
+packIcon	fileNames	angular_routing.dart	angular	files/angularrouting
+packIcon	fileNames	angular_routing.js		-
+packIcon	fileNames	angular_routing.js	angular	files/angularrouting
+packIcon	fileNames	angular_routing.ts		-
+packIcon	fileNames	angular_routing.ts	angular	files/angularrouting
+packIcon	fileNames	app-routing.module.dart		files/angularapprouting
+packIcon	fileNames	app-routing.module.dart	angular2	files/angular2module
+packIcon	fileNames	app-routing.module.js		files/angularapprouting
+packIcon	fileNames	app-routing.module.js	angular2	files/angular2module
+packIcon	fileNames	app-routing.module.ts		files/angularapprouting
+packIcon	fileNames	app-routing.module.ts	angular2	files/angular2module
+packIcon	fileNames	app.py		files/role-run-python
+packIcon	fileNames	app.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	asgi.py		files/djangoconfig
+packIcon	fileNames	asgi.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	atom.js		-
+packIcon	fileNames	atom.js	recoil	files/recoil
+packIcon	fileNames	atom.ts		-
+packIcon	fileNames	atom.ts	recoil	files/recoil
+packIcon	fileNames	atoms.js		-
+packIcon	fileNames	atoms.js	recoil	files/recoil
+packIcon	fileNames	atoms.ts		-
+packIcon	fileNames	atoms.ts	recoil	files/recoil
+packIcon	fileNames	bot.py		files/role-run-python
+packIcon	fileNames	bot.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	cli.py		files/role-run-python
+packIcon	fileNames	cli.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	conanfile.py		files/conan
+packIcon	fileNames	conanfile.py	pycharm	files/pycharm-python
+packIcon	fileNames	conf.py		files/role-config-python
+packIcon	fileNames	conf.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	config.py		files/role-config-python
+packIcon	fileNames	config.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	config.test.js		files/egg
+packIcon	fileNames	config.test.js	tests	files/testjs
+packIcon	fileNames	config.unittest.js		files/egg
+packIcon	fileNames	config.unittest.js	tests	files/testjs
+packIcon	fileNames	configuration.py		files/role-config-python
+packIcon	fileNames	configuration.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	conftest.py		files/role-test-python
+packIcon	fileNames	conftest.py	pycharm	files/role-test-pycharm-python
+packIcon	fileNames	constants.py		files/role-config-python
+packIcon	fileNames	constants.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	consts.py		files/role-config-python
+packIcon	fileNames	consts.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	controller_spec.rb		-
+packIcon	fileNames	controller_spec.rb	tests	files/testruby
+packIcon	fileNames	database.yaml		-
+packIcon	fileNames	database.yaml	rails	files/railsdb
+packIcon	fileNames	database.yml		-
+packIcon	fileNames	database.yml	rails	files/railsdb
+packIcon	fileNames	e2e-spec.js		-
+packIcon	fileNames	e2e-spec.js	tests	files/testjs
+packIcon	fileNames	e2e-spec.ts		-
+packIcon	fileNames	e2e-spec.ts	tests	files/testts
+packIcon	fileNames	epic.cjs		-
+packIcon	fileNames	epic.cjs	redux	files/redux-epic
+packIcon	fileNames	epic.js		-
+packIcon	fileNames	epic.js	redux	files/redux-epic
+packIcon	fileNames	epic.jsx		-
+packIcon	fileNames	epic.jsx	redux	files/redux-epic
+packIcon	fileNames	epic.ts		-
+packIcon	fileNames	epic.ts	redux	files/redux-epic
+packIcon	fileNames	epic.tsx		-
+packIcon	fileNames	epic.tsx	redux	files/redux-epic
+packIcon	fileNames	epics.js		-
+packIcon	fileNames	epics.js	redux	files/redux-epic
+packIcon	fileNames	epics.jsx		-
+packIcon	fileNames	epics.jsx	redux	files/redux-epic
+packIcon	fileNames	epics.mjs		-
+packIcon	fileNames	epics.mjs	redux	files/redux-epic
+packIcon	fileNames	epics.ts		-
+packIcon	fileNames	epics.ts	redux	files/redux-epic
+packIcon	fileNames	epics.tsx		-
+packIcon	fileNames	epics.tsx	redux	files/redux-epic
+packIcon	fileNames	error.js		-
+packIcon	fileNames	error.js	next	files/next-error
+packIcon	fileNames	error.jsx		-
+packIcon	fileNames	error.jsx	next	files/next-error
+packIcon	fileNames	error.ts		-
+packIcon	fileNames	error.ts	next	files/next-error
+packIcon	fileNames	error.tsx		-
+packIcon	fileNames	error.tsx	next	files/next-error
+packIcon	fileNames	fabfile.py		files/fabfile
+packIcon	fileNames	fabfile.py	pycharm	files/pycharm-python
+packIcon	fileNames	flask.py		files/flask
+packIcon	fileNames	flask.py	pycharm	files/pycharm-python
+packIcon	fileNames	flaskapp.py		files/flask
+packIcon	fileNames	flaskapp.py	pycharm	files/pycharm-python
+packIcon	fileNames	jquery.latest.js		files/jquery
+packIcon	fileNames	jquery.latest.js	tests	files/testjs
+packIcon	fileNames	layout.js		-
+packIcon	fileNames	layout.js	next	files/next-layout
+packIcon	fileNames	layout.jsx		-
+packIcon	fileNames	layout.jsx	next	files/next-layout
+packIcon	fileNames	layout.ts		-
+packIcon	fileNames	layout.ts	next	files/next-layout
+packIcon	fileNames	layout.tsx		-
+packIcon	fileNames	layout.tsx	next	files/next-layout
+packIcon	fileNames	local_settings.py		files/role-config-python
+packIcon	fileNames	local_settings.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	main.py		files/role-run-python
+packIcon	fileNames	main.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	main_test.go		files/role-test-go
+packIcon	fileNames	main_test.go	tests	files/testgo
+packIcon	fileNames	manage.py		files/djangoconfig
+packIcon	fileNames	manage.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	mindsdb.py		files/mindsdb
+packIcon	fileNames	mindsdb.py	pycharm	files/pycharm-python
+packIcon	fileNames	model_spec.rb		-
+packIcon	fileNames	model_spec.rb	tests	files/testruby
+packIcon	fileNames	not-found.js		-
+packIcon	fileNames	not-found.js	next	files/next-404
+packIcon	fileNames	not-found.jsx		-
+packIcon	fileNames	not-found.jsx	next	files/next-404
+packIcon	fileNames	not-found.ts		-
+packIcon	fileNames	not-found.ts	next	files/next-404
+packIcon	fileNames	not-found.tsx		-
+packIcon	fileNames	not-found.tsx	next	files/next-404
+packIcon	fileNames	page.js		-
+packIcon	fileNames	page.js	next	files/next-page
+packIcon	fileNames	page.jsx		-
+packIcon	fileNames	page.jsx	next	files/next-page
+packIcon	fileNames	page.ts		-
+packIcon	fileNames	page.ts	next	files/next-page
+packIcon	fileNames	page.tsx		-
+packIcon	fileNames	page.tsx	next	files/next-page
+packIcon	fileNames	reducer.js		-
+packIcon	fileNames	reducer.js	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducer.js	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducer.js	redux	files/redux-reducer
+packIcon	fileNames	reducer.jsx		-
+packIcon	fileNames	reducer.jsx	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducer.jsx	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducer.jsx	redux	files/redux-reducer
+packIcon	fileNames	reducer.mjs		-
+packIcon	fileNames	reducer.mjs	redux	files/redux-reducer
+packIcon	fileNames	reducer.ts		-
+packIcon	fileNames	reducer.ts	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducer.ts	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducer.ts	redux	files/redux-reducer
+packIcon	fileNames	reducer.tsx		-
+packIcon	fileNames	reducer.tsx	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducer.tsx	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducer.tsx	redux	files/redux-reducer
+packIcon	fileNames	reducers.cjs		-
+packIcon	fileNames	reducers.cjs	redux	files/redux-reducer
+packIcon	fileNames	reducers.js		-
+packIcon	fileNames	reducers.js	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducers.js	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducers.js	redux	files/redux-reducer
+packIcon	fileNames	reducers.jsx		-
+packIcon	fileNames	reducers.jsx	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducers.jsx	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducers.jsx	redux	files/redux-reducer
+packIcon	fileNames	reducers.ts		-
+packIcon	fileNames	reducers.ts	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducers.ts	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducers.ts	redux	files/redux-reducer
+packIcon	fileNames	reducers.tsx		-
+packIcon	fileNames	reducers.tsx	ngrx	files/ngrx-reducers
+packIcon	fileNames	reducers.tsx	ngrx,redux	files/redux-reducer
+packIcon	fileNames	reducers.tsx	redux	files/redux-reducer
+packIcon	fileNames	route.js		-
+packIcon	fileNames	route.js	next	files/next-route
+packIcon	fileNames	route.jsx		-
+packIcon	fileNames	route.jsx	next	files/next-route
+packIcon	fileNames	route.ts		-
+packIcon	fileNames	route.ts	next	files/next-route
+packIcon	fileNames	route.tsx		-
+packIcon	fileNames	route.tsx	next	files/next-route
+packIcon	fileNames	routes.rb		-
+packIcon	fileNames	routes.rb	rails	files/railsroutes
+packIcon	fileNames	run.py		files/role-run-python
+packIcon	fileNames	run.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	saga.cjs		-
+packIcon	fileNames	saga.cjs	redux	files/redux-saga
+packIcon	fileNames	saga.js		-
+packIcon	fileNames	saga.js	redux	files/redux-saga
+packIcon	fileNames	saga.jsx		-
+packIcon	fileNames	saga.jsx	redux	files/redux-saga
+packIcon	fileNames	saga.ts		-
+packIcon	fileNames	saga.ts	redux	files/redux-saga
+packIcon	fileNames	saga.tsx		-
+packIcon	fileNames	saga.tsx	redux	files/redux-saga
+packIcon	fileNames	sagas.js		-
+packIcon	fileNames	sagas.js	redux	files/redux-saga
+packIcon	fileNames	sagas.jsx		-
+packIcon	fileNames	sagas.jsx	redux	files/redux-saga
+packIcon	fileNames	sagas.mjs		-
+packIcon	fileNames	sagas.mjs	redux	files/redux-saga
+packIcon	fileNames	sagas.ts		-
+packIcon	fileNames	sagas.ts	redux	files/redux-saga
+packIcon	fileNames	sagas.tsx		-
+packIcon	fileNames	sagas.tsx	redux	files/redux-saga
+packIcon	fileNames	seed.rb		-
+packIcon	fileNames	seed.rb	rails	files/railsseed
+packIcon	fileNames	selector.cjs		-
+packIcon	fileNames	selector.cjs	recoil	files/recoil
+packIcon	fileNames	selector.js		-
+packIcon	fileNames	selector.js	ngrx	files/ngrx-selectors
+packIcon	fileNames	selector.js	ngrx,recoil	files/recoil
+packIcon	fileNames	selector.js	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selector.js	ngrx,redux	files/redux-selector
+packIcon	fileNames	selector.js	recoil	files/recoil
+packIcon	fileNames	selector.js	recoil,redux	files/recoil
+packIcon	fileNames	selector.js	redux	files/redux-selector
+packIcon	fileNames	selector.jsx		-
+packIcon	fileNames	selector.jsx	ngrx	files/ngrx-selectors
+packIcon	fileNames	selector.jsx	ngrx,recoil	files/recoil
+packIcon	fileNames	selector.jsx	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selector.jsx	ngrx,redux	files/redux-selector
+packIcon	fileNames	selector.jsx	recoil	files/recoil
+packIcon	fileNames	selector.jsx	recoil,redux	files/recoil
+packIcon	fileNames	selector.jsx	redux	files/redux-selector
+packIcon	fileNames	selector.ts		-
+packIcon	fileNames	selector.ts	ngrx	files/ngrx-selectors
+packIcon	fileNames	selector.ts	ngrx,recoil	files/recoil
+packIcon	fileNames	selector.ts	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selector.ts	ngrx,redux	files/redux-selector
+packIcon	fileNames	selector.ts	recoil	files/recoil
+packIcon	fileNames	selector.ts	recoil,redux	files/recoil
+packIcon	fileNames	selector.ts	redux	files/redux-selector
+packIcon	fileNames	selector.tsx		-
+packIcon	fileNames	selector.tsx	ngrx	files/ngrx-selectors
+packIcon	fileNames	selector.tsx	ngrx,recoil	files/recoil
+packIcon	fileNames	selector.tsx	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selector.tsx	ngrx,redux	files/redux-selector
+packIcon	fileNames	selector.tsx	recoil	files/recoil
+packIcon	fileNames	selector.tsx	recoil,redux	files/recoil
+packIcon	fileNames	selector.tsx	redux	files/redux-selector
+packIcon	fileNames	selectors.js		-
+packIcon	fileNames	selectors.js	ngrx	files/ngrx-selectors
+packIcon	fileNames	selectors.js	ngrx,recoil	files/recoil
+packIcon	fileNames	selectors.js	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selectors.js	ngrx,redux	files/redux-selector
+packIcon	fileNames	selectors.js	recoil	files/recoil
+packIcon	fileNames	selectors.js	recoil,redux	files/recoil
+packIcon	fileNames	selectors.js	redux	files/redux-selector
+packIcon	fileNames	selectors.jsx		-
+packIcon	fileNames	selectors.jsx	ngrx	files/ngrx-selectors
+packIcon	fileNames	selectors.jsx	ngrx,recoil	files/recoil
+packIcon	fileNames	selectors.jsx	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selectors.jsx	ngrx,redux	files/redux-selector
+packIcon	fileNames	selectors.jsx	recoil	files/recoil
+packIcon	fileNames	selectors.jsx	recoil,redux	files/recoil
+packIcon	fileNames	selectors.jsx	redux	files/redux-selector
+packIcon	fileNames	selectors.mjs		-
+packIcon	fileNames	selectors.mjs	recoil	files/recoil
+packIcon	fileNames	selectors.ts		-
+packIcon	fileNames	selectors.ts	ngrx	files/ngrx-selectors
+packIcon	fileNames	selectors.ts	ngrx,recoil	files/recoil
+packIcon	fileNames	selectors.ts	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selectors.ts	ngrx,redux	files/redux-selector
+packIcon	fileNames	selectors.ts	recoil	files/recoil
+packIcon	fileNames	selectors.ts	recoil,redux	files/recoil
+packIcon	fileNames	selectors.ts	redux	files/redux-selector
+packIcon	fileNames	selectors.tsx		-
+packIcon	fileNames	selectors.tsx	ngrx	files/ngrx-selectors
+packIcon	fileNames	selectors.tsx	ngrx,recoil	files/recoil
+packIcon	fileNames	selectors.tsx	ngrx,recoil,redux	files/recoil
+packIcon	fileNames	selectors.tsx	ngrx,redux	files/redux-selector
+packIcon	fileNames	selectors.tsx	recoil	files/recoil
+packIcon	fileNames	selectors.tsx	recoil,redux	files/recoil
+packIcon	fileNames	selectors.tsx	redux	files/redux-selector
+packIcon	fileNames	server.py		files/role-run-python
+packIcon	fileNames	server.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	settings.py		files/djangoconfig
+packIcon	fileNames	settings.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	setup.py		files/role-config-python
+packIcon	fileNames	setup.py	pycharm	files/role-config-pycharm-python
+packIcon	fileNames	slice.cjs		-
+packIcon	fileNames	slice.cjs	redux	files/redux-slice
+packIcon	fileNames	slice.js		-
+packIcon	fileNames	slice.js	redux	files/redux-slice
+packIcon	fileNames	slice.ts		-
+packIcon	fileNames	slice.ts	redux	files/redux-slice
+packIcon	fileNames	slices.js		-
+packIcon	fileNames	slices.js	redux	files/redux-slice
+packIcon	fileNames	slices.mjs		-
+packIcon	fileNames	slices.mjs	redux	files/redux-slice
+packIcon	fileNames	slices.ts		-
+packIcon	fileNames	slices.ts	redux	files/redux-slice
+packIcon	fileNames	spec.cjs		-
+packIcon	fileNames	spec.cjs	tests	files/testjs
+packIcon	fileNames	spec.coffee		-
+packIcon	fileNames	spec.coffee	tests	files/testcoffee
+packIcon	fileNames	spec.dart		-
+packIcon	fileNames	spec.dart	tests	files/testdart
+packIcon	fileNames	spec.es6		-
+packIcon	fileNames	spec.es6	tests	files/testjs
+packIcon	fileNames	spec.hs		-
+packIcon	fileNames	spec.hs	tests	files/testhaskell
+packIcon	fileNames	spec.js		-
+packIcon	fileNames	spec.js	tests	files/testjs
+packIcon	fileNames	spec.jsx		-
+packIcon	fileNames	spec.jsx	tests	files/testreact
+packIcon	fileNames	spec.mjs		-
+packIcon	fileNames	spec.mjs	tests	files/testjs
+packIcon	fileNames	spec.perl		-
+packIcon	fileNames	spec.perl	tests	files/testperl
+packIcon	fileNames	spec.ph		-
+packIcon	fileNames	spec.ph	tests	files/testperl
+packIcon	fileNames	spec.pl		-
+packIcon	fileNames	spec.pl	tests	files/testperl
+packIcon	fileNames	spec.pl6		-
+packIcon	fileNames	spec.pl6	tests	files/testperl
+packIcon	fileNames	spec.pm6		-
+packIcon	fileNames	spec.pm6	tests	files/testperl
+packIcon	fileNames	spec.rs		-
+packIcon	fileNames	spec.rs	tests	files/testrust
+packIcon	fileNames	spec.ts		-
+packIcon	fileNames	spec.ts	tests	files/testts
+packIcon	fileNames	spec.tsx		-
+packIcon	fileNames	spec.tsx	tests	files/testreact
+packIcon	fileNames	start.py		files/role-run-python
+packIcon	fileNames	start.py	pycharm	files/role-run-pycharm-python
+packIcon	fileNames	store.cjs		-
+packIcon	fileNames	store.cjs	redux	files/redux-store
+packIcon	fileNames	store.js		-
+packIcon	fileNames	store.js	redux	files/redux-store
+packIcon	fileNames	store.jsx		-
+packIcon	fileNames	store.jsx	redux	files/redux-store
+packIcon	fileNames	store.ts		-
+packIcon	fileNames	store.ts	redux	files/redux-store
+packIcon	fileNames	store.tsx		-
+packIcon	fileNames	store.tsx	redux	files/redux-store
+packIcon	fileNames	stores.js		-
+packIcon	fileNames	stores.js	redux	files/redux-store
+packIcon	fileNames	stores.jsx		-
+packIcon	fileNames	stores.jsx	redux	files/redux-store
+packIcon	fileNames	stores.mjs		-
+packIcon	fileNames	stores.mjs	redux	files/redux-store
+packIcon	fileNames	stores.ts		-
+packIcon	fileNames	stores.ts	redux	files/redux-store
+packIcon	fileNames	stores.tsx		-
+packIcon	fileNames	stores.tsx	redux	files/redux-store
+packIcon	fileNames	supabase.py		files/supabase
+packIcon	fileNames	supabase.py	pycharm	files/pycharm-python
+packIcon	fileNames	test.cjs		-
+packIcon	fileNames	test.cjs	tests	files/testjs
+packIcon	fileNames	test.coffee		-
+packIcon	fileNames	test.coffee	tests	files/testcoffee
+packIcon	fileNames	test.dart		files/role-test-dart
+packIcon	fileNames	test.dart	tests	files/testdart
+packIcon	fileNames	test.es6		-
+packIcon	fileNames	test.es6	tests	files/testjs
+packIcon	fileNames	test.hs		-
+packIcon	fileNames	test.hs	tests	files/testhaskell
+packIcon	fileNames	test.java		files/role-test-java
+packIcon	fileNames	test.java	tests	files/testjava
+packIcon	fileNames	test.js		-
+packIcon	fileNames	test.js	tests	files/testjs
+packIcon	fileNames	test.jsx		-
+packIcon	fileNames	test.jsx	tests	files/testreact
+packIcon	fileNames	test.kt		files/role-test-kotlin
+packIcon	fileNames	test.kt	tests	files/testkt
+packIcon	fileNames	test.mjs		-
+packIcon	fileNames	test.mjs	tests	files/testjs
+packIcon	fileNames	test.perl		-
+packIcon	fileNames	test.perl	tests	files/testperl
+packIcon	fileNames	test.ph		-
+packIcon	fileNames	test.ph	tests	files/testperl
+packIcon	fileNames	test.php		files/role-test-php
+packIcon	fileNames	test.php	tests	files/testphp
+packIcon	fileNames	test.pl		-
+packIcon	fileNames	test.pl	tests	files/testperl
+packIcon	fileNames	test.pl6		-
+packIcon	fileNames	test.pl6	tests	files/testperl
+packIcon	fileNames	test.pm6		-
+packIcon	fileNames	test.pm6	tests	files/testperl
+packIcon	fileNames	test.py		files/role-test-python
+packIcon	fileNames	test.py	pycharm	files/role-test-pycharm-python
+packIcon	fileNames	test.rs		files/role-test-rust
+packIcon	fileNames	test.rs	tests	files/testrust
+packIcon	fileNames	test.ts		-
+packIcon	fileNames	test.ts	tests	files/testts
+packIcon	fileNames	test.tsx		-
+packIcon	fileNames	test.tsx	tests	files/testreact
+packIcon	fileNames	test_helper.rb		files/role-test-ruby
+packIcon	fileNames	test_helper.rb	rails	files/railshelper
+packIcon	fileNames	tests.py		files/role-test-python
+packIcon	fileNames	tests.py	pycharm	files/role-test-pycharm-python
+packIcon	fileNames	thunk.cjs		-
+packIcon	fileNames	thunk.cjs	redux	files/redux-thunk
+packIcon	fileNames	thunk.js		-
+packIcon	fileNames	thunk.js	redux	files/redux-thunk
+packIcon	fileNames	thunk.jsx		-
+packIcon	fileNames	thunk.jsx	redux	files/redux-thunk
+packIcon	fileNames	thunk.ts		-
+packIcon	fileNames	thunk.ts	redux	files/redux-thunk
+packIcon	fileNames	thunk.tsx		-
+packIcon	fileNames	thunk.tsx	redux	files/redux-thunk
+packIcon	fileNames	thunks.js		-
+packIcon	fileNames	thunks.js	redux	files/redux-thunk
+packIcon	fileNames	thunks.jsx		-
+packIcon	fileNames	thunks.jsx	redux	files/redux-thunk
+packIcon	fileNames	thunks.mjs		-
+packIcon	fileNames	thunks.mjs	redux	files/redux-thunk
+packIcon	fileNames	thunks.ts		-
+packIcon	fileNames	thunks.ts	redux	files/redux-thunk
+packIcon	fileNames	thunks.tsx		-
+packIcon	fileNames	thunks.tsx	redux	files/redux-thunk
+packIcon	fileNames	todo.py		files/todo
+packIcon	fileNames	todo.py	pycharm	files/pycharm-python
+packIcon	fileNames	urls.py		files/djangoconfig
+packIcon	fileNames	urls.py	pycharm	files/pycharm-python
+packIcon	fileNames	wsgi.py		files/djangoconfig
+packIcon	fileNames	wsgi.py	pycharm	files/role-run-pycharm-python
+packIcon	languageIds	python		files/python
+packIcon	languageIds	python	pycharm	files/pycharm-python
+packIcon	languageIds	volt		files/phalcon
+packIcon	languageIds	volt	volt	files/volt
+packName	angular	0
+packName	angular2	1
+packName	css	2
+packName	nest	3
+packName	next	4
+packName	ngrx	5
+packName	phalcon	6
+packName	pycharm	7
+packName	rails	8
+packName	react	9
+packName	recoil	10
+packName	redux	11
+packName	tests	12
+packName	volt	13
+packName	vue	14
+packName	vuex	15
 roleName	__init__.py	package
 roleName	__init__.pyi	package
 roleName	__main__.py	run
