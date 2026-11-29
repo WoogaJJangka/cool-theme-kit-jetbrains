@@ -53,9 +53,10 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   `roleMarks`(기본 켬). 끄면 `files/role-<역할>-<x>` → `files/<x>`(표시 아래 아이콘). VS Code 에서 끈 결과(확장자 아이콘)와 같은지
   `CoolIconsParityTest` 가 모든 역할 이름으로 확인. 화면 문구는 `messages/CoolThemeKitBundle(_ko).properties`(한국어 필수).
 - **아이콘 스타일(2026-11-27)**: VS Code `iconStyle`(glass 기본, glossy, tile, flat. `CoolIconsSettings.STYLES`, 순서도 VS Code 와 같게).
-  2026-11-29 Cool Theme Kit PR #101 부터 glass = 타일 없는 맑은 유리(반투명 + 제 색 테두리)이고, 그 전의 glass(타일)는 `tile` 이다
-  (`coolicons-tile/` = 옛 `coolicons/` 와 같은 SVG 인 것을 확인). 새 glass 는 JSVG 에서 맞게 그려지도록 Cool Theme Kit 이 아이콘을
-  안쪽 `<svg>` 대신 transform 으로 놓는다(그쪽 CLAUDE.md "광택·유리 스타일").
+  2026-11-29 Cool Theme Kit PR #101 부터 glass = 타일 없는 맑은 유리이고, 그 전의 glass(타일)는 `tile` 이다(`coolicons-tile/` = 옛
+  `coolicons/` 와 같은 SVG 인 것을 확인). 같은 날 #104 로 유리의 제 색 테두리를 뺐다(html·md 가 깨져 보임): 지금 유리 = 75% 불투명 +
+  위쪽의 약한 빛. JSVG 는 아이콘(안쪽 `<svg>`)을 쓰는 `<use>` 에 거는 마스크를 틀리게 그려서, 그런 그림은 Cool Theme Kit 이 넣지 않는다
+  (그쪽 CLAUDE.md "광택·유리 스타일").
   `bun run export:jetbrains-icons`(Cool Theme Kit `src/scripts/jetbrains/exportIconVariants.ts`)가 glass 말고 생성기에 있는 모든
   스타일을 `out/jetbrains-icons/<style>/` 에 만들고, `syncIcons` 가 `gradle.properties` `iconStyles`(flat,glossy,tile)의 각 스타일로
   플러그인이 가진 모든 svg 를 `coolicons-<style>/` 로 복사한다(파일 이름의 설정 해시 `~<n>` 는 뗌). 이름 → 아이콘은 모든 스타일이
