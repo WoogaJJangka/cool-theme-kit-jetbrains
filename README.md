@@ -4,7 +4,7 @@ The **Cool Icons** of [Cool Theme Kit](https://github.com/WoogaJJangka/cool-them
 other JetBrains IDEs.
 
 - Every file and folder gets the icon PyCharm gives it with the Atom Material Icons plugin, drawn in the glass style of
-  Cool Theme Kit: each icon in its own shape and colors, half transparent with its outline opaque in its own colors,
+  Cool Theme Kit: each icon in its own shape and colors, a quarter transparent with a little light on its top edges,
   all about the same size.
 - In the tile style, the glyph on the same rounded tile for files (the JetBrains New UI icon where the IDE has one, the
   Atom Material Icons one elsewhere) and the same rounded folder for folders.
