@@ -70,7 +70,7 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   번들 아이콘 이름(대소문자 무시, `mapping.tsv` 의 `fileIcon`·`folderIcon(Expanded)` = dist 의 모든 아이콘) 또는 SVG 경로(절대·`~`,
   폴더는 `-open.svg`/`_open.svg`). 역할 이름은 사용자 확장자 아이콘 위에 표시를 다시 얹는다(`role-<역할>-<x>`), 단 표시 없이도
   제 아이콘이 있는 이름(`roleOwn`, `__init__.py` 등)은 그 아이콘 그대로. `CoolAssociationsParityTest` 가 VS Code 생성기로 만든
-  `associations.tsv` 와 비교한다. 일부러 다른 것: 없는 아이콘 이름·없는 SVG 는 무시(VS Code 는 빈 아이콘).
+  `associations.tsv` 와 비교한다. 없는 아이콘 이름·없는 SVG 는 무시(VS Code 도 Cool Theme Kit PR #112 부터 같다. 그 전에는 빈 아이콘).
 - **아이콘 색(2026-11-27)**: VS Code `folderColor`·`monochrome`·`monochromeColor`·`opacity`·`saturation` = 설정의 "Icon colors".
   `CoolIconFilters` 가 VS Code `filterSvg` 순서(폴더 색 → 스타일 → 단색 → 불투명도 → 채도) 그대로, 단 폴더 색은 다 그린 아이콘에
   (`CoolFolderColor`). 단색·불투명도·채도는 `MonochromeService`·`OpacityService`·`SaturationService` 줄 단위 포팅(색 계산은 JS 처럼
@@ -88,6 +88,9 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
 - **VS Code 설정 가져오기(2026-11-27)**: 설정 화면의 "Import from VS Code" 가 `settings.json`(JSONC, 기본은
   `%APPDATA%\Code\User\settings.json`, 프로필은 `User/profiles/<id>/` 를 직접 고름)의 `a-file-icon-vscode.*` 로 화면을 채운다
   (`CoolVsCodeSettings`, 없는 설정은 VS Code 기본값, `iconThemeLayers` 는 material-icon-theme 이 있는지만). 적용을 눌러야 저장.
+  형식이 틀린 값(목록 자리의 숫자, `null` 등)은 Cool Theme Kit PR #112(`helpers/settingValues`)처럼 설정하지 않은 것, 즉 그 설정의
+  기본값으로 읽고(작업 영역 값이 틀려도 사용자 값이 아니라 기본값: VS Code 는 작업 영역 값을 형식과 상관없이 위에 놓는다),
+  `opacity`·`saturation` 은 0~1 로 자른다. 객체 자리에 객체가 아닌 값이 오면 연결은 없다.
   이 PC 의 settings.json 은 파일 연결 12개·폴더 연결 7개로 읽히고, 그 아이콘이 모두 플러그인에 있다(2026-11-27 확인).
 - **VS Code 설정 따라가기(2026-11-29)**: "이 파일 따라가기"(`followVsCode`, 파일은 `vsCodeSettingsPath`, "" = 기본 프로필)를 켜면
   `CoolVsCodeFollower` 가 프로젝트를 열 때·IDE 가 앞으로 올 때·2초마다 파일의 시각·크기를 보고 바뀌었으면 읽어서 적용한다
@@ -106,7 +109,8 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   팩들을 찾고, 그 팩들의 모든 조합 테마를 만든다. `syncIcons` 가 `packIcon <kind> <이름> <켜진 팩들> <아이콘|->` 로 적고,
   `CoolIcons.mapped` 가 이름이 기대는 팩 중 켜진 것들의 줄을 쓴다. 표본 조합·모든 팩·팩 없음을 `CoolIconPacksTest` 가 VS Code
   테마와 비교. 팩 아이콘(`all-<style>`, `none-<style>`)도 스타일마다 복사. `mapping.tsv` 의 같은 이름(대소문자만 다름)은 VS Code 처럼
-  JSON 에서 나중 것(`META-INF` 보다 층의 `meta-inf`).
+  JSON 에서 나중 것. 층은 Cool Theme Kit PR #107 부터 이미 있는 이름을 대소문자 상관없이 건너뛰어(`META-INF` 가 층의 `meta-inf` 가
+  아니라 `idea` 폴더) 그런 이름이 거의 없다(2026-12-10 동기화로 확인).
 - 남은 차이 후보: 층 설정의 세부(`iconThemeByName`, 모드 override, 다른 테마), 번들에 없는 역할 표시 아이콘(연결로 생긴
   `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), 여러 폴더 작업 영역(`.code-workspace`), 팩과 연결이 겹칠 때의 `roleOwn`(기본 팩
   기준). 이 PC 의 프로젝트 파일 이름 4,990개는 모두 이름·확장자로 맞아서(남은 것은 해시 이름·`.adml`·`.mts`, 양쪽 같은 아이콘) 언어로

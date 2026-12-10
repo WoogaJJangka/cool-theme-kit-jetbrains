@@ -93,8 +93,8 @@ Install the zip with **Settings | Plugins | ⚙ | Install Plugin from Disk...**.
 - `CoolAssociations` applies the associations as Cool Theme Kit does when it generates the theme: they win over the
   theme, a file name of the theme still wins over an extension of yours, and a name with a role (`main.py`) under an
   extension you give a bundled icon gets that icon with the mark of its role. `CoolAssociationsParityTest` checks sample
-  associations against the theme VS Code generates with them. Unlike VS Code, a value that names no icon and no
-  existing SVG file is left out (VS Code then shows no icon at all).
+  associations against the theme VS Code generates with them. A value that names no icon and no existing SVG file is
+  left out, as in VS Code.
 - The icon packs: a name some pack changes depends on a few packs (`redux` and `ngrx` both give `action.ts` an icon,
   `pycharm` gives the Python files of the others the PyCharm icon). Cool Theme Kit generates the theme of every choice
   of those packs (`bun run export:jetbrains-icons`, `packs/`), and `syncIcons` keeps the icon of each choice in

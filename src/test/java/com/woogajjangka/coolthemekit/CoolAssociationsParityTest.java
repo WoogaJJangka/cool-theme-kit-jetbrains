@@ -59,14 +59,15 @@ public class CoolAssociationsParityTest {
     }
 
     /**
-     * What the plugin gives where VS Code gives an icon the plugin has not: no icon for a value that names none (the
-     * plugin leaves the association out), the icon without its mark for a marked icon the theme has no file of.
+     * What the plugin gives where VS Code gives an icon the plugin has not: the icon without its mark for a marked icon
+     * the theme has no file of. A value that names no icon is left out on both sides (Cool Theme Kit PR #112), so the
+     * plugin gives the icon VS Code gives.
      */
     private static String expected(String vscode, String withoutAssociation) {
         if (CoolIcons.isBundled(vscode)) return vscode;
         String unmarked = CoolIcons.withoutRoleMark(vscode);
         if (!unmarked.equals(vscode) && CoolIcons.isBundled(unmarked)) return unmarked;
-        return withoutAssociation;
+        throw new AssertionError("VS Code gives " + vscode + ", which the plugin has not (without the association: " + withoutAssociation + ")");
     }
 
     private static String fileIcon(CoolAssociations associations, String name, String language) {
