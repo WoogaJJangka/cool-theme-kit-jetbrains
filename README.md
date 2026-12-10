@@ -58,7 +58,7 @@ $env:JAVA_HOME = "$env:USERPROFILE\miniconda3\envs\cool-theme-kit-jetbrains\Libr
 |---|---|
 | Build the plugin zip (`build/distributions/`) | `./gradlew buildPlugin` |
 | Run a sandbox IDE with the plugin | `./gradlew runIde` |
-| Copy the icons again from Cool Theme Kit | (in `../cool-theme-kit`: `bun run build`, `bun run export:jetbrains`, `bun run export:jetbrains-icons`), then `./gradlew syncIcons` |
+| Copy the icons again from Cool Theme Kit | (in `../cool-theme-kit`: `bun run build`, `bun run export:jetbrains`, `VSCODE_PROFILE=<vscodeProfile> bun run export:jetbrains-icons`), then `./gradlew syncIcons` |
 | Check compatibility with the target IDE | `./gradlew verifyPlugin` |
 
 The target IDE is the installed PyCharm in `localIdePath` (`gradle.properties`); when that folder does not exist,

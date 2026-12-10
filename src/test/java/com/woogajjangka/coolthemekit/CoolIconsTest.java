@@ -75,10 +75,17 @@ public class CoolIconsTest {
     public void everyIconOfTheMappingIsBundled() throws Exception {
         try (InputStream in = CoolIcons.class.getResourceAsStream("/coolicons/mapping.tsv")) {
             assertNotNull(in);
-            for (String line : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\n")) {
+            String mapping = "\n" + new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            for (String line : mapping.substring(1).split("\n")) {
                 if (line.isEmpty() || line.startsWith("#") || line.startsWith("roleName\t")) continue; // a role, not an icon
                 if (line.startsWith("packName\t") || line.startsWith("packDefault\t")) continue; // a pack
                 String[] parts = line.split("\t", -1);
+                if (line.startsWith("languageFileName\t") || line.startsWith("languageExtension\t")) {
+                    // the language VS Code gives a name: one the theme has an icon for, with some choice of packs
+                    assertTrue(line, mapping.contains("\nlanguageIds\t" + parts[2] + "\t")
+                            || mapping.contains("\npackIcon\tlanguageIds\t" + parts[2] + "\t"));
+                    continue;
+                }
                 // packIcon <kind> <name> <packs> <icon, or - for none>
                 String ref = line.startsWith("packIcon\t") ? parts[4] : parts[2];
                 if (ref.equals("-")) continue;

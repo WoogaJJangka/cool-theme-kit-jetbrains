@@ -30,21 +30,30 @@ final class CoolIconResolver {
 
     /**
      * The name first, as VS Code; then the language of the file type, or the language it is a dialect of (PostgreSQL is
-     * SQL, Angular templates are HTML) when VS Code has no icon for the dialect. The associations of the user come first
-     * at each step ({@link CoolAssociations}).
+     * SQL, Angular templates are HTML) when VS Code has no icon for the dialect; then, for a file the IDE knows no
+     * language of (or only as plain text), the language VS Code gives its name ({@code .compute} is HLSL). The
+     * associations of the user come first at each step ({@link CoolAssociations}).
      */
     static @Nullable String fileIcon(@NotNull String name, @Nullable FileType fileType, boolean roleMarks,
                                      @NotNull CoolAssociations associations) {
         String icon = associations.nameIcon(name, roleMarks);
         if (icon != null) return icon;
+        String plainText = null;
         if (fileType instanceof LanguageFileType languageFileType) {
             for (Language language = languageFileType.getLanguage(); language != null; language = language.getBaseLanguage()) {
                 icon = associations.languageIcon(language.getID());
-                if (icon != null) return icon;
+                if (icon == null) continue;
+                if (!PLAIN_TEXT.equals(language.getID())) return icon;
+                plainText = icon;
             }
         }
-        return CoolIcons.defaultFileIcon();
+        icon = associations.languageIcon(CoolIcons.vscodeLanguageOf(name));
+        if (icon != null) return icon;
+        return plainText != null ? plainText : CoolIcons.defaultFileIcon();
     }
+
+    /** The language of the plain text files of the IDE, which is also what it gives a file it knows no language of */
+    static final String PLAIN_TEXT = "TEXT";
 
     /**
      * The icon of a folder, the open folder while it is expanded in a tree. Source, test and resource roots and excluded
