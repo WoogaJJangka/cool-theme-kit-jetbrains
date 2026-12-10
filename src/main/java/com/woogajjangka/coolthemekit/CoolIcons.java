@@ -48,6 +48,9 @@ final class CoolIcons {
     /** The file names with a role ({@code main.py} -> {@code run}), and the icon of those that have one of their own. */
     private static final Map<String, String> ROLE_NAMES = new HashMap<>();
     private static final Map<String, String> ROLE_OWN = new HashMap<>();
+    /** The language VS Code gives a whole file name, and an extension (the languages its extensions declare) */
+    private static final Map<String, String> VSCODE_FILE_NAME_LANGUAGES = new HashMap<>();
+    private static final Map<String, String> VSCODE_EXTENSION_LANGUAGES = new HashMap<>();
     /**
      * {@code activeIconPacks}: every pack (in the order of VS Code), those VS Code enables by default, and the names some
      * pack changes: {@code "<kind>\t<name>"} -> the packs it depends on -> the icon for each choice of them
@@ -125,6 +128,8 @@ final class CoolIcons {
                     case "folderIconExpanded" -> FOLDER_ICONS_EXPANDED;
                     case "roleName" -> ROLE_NAMES;
                     case "roleOwn" -> ROLE_OWN;
+                    case "languageFileName" -> VSCODE_FILE_NAME_LANGUAGES;
+                    case "languageExtension" -> VSCODE_EXTENSION_LANGUAGES;
                     default -> null;
                 };
                 if (target != null) target.put(parts[1], parts[2]);
@@ -237,6 +242,19 @@ final class CoolIcons {
     static @Nullable String languageIcon(@Nullable String languageId) {
         String id = vscodeLanguageId(languageId);
         return id == null ? null : shown(mapped("languageIds", id));
+    }
+
+    /**
+     * The language VS Code gives a file from its name (the whole name, then its extensions from the longest), as the
+     * extensions of the VS Code profile declare them; null when it gives none the theme has an icon for.
+     */
+    static @Nullable String vscodeLanguageOf(@NotNull String fileName) {
+        String name = normalize(fileName);
+        String language = VSCODE_FILE_NAME_LANGUAGES.get(name);
+        for (int dot = name.indexOf('.'); language == null && dot >= 0; dot = name.indexOf('.', dot + 1)) {
+            language = VSCODE_EXTENSION_LANGUAGES.get(name.substring(dot + 1));
+        }
+        return language;
     }
 
     /** The VS Code id of a language id, VS Code or JetBrains, in lower case; null for none. */

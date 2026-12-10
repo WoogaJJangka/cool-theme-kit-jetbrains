@@ -30,7 +30,7 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
 | 플러그인 zip (`build/distributions/`) | `./gradlew buildPlugin` |
 | 단위 테스트 | `./gradlew test` |
 | 샌드박스 IDE (폴더 열기) | `./gradlew runIde -PrunIdeProject=<폴더>` (샌드박스는 `java.exe` 창, 끄면 gradle 도 끝남) |
-| 아이콘 다시 복사 | `./gradlew syncIcons` (먼저 `../cool-theme-kit` 에서 `bun run build` → `bun run export:jetbrains` → `bun run export:jetbrains-icons`, 마지막은 팩 조합 테마까지 약 11분) |
+| 아이콘 다시 복사 | `./gradlew syncIcons` (먼저 `../cool-theme-kit` 에서 `bun run build` → `bun run export:jetbrains` → `VSCODE_PROFILE=Python-Data bun run export:jetbrains-icons`, 마지막은 팩 조합 테마까지 약 6~11분. 프로필이 `gradle.properties` `vscodeProfile` 과 다르면 `syncIcons` 가 실패) |
 
 ## 구조
 - `CoolIcons`: `mapping.tsv` 읽기 + 이름 맞추기(플랫폼 서비스 없이 도는 순수 조회, 단위 테스트 대상).
@@ -111,6 +111,14 @@ PyCharm·JetBrains IDE 에서 쓰게 하는 플러그인. 2026-11-26 만듦.
   테마와 비교. 팩 아이콘(`all-<style>`, `none-<style>`)도 스타일마다 복사. `mapping.tsv` 의 같은 이름(대소문자만 다름)은 VS Code 처럼
   JSON 에서 나중 것. 층은 Cool Theme Kit PR #107 부터 이미 있는 이름을 대소문자 상관없이 건너뛰어(`META-INF` 가 층의 `meta-inf` 가
   아니라 `idea` 폴더) 그런 이름이 거의 없다(2026-12-10 동기화로 확인).
+- **VS Code 프로필·언어(2026-12-10)**: VS Code 는 창의 프로필마다 확장이 달라(프로필의 `extensions.json`, 꺼진 확장은
+  `globalStorage/state.vscdb` `extensionsIdentifiers/disabled`) 이름의 언어와 Material 이 채우는 이름이 달라진다. 이 PC 의
+  D:\dev 프로젝트는 작업 프로필(Python-Data 등)에서 열리고 거기서는 Copilot Chat 이 꺼져 있다(`chat.disableAIFeatures`).
+  사용자 결정으로 작업 프로필 기준: `gradle.properties` `vscodeProfile=Python-Data`, 내보내기는 `VSCODE_PROFILE` 의 확장만 읽고
+  (`vscode-profile.txt` 에 적음) `syncIcons` 가 같은지 확인한다. 그래서 `.copilotmd` = Material markdown(VS Code 와 같음).
+  내보내기의 `languages.json`(그 프로필에서 VS Code 가 아는 파일 이름·확장자 → 언어)을 `syncIcons` 가 아이콘 있는 언어만
+  `languageFileName`·`languageExtension` 줄로 `mapping.tsv` 에 적고, `CoolIconResolver` 는 IDE 가 언어를 모르거나 일반 텍스트
+  (`TEXT`)로만 알 때 VS Code 언어의 아이콘을 쓴다(`.compute` = HLSL). IDE 가 아는 언어는 그대로 먼저(바꾸면 기존 비교가 흔들림).
 - 남은 차이 후보: 층 설정의 세부(`iconThemeByName`, 모드 override, 다른 테마), 번들에 없는 역할 표시 아이콘(연결로 생긴
   `role-<역할>-<x>` 가 dist 에 없으면 표시 없이), 여러 폴더 작업 영역(`.code-workspace`), 팩과 연결이 겹칠 때의 `roleOwn`(기본 팩
   기준). 이 PC 의 프로젝트 파일 이름 4,990개는 모두 이름·확장자로 맞아서(남은 것은 해시 이름·`.adml`·`.mts`, 양쪽 같은 아이콘) 언어로
