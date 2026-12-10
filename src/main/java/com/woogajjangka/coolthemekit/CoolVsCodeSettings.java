@@ -61,22 +61,26 @@ final class CoolVsCodeSettings {
         JsonObject json = parse(jsonc);
         CoolIconsSettings.State state = base.copy();
 
-        state.iconStyle = string(json, "iconStyle", state.iconStyle);
-        state.roleMarks = bool(json, "roleMarks", state.roleMarks);
+        // a value of the wrong type is read as not set, as Cool Theme Kit does (helpers/settingValues): the default of
+        // the setting, not the value of the file below, since VS Code gives the value of the workspace as it is typed
+        CoolIconsSettings.State defaults = new CoolIconsSettings.State();
+        state.iconStyle = string(json, "iconStyle", state.iconStyle, defaults.iconStyle);
+        state.roleMarks = bool(json, "roleMarks", state.roleMarks, defaults.roleMarks);
         state.filesAssociations = map(json, "filesAssociations", state.filesAssociations);
         state.foldersAssociations = map(json, "foldersAssociations", state.foldersAssociations);
         state.languagesAssociations = map(json, "languagesAssociations", state.languagesAssociations);
-        state.folderColor = string(json, "folderColor", state.folderColor);
-        state.folderTheme = string(json, "folderTheme", state.folderTheme);
-        state.hideFileIcons = bool(json, "hideFileIcons", state.hideFileIcons);
-        state.monochrome = bool(json, "monochrome", state.monochrome);
-        state.monochromeColor = string(json, "monochromeColor", state.monochromeColor);
-        state.opacity = number(json, "opacity", state.opacity);
-        state.saturation = number(json, "saturation", state.saturation);
-        state.accentColor = string(json, "accentColor", state.accentColor);
-        state.accentTargets = list(json, "accentTargets", state.accentTargets);
-        // VS Code takes a value that is no list as the default; "none" (or any name of no pack) is no pack
-        state.activeIconPacks = list(json, "activeIconPacks", state.activeIconPacks);
+        state.folderColor = string(json, "folderColor", state.folderColor, defaults.folderColor);
+        state.folderTheme = string(json, "folderTheme", state.folderTheme, defaults.folderTheme);
+        state.hideFileIcons = bool(json, "hideFileIcons", state.hideFileIcons, defaults.hideFileIcons);
+        state.monochrome = bool(json, "monochrome", state.monochrome, defaults.monochrome);
+        state.monochromeColor = string(json, "monochromeColor", state.monochromeColor, defaults.monochromeColor);
+        // kept between 0 and 1 (the minimum and maximum of the settings)
+        state.opacity = unit(json, "opacity", state.opacity, defaults.opacity);
+        state.saturation = unit(json, "saturation", state.saturation, defaults.saturation);
+        state.accentColor = string(json, "accentColor", state.accentColor, defaults.accentColor);
+        state.accentTargets = list(json, "accentTargets", state.accentTargets, defaults.accentTargets);
+        // "none" (or any name of no pack) is no pack
+        state.activeIconPacks = list(json, "activeIconPacks", state.activeIconPacks, defaults.activeIconPacks);
         JsonElement layers = json.get(PREFIX + "iconThemeLayers");
         if (layers != null) state.iconThemeLayers = hasMaterialIconTheme(layers);
         return state;
@@ -110,41 +114,56 @@ final class CoolVsCodeSettings {
         return false;
     }
 
-    private static @Nullable JsonPrimitive primitive(JsonObject json, String key) {
-        JsonElement value = json.get(PREFIX + key);
-        return value instanceof JsonPrimitive primitive ? primitive : null;
+    /**
+     * The value of a setting the file has, as VS Code gives it: {@code null} when the file does not have it (the value
+     * below stays), else the value as it is typed, also of the wrong type ({@code JsonNull} for {@code null}).
+     */
+    private static @Nullable JsonElement value(JsonObject json, String key) {
+        return json.get(PREFIX + key);
     }
 
-    private static String string(JsonObject json, String key, String fallback) {
-        JsonPrimitive value = primitive(json, key);
-        return value != null && value.isString() ? value.getAsString() : fallback;
+    private static String string(JsonObject json, String key, String base, String fallback) {
+        JsonElement value = value(json, key);
+        if (value == null) return base;
+        return value instanceof JsonPrimitive primitive && primitive.isString() ? primitive.getAsString() : fallback;
     }
 
-    private static boolean bool(JsonObject json, String key, boolean fallback) {
-        JsonPrimitive value = primitive(json, key);
-        return value != null && value.isBoolean() ? value.getAsBoolean() : fallback;
+    private static boolean bool(JsonObject json, String key, boolean base, boolean fallback) {
+        JsonElement value = value(json, key);
+        if (value == null) return base;
+        return value instanceof JsonPrimitive primitive && primitive.isBoolean() ? primitive.getAsBoolean() : fallback;
     }
 
-    private static double number(JsonObject json, String key, double fallback) {
-        JsonPrimitive value = primitive(json, key);
-        return value != null && value.isNumber() ? value.getAsDouble() : fallback;
+    /** A number from 0 to 1 ({@code numberInRange} of Cool Theme Kit) */
+    private static double unit(JsonObject json, String key, double base, double fallback) {
+        JsonElement value = value(json, key);
+        if (value == null) return base;
+        if (!(value instanceof JsonPrimitive primitive) || !primitive.isNumber()) return fallback;
+        double number = primitive.getAsDouble();
+        return Double.isFinite(number) ? Math.min(1, Math.max(0, number)) : fallback;
     }
 
-    /** An object of the file merged over the one of the base, key by key */
+    /**
+     * An object of the file merged over the one of the base, key by key. A value that is no object replaces the object
+     * below, as in VS Code, and is read as not set: no associations.
+     */
     private static Map<String, String> map(JsonObject json, String key, @Nullable Map<String, String> base) {
-        Map<String, String> result = base == null ? new LinkedHashMap<>() : new LinkedHashMap<>(base);
-        JsonElement value = json.get(PREFIX + key);
-        if (value == null || !value.isJsonObject()) return result;
+        JsonElement value = value(json, key);
+        if (value == null) return base == null ? new LinkedHashMap<>() : new LinkedHashMap<>(base);
+        Map<String, String> result = new LinkedHashMap<>();
+        if (!value.isJsonObject()) return result;
+        if (base != null) result.putAll(base);
         for (Map.Entry<String, JsonElement> entry : value.getAsJsonObject().entrySet()) {
             if (entry.getValue() instanceof JsonPrimitive primitive && primitive.isString()) result.put(entry.getKey(), primitive.getAsString());
         }
         return result;
     }
 
-    /** A list of the file instead of the one of the base: VS Code does not merge lists */
-    private static List<String> list(JsonObject json, String key, @Nullable List<String> base) {
-        JsonElement value = json.get(PREFIX + key);
-        if (!(value instanceof JsonArray array)) return base == null ? new ArrayList<>() : new ArrayList<>(base);
+    /** A list of the file instead of the one of the base (VS Code does not merge lists), its strings only */
+    private static List<String> list(JsonObject json, String key, @Nullable List<String> base, List<String> fallback) {
+        JsonElement value = value(json, key);
+        if (value == null) return base == null ? new ArrayList<>() : new ArrayList<>(base);
+        if (!(value instanceof JsonArray array)) return new ArrayList<>(fallback);
         List<String> result = new ArrayList<>();
         for (JsonElement item : array) {
             if (item instanceof JsonPrimitive primitive && primitive.isString()) result.add(primitive.getAsString());

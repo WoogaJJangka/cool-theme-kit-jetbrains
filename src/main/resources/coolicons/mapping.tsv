@@ -3336,6 +3336,7 @@ fileExtensions	sac	files/sac
 fileExtensions	safariext	files/safari
 fileExtensions	safariextz	files/safari
 fileExtensions	safe	files/secret
+fileExtensions	safetensors	layers/material-icon-theme_safetensors
 fileExtensions	saga.js	files/redux-saga
 fileExtensions	saga.jsx	files/redux-saga
 fileExtensions	saga.ts	files/redux-saga
@@ -3648,6 +3649,7 @@ fileExtensions	sql	files/sql
 fileExtensions	sqlite	files/sqlite
 fileExtensions	sqlite3	files/sqlite
 fileExtensions	sqlite3-journal	files/sqlite
+fileExtensions	sqlnb	layers/material-icon-theme_database
 fileExtensions	sqlproj	files/dbproj
 fileExtensions	squashfs	layers/material-icon-theme_zip
 fileExtensions	sr2	files/image
@@ -6459,6 +6461,7 @@ fileNames	.env.stage	layers/material-icon-theme_tune
 fileNames	.env.staging.local	layers/material-icon-theme_tune
 fileNames	.env.stg	layers/material-icon-theme_tune
 fileNames	.env.stg.local	layers/material-icon-theme_tune
+fileNames	.env.test.example	layers/material-icon-theme_tune
 fileNames	.env.testing	layers/material-icon-theme_tune
 fileNames	.env.uat	layers/material-icon-theme_tune
 fileNames	.envrc	files/direnv
@@ -6823,6 +6826,7 @@ fileNames	.wallaby.ts	files/wallaby
 fileNames	.whitesource	layers/material-icon-theme_json
 fileNames	.woodpecker.yaml	files/woodpecker
 fileNames	.woodpecker.yml	files/woodpecker
+fileNames	.wranglerignore	layers/material-icon-theme_wrangler
 fileNames	.xclients	files/x11
 fileNames	.xcode-version	layers/material-icon-theme_swift
 fileNames	.yamllint.yaml	files/yamllint
@@ -10335,6 +10339,7 @@ folderNames	-bots	layers/material-icon-theme_folder-robot_folder
 folderNames	-bower_components	layers/material-icon-theme_folder-bower_folder
 folderNames	-browser	layers/material-icon-theme_folder-public_folder
 folderNames	-browsers	layers/material-icon-theme_folder-public_folder
+folderNames	-bruno	layers/material-icon-theme_folder-bruno_folder
 folderNames	-build	layers/material-icon-theme_folder-dist_folder
 folderNames	-buildkite	layers/material-icon-theme_folder-buildkite_folder
 folderNames	-builds	layers/material-icon-theme_folder-dist_folder
@@ -10346,6 +10351,8 @@ folderNames	-calc	layers/material-icon-theme_folder-functions_folder
 folderNames	-calcs	layers/material-icon-theme_folder-functions_folder
 folderNames	-calculation	layers/material-icon-theme_folder-functions_folder
 folderNames	-calculations	layers/material-icon-theme_folder-functions_folder
+folderNames	-cam	layers/material-icon-theme_folder-images_folder
+folderNames	-camera	layers/material-icon-theme_folder-images_folder
 folderNames	-cargo	layers/material-icon-theme_folder-rust_folder
 folderNames	-cart	layers/material-icon-theme_folder-cart_folder
 folderNames	-centos	layers/material-icon-theme_folder-linux_folder
@@ -11048,6 +11055,7 @@ folderNames	-svelte	layers/material-icon-theme_folder-svelte_folder
 folderNames	-svelte-kit	layers/material-icon-theme_folder-svelte_folder
 folderNames	-svg	layers/material-icon-theme_folder-svg_folder
 folderNames	-svgs	layers/material-icon-theme_folder-svg_folder
+folderNames	-swift	layers/material-icon-theme_folder-swift_folder
 folderNames	-switch	layers/material-icon-theme_folder-console_folder
 folderNames	-syntax	layers/material-icon-theme_folder-syntax_folder
 folderNames	-syntaxes	layers/material-icon-theme_folder-syntax_folder
@@ -11370,6 +11378,7 @@ folderNames	.bower	folders/bower
 folderNames	.bower_components	folders/bower
 folderNames	.browser	layers/material-icon-theme_folder-public_folder
 folderNames	.browsers	layers/material-icon-theme_folder-public_folder
+folderNames	.bruno	layers/material-icon-theme_folder-bruno_folder
 folderNames	.bucket	folders/storage
 folderNames	.buckets	folders/storage
 folderNames	.bug	folders/debug
@@ -11396,6 +11405,8 @@ folderNames	.calc	layers/material-icon-theme_folder-functions_folder
 folderNames	.calcs	layers/material-icon-theme_folder-functions_folder
 folderNames	.calculation	layers/material-icon-theme_folder-functions_folder
 folderNames	.calculations	layers/material-icon-theme_folder-functions_folder
+folderNames	.cam	layers/material-icon-theme_folder-images_folder
+folderNames	.camera	layers/material-icon-theme_folder-images_folder
 folderNames	.capture	folders/screens
 folderNames	.captures	folders/screens
 folderNames	.cargo	folders/rust
@@ -12176,7 +12187,7 @@ folderNames	.message	folders/messages
 folderNames	.messages	folders/messages
 folderNames	.messaging	folders/messages
 folderNames	.meta	folders/meta
-folderNames	.meta-inf	layers/material-icon-theme_folder-config_folder
+folderNames	.meta-inf	folders/idea
 folderNames	.metadata	folders/meta
 folderNames	.metas	folders/meta
 folderNames	.meteor	folders/meteor
@@ -13182,6 +13193,7 @@ folderNames	__bots__	layers/material-icon-theme_folder-robot_folder
 folderNames	__bower_components__	layers/material-icon-theme_folder-bower_folder
 folderNames	__browser__	layers/material-icon-theme_folder-public_folder
 folderNames	__browsers__	layers/material-icon-theme_folder-public_folder
+folderNames	__bruno__	layers/material-icon-theme_folder-bruno_folder
 folderNames	__build__	layers/material-icon-theme_folder-dist_folder
 folderNames	__buildkite__	layers/material-icon-theme_folder-buildkite_folder
 folderNames	__builds__	layers/material-icon-theme_folder-dist_folder
@@ -13193,6 +13205,8 @@ folderNames	__calc__	layers/material-icon-theme_folder-functions_folder
 folderNames	__calcs__	layers/material-icon-theme_folder-functions_folder
 folderNames	__calculation__	layers/material-icon-theme_folder-functions_folder
 folderNames	__calculations__	layers/material-icon-theme_folder-functions_folder
+folderNames	__cam__	layers/material-icon-theme_folder-images_folder
+folderNames	__camera__	layers/material-icon-theme_folder-images_folder
 folderNames	__cargo__	layers/material-icon-theme_folder-rust_folder
 folderNames	__cart__	layers/material-icon-theme_folder-cart_folder
 folderNames	__centos__	layers/material-icon-theme_folder-linux_folder
@@ -13897,6 +13911,7 @@ folderNames	__svelte-kit__	layers/material-icon-theme_folder-svelte_folder
 folderNames	__svelte__	layers/material-icon-theme_folder-svelte_folder
 folderNames	__svg__	layers/material-icon-theme_folder-svg_folder
 folderNames	__svgs__	layers/material-icon-theme_folder-svg_folder
+folderNames	__swift__	layers/material-icon-theme_folder-swift_folder
 folderNames	__switch__	layers/material-icon-theme_folder-console_folder
 folderNames	__syntax__	layers/material-icon-theme_folder-syntax_folder
 folderNames	__syntaxes__	layers/material-icon-theme_folder-syntax_folder
@@ -14205,6 +14220,7 @@ folderNames	_bower	folders/bower
 folderNames	_bower_components	folders/bower
 folderNames	_browser	layers/material-icon-theme_folder-public_folder
 folderNames	_browsers	layers/material-icon-theme_folder-public_folder
+folderNames	_bruno	layers/material-icon-theme_folder-bruno_folder
 folderNames	_bucket	folders/storage
 folderNames	_buckets	folders/storage
 folderNames	_bug	folders/debug
@@ -14231,6 +14247,8 @@ folderNames	_calc	layers/material-icon-theme_folder-functions_folder
 folderNames	_calcs	layers/material-icon-theme_folder-functions_folder
 folderNames	_calculation	layers/material-icon-theme_folder-functions_folder
 folderNames	_calculations	layers/material-icon-theme_folder-functions_folder
+folderNames	_cam	layers/material-icon-theme_folder-images_folder
+folderNames	_camera	layers/material-icon-theme_folder-images_folder
 folderNames	_capture	folders/screens
 folderNames	_captures	folders/screens
 folderNames	_cargo	folders/rust
@@ -15009,7 +15027,7 @@ folderNames	_message	folders/messages
 folderNames	_messages	folders/messages
 folderNames	_messaging	folders/messages
 folderNames	_meta	folders/meta
-folderNames	_meta-inf	layers/material-icon-theme_folder-config_folder
+folderNames	_meta-inf	folders/idea
 folderNames	_metadata	folders/meta
 folderNames	_metas	folders/meta
 folderNames	_meteor	folders/meteor
@@ -16084,6 +16102,7 @@ folderNames	bower	folders/bower
 folderNames	bower_components	folders/bower
 folderNames	browser	layers/material-icon-theme_folder-public_folder
 folderNames	browsers	layers/material-icon-theme_folder-public_folder
+folderNames	bruno	layers/material-icon-theme_folder-bruno_folder
 folderNames	bucket	folders/storage
 folderNames	buckets	folders/storage
 folderNames	bug	folders/debug
@@ -16110,6 +16129,8 @@ folderNames	calc	layers/material-icon-theme_folder-functions_folder
 folderNames	calcs	layers/material-icon-theme_folder-functions_folder
 folderNames	calculation	layers/material-icon-theme_folder-functions_folder
 folderNames	calculations	layers/material-icon-theme_folder-functions_folder
+folderNames	cam	layers/material-icon-theme_folder-images_folder
+folderNames	camera	layers/material-icon-theme_folder-images_folder
 folderNames	capture	folders/screens
 folderNames	captures	folders/screens
 folderNames	cargo	folders/rust
@@ -16888,7 +16909,7 @@ folderNames	message	folders/messages
 folderNames	messages	folders/messages
 folderNames	messaging	folders/messages
 folderNames	meta	folders/meta
-folderNames	meta-inf	layers/material-icon-theme_folder-config_folder
+folderNames	meta-inf	folders/idea
 folderNames	metadata	folders/meta
 folderNames	metas	folders/meta
 folderNames	meteor	folders/meteor
@@ -17874,6 +17895,7 @@ folderNamesExpanded	-bots	layers/material-icon-theme_folder-robot-open_folder
 folderNamesExpanded	-bower_components	layers/material-icon-theme_folder-bower-open_folder
 folderNamesExpanded	-browser	layers/material-icon-theme_folder-public-open_folder
 folderNamesExpanded	-browsers	layers/material-icon-theme_folder-public-open_folder
+folderNamesExpanded	-bruno	layers/material-icon-theme_folder-bruno-open_folder
 folderNamesExpanded	-build	layers/material-icon-theme_folder-dist-open_folder
 folderNamesExpanded	-buildkite	layers/material-icon-theme_folder-buildkite-open_folder
 folderNamesExpanded	-builds	layers/material-icon-theme_folder-dist-open_folder
@@ -17885,6 +17907,8 @@ folderNamesExpanded	-calc	layers/material-icon-theme_folder-functions-open_folde
 folderNamesExpanded	-calcs	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	-calculation	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	-calculations	layers/material-icon-theme_folder-functions-open_folder
+folderNamesExpanded	-cam	layers/material-icon-theme_folder-images-open_folder
+folderNamesExpanded	-camera	layers/material-icon-theme_folder-images-open_folder
 folderNamesExpanded	-cargo	layers/material-icon-theme_folder-rust-open_folder
 folderNamesExpanded	-cart	layers/material-icon-theme_folder-cart-open_folder
 folderNamesExpanded	-centos	layers/material-icon-theme_folder-linux-open_folder
@@ -18587,6 +18611,7 @@ folderNamesExpanded	-svelte	layers/material-icon-theme_folder-svelte-open_folder
 folderNamesExpanded	-svelte-kit	layers/material-icon-theme_folder-svelte-open_folder
 folderNamesExpanded	-svg	layers/material-icon-theme_folder-svg-open_folder
 folderNamesExpanded	-svgs	layers/material-icon-theme_folder-svg-open_folder
+folderNamesExpanded	-swift	layers/material-icon-theme_folder-swift-open_folder
 folderNamesExpanded	-switch	layers/material-icon-theme_folder-console-open_folder
 folderNamesExpanded	-syntax	layers/material-icon-theme_folder-syntax-open_folder
 folderNamesExpanded	-syntaxes	layers/material-icon-theme_folder-syntax-open_folder
@@ -18909,6 +18934,7 @@ folderNamesExpanded	.bower	foldersOpen/bower
 folderNamesExpanded	.bower_components	foldersOpen/bower
 folderNamesExpanded	.browser	layers/material-icon-theme_folder-public-open_folder
 folderNamesExpanded	.browsers	layers/material-icon-theme_folder-public-open_folder
+folderNamesExpanded	.bruno	layers/material-icon-theme_folder-bruno-open_folder
 folderNamesExpanded	.bucket	foldersOpen/storage
 folderNamesExpanded	.buckets	foldersOpen/storage
 folderNamesExpanded	.bug	foldersOpen/debug
@@ -18935,6 +18961,8 @@ folderNamesExpanded	.calc	layers/material-icon-theme_folder-functions-open_folde
 folderNamesExpanded	.calcs	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	.calculation	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	.calculations	layers/material-icon-theme_folder-functions-open_folder
+folderNamesExpanded	.cam	layers/material-icon-theme_folder-images-open_folder
+folderNamesExpanded	.camera	layers/material-icon-theme_folder-images-open_folder
 folderNamesExpanded	.capture	foldersOpen/screens
 folderNamesExpanded	.captures	foldersOpen/screens
 folderNamesExpanded	.cargo	foldersOpen/rust
@@ -19715,7 +19743,7 @@ folderNamesExpanded	.message	foldersOpen/messages
 folderNamesExpanded	.messages	foldersOpen/messages
 folderNamesExpanded	.messaging	foldersOpen/messages
 folderNamesExpanded	.meta	foldersOpen/meta
-folderNamesExpanded	.meta-inf	layers/material-icon-theme_folder-config-open_folder
+folderNamesExpanded	.meta-inf	foldersOpen/idea
 folderNamesExpanded	.metadata	foldersOpen/meta
 folderNamesExpanded	.metas	foldersOpen/meta
 folderNamesExpanded	.meteor	foldersOpen/meteor
@@ -20721,6 +20749,7 @@ folderNamesExpanded	__bots__	layers/material-icon-theme_folder-robot-open_folder
 folderNamesExpanded	__bower_components__	layers/material-icon-theme_folder-bower-open_folder
 folderNamesExpanded	__browser__	layers/material-icon-theme_folder-public-open_folder
 folderNamesExpanded	__browsers__	layers/material-icon-theme_folder-public-open_folder
+folderNamesExpanded	__bruno__	layers/material-icon-theme_folder-bruno-open_folder
 folderNamesExpanded	__build__	layers/material-icon-theme_folder-dist-open_folder
 folderNamesExpanded	__buildkite__	layers/material-icon-theme_folder-buildkite-open_folder
 folderNamesExpanded	__builds__	layers/material-icon-theme_folder-dist-open_folder
@@ -20732,6 +20761,8 @@ folderNamesExpanded	__calc__	layers/material-icon-theme_folder-functions-open_fo
 folderNamesExpanded	__calcs__	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	__calculation__	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	__calculations__	layers/material-icon-theme_folder-functions-open_folder
+folderNamesExpanded	__cam__	layers/material-icon-theme_folder-images-open_folder
+folderNamesExpanded	__camera__	layers/material-icon-theme_folder-images-open_folder
 folderNamesExpanded	__cargo__	layers/material-icon-theme_folder-rust-open_folder
 folderNamesExpanded	__cart__	layers/material-icon-theme_folder-cart-open_folder
 folderNamesExpanded	__centos__	layers/material-icon-theme_folder-linux-open_folder
@@ -21436,6 +21467,7 @@ folderNamesExpanded	__svelte-kit__	layers/material-icon-theme_folder-svelte-open
 folderNamesExpanded	__svelte__	layers/material-icon-theme_folder-svelte-open_folder
 folderNamesExpanded	__svg__	layers/material-icon-theme_folder-svg-open_folder
 folderNamesExpanded	__svgs__	layers/material-icon-theme_folder-svg-open_folder
+folderNamesExpanded	__swift__	layers/material-icon-theme_folder-swift-open_folder
 folderNamesExpanded	__switch__	layers/material-icon-theme_folder-console-open_folder
 folderNamesExpanded	__syntax__	layers/material-icon-theme_folder-syntax-open_folder
 folderNamesExpanded	__syntaxes__	layers/material-icon-theme_folder-syntax-open_folder
@@ -21744,6 +21776,7 @@ folderNamesExpanded	_bower	foldersOpen/bower
 folderNamesExpanded	_bower_components	foldersOpen/bower
 folderNamesExpanded	_browser	layers/material-icon-theme_folder-public-open_folder
 folderNamesExpanded	_browsers	layers/material-icon-theme_folder-public-open_folder
+folderNamesExpanded	_bruno	layers/material-icon-theme_folder-bruno-open_folder
 folderNamesExpanded	_bucket	foldersOpen/storage
 folderNamesExpanded	_buckets	foldersOpen/storage
 folderNamesExpanded	_bug	foldersOpen/debug
@@ -21770,6 +21803,8 @@ folderNamesExpanded	_calc	layers/material-icon-theme_folder-functions-open_folde
 folderNamesExpanded	_calcs	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	_calculation	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	_calculations	layers/material-icon-theme_folder-functions-open_folder
+folderNamesExpanded	_cam	layers/material-icon-theme_folder-images-open_folder
+folderNamesExpanded	_camera	layers/material-icon-theme_folder-images-open_folder
 folderNamesExpanded	_capture	foldersOpen/screens
 folderNamesExpanded	_captures	foldersOpen/screens
 folderNamesExpanded	_cargo	foldersOpen/rust
@@ -22548,7 +22583,7 @@ folderNamesExpanded	_message	foldersOpen/messages
 folderNamesExpanded	_messages	foldersOpen/messages
 folderNamesExpanded	_messaging	foldersOpen/messages
 folderNamesExpanded	_meta	foldersOpen/meta
-folderNamesExpanded	_meta-inf	layers/material-icon-theme_folder-config-open_folder
+folderNamesExpanded	_meta-inf	foldersOpen/idea
 folderNamesExpanded	_metadata	foldersOpen/meta
 folderNamesExpanded	_metas	foldersOpen/meta
 folderNamesExpanded	_meteor	foldersOpen/meteor
@@ -23623,6 +23658,7 @@ folderNamesExpanded	bower	foldersOpen/bower
 folderNamesExpanded	bower_components	foldersOpen/bower
 folderNamesExpanded	browser	layers/material-icon-theme_folder-public-open_folder
 folderNamesExpanded	browsers	layers/material-icon-theme_folder-public-open_folder
+folderNamesExpanded	bruno	layers/material-icon-theme_folder-bruno-open_folder
 folderNamesExpanded	bucket	foldersOpen/storage
 folderNamesExpanded	buckets	foldersOpen/storage
 folderNamesExpanded	bug	foldersOpen/debug
@@ -23649,6 +23685,8 @@ folderNamesExpanded	calc	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	calcs	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	calculation	layers/material-icon-theme_folder-functions-open_folder
 folderNamesExpanded	calculations	layers/material-icon-theme_folder-functions-open_folder
+folderNamesExpanded	cam	layers/material-icon-theme_folder-images-open_folder
+folderNamesExpanded	camera	layers/material-icon-theme_folder-images-open_folder
 folderNamesExpanded	capture	foldersOpen/screens
 folderNamesExpanded	captures	foldersOpen/screens
 folderNamesExpanded	cargo	foldersOpen/rust
@@ -24427,7 +24465,7 @@ folderNamesExpanded	message	foldersOpen/messages
 folderNamesExpanded	messages	foldersOpen/messages
 folderNamesExpanded	messaging	foldersOpen/messages
 folderNamesExpanded	meta	foldersOpen/meta
-folderNamesExpanded	meta-inf	layers/material-icon-theme_folder-config-open_folder
+folderNamesExpanded	meta-inf	foldersOpen/idea
 folderNamesExpanded	metadata	foldersOpen/meta
 folderNamesExpanded	metas	foldersOpen/meta
 folderNamesExpanded	meteor	foldersOpen/meteor
@@ -26600,7 +26638,7 @@ languageIds	terminfo	files/db
 languageIds	terraform	files/terraform
 languageIds	terraform-vars	files/terraform
 languageIds	terragrunt	files/terraform
-languageIds	testoutput	layers/material-icon-theme_visualstudio
+languageIds	testoutput	files/vb
 languageIds	tex	files/tex
 languageIds	text	files/text
 languageIds	text-gemini	layers/material-icon-theme_gemini

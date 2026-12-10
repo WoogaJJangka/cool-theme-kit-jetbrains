@@ -69,6 +69,41 @@ public class CoolVsCodeSettingsTest {
     }
 
     @Test
+    public void aSettingOfTheWrongTypeIsTheDefault() {
+        // as Cool Theme Kit reads them (helpers/settingValues, test/unit/settingValues.test.ts)
+        CoolIconsSettings.State user = CoolVsCodeSettings.read("""
+                {
+                    "a-file-icon-vscode.iconStyle": "glossy",
+                    "a-file-icon-vscode.roleMarks": false,
+                    "a-file-icon-vscode.opacity": 0.5,
+                    "a-file-icon-vscode.filesAssociations": { "*.foo": "rust" },
+                    "a-file-icon-vscode.activeIconPacks": ["vue"],
+                    "a-file-icon-vscode.accentTargets": ["folders"],
+                }""");
+        CoolIconsSettings.State typed = CoolVsCodeSettings.read("""
+                {
+                    "a-file-icon-vscode.iconStyle": 3,
+                    "a-file-icon-vscode.roleMarks": "no",
+                    "a-file-icon-vscode.opacity": null,
+                    "a-file-icon-vscode.filesAssociations": ["*.foo"],
+                    "a-file-icon-vscode.activeIconPacks": 1,
+                    "a-file-icon-vscode.accentTargets": "folders",
+                }""", user);
+        CoolIconsSettings.State defaults = new CoolIconsSettings.State();
+        assertEquals("not the value of the user settings below", defaults.iconStyle, typed.iconStyle);
+        assertTrue(typed.roleMarks);
+        assertEquals(1, typed.opacity, 0);
+        assertTrue("an object replaced by no object", typed.filesAssociations.isEmpty());
+        assertEquals(defaults.activeIconPacks, typed.activeIconPacks);
+        assertEquals(List.of(), typed.accentTargets);
+
+        CoolIconsSettings.State outOfRange = CoolVsCodeSettings.read("""
+                { "a-file-icon-vscode.opacity": -1, "a-file-icon-vscode.saturation": 2.5 }""");
+        assertEquals("an opacity of -1 hid every icon", 0, outOfRange.opacity, 0);
+        assertEquals(1, outOfRange.saturation, 0);
+    }
+
+    @Test
     public void notASettingsFile() {
         assertThrows(IllegalArgumentException.class, () -> CoolVsCodeSettings.read("[1, 2]"));
         assertThrows(IllegalArgumentException.class, () -> CoolVsCodeSettings.read("{ \"a\": "));

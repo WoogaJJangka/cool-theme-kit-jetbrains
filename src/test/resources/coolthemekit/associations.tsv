@@ -28,7 +28,7 @@ file	Dockerfile		files/docker
 file	README.md		files/json
 file	readme.MD		files/json
 file	notes.md		files/note
-file	unknown.txt		files/no-such-icon
+file	unknown.txt		files/text
 file	other.txt		files/text
 file	app.py		files/role-run-rust
 file	__main__.py		files/role-run-rust
@@ -45,6 +45,6 @@ folder	datasets	folders/python	foldersOpen/python
 folder	Datasets	folders/python	foldersOpen/python
 folder	mystuff	folders/docs	foldersOpen/docs
 folder	.mystuff	folders/docs	foldersOpen/docs
-folder	weird	folders/no-such-folder	foldersOpen/no-such-folder
+folder	weird	folders/folder	foldersOpen/folder
 folder	docs	folders/docs	foldersOpen/docs
 folder	other	folders/other	foldersOpen/other
